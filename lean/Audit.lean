@@ -132,3 +132,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.origin_iff
 #print axioms GraphCounts.Decode.recover_group
 #print axioms GraphCounts.Decode.combined_injective
+#print axioms GraphCounts.Decode.tuple_cross
+#print axioms GraphCounts.Decode.merged_size
+#print axioms GraphCounts.Decode.merge_inj
+#print axioms GraphCounts.Decode.joint_normalization
+#print axioms GraphCounts.Decode.split_roundtrip
+#print axioms GraphCounts.Decode.reverse_merge
+#print axioms GraphCounts.Decode.admissible_of_cover

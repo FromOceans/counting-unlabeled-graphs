@@ -69,12 +69,11 @@ theorem class_list {A : List ℕ} (h : Positive (A : Shape)) :
   have hp : (A : Shape).toList.Perm A := Multiset.coe_eq_coe.mp (Multiset.coe_toList _)
   simpa only [z_perm hp,Multiset.sum_coe] using number_z h
 
-theorem tuple_count (w : GroupTags p L) (is : List (Fin k)) (hn : is.Nodup) :
+theorem tuple_cross (w : GroupTags p L) (is : List (Fin k)) (hn : is.Nodup) :
     number (combined p L is : Shape) *
-      (is.map (fun i => (L i).sum.factorial * groupScale p i ^ (L i).length)).prod /
-      (combined p L is).sum.factorial =
+      (is.map (fun i => (L i).sum.factorial * groupScale p i ^ (L i).length)).prod =
+      (combined p L is).sum.factorial *
       (is.map (fun i => number (L i : Shape))).prod := by
-  apply Nat.div_eq_of_eq_mul_right (Nat.factorial_pos _)
   rw [← class_list (combined_pos w is),mul_assoc]
   apply congrArg (number (combined p L is : Shape) * ·)
   rw [combined_z w is hn]
@@ -86,6 +85,14 @@ theorem tuple_count (w : GroupTags p L) (is : List (Fin k)) (hn : is.Nodup) :
     simp only [List.map_cons,List.prod_cons]
     rw [ih,← class_list hp]
     ring
+
+theorem tuple_count (w : GroupTags p L) (is : List (Fin k)) (hn : is.Nodup) :
+    number (combined p L is : Shape) *
+      (is.map (fun i => (L i).sum.factorial * groupScale p i ^ (L i).length)).prod /
+      (combined p L is).sum.factorial =
+      (is.map (fun i => number (L i : Shape))).prod := by
+  apply Nat.div_eq_of_eq_mul_right (Nat.factorial_pos _)
+  exact tuple_cross w is hn
 
 theorem origin_iff (w : GroupTags p L) (i j : Fin k) {x : ℕ}
     (hx : x ∈ (groupAt p L j).cycles) : p i ∣ x ↔ i ≠ j := by
