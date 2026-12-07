@@ -57,3 +57,10 @@ import GraphCounts
 #print axioms GraphCounts.class_formula
 #print axioms GraphCounts.class_weight
 #print axioms GraphCounts.A_partition
+#print axioms GraphCounts.Mark.A_types
+#print axioms GraphCounts.Mark.decompose
+#print axioms GraphCounts.Mark.weight_addBack
+#print axioms GraphCounts.Mark.transport
+#print axioms GraphCounts.Mark.A_buckets
+#print axioms GraphCounts.Mark.anchor_identity
+#print axioms GraphCounts.Mark.same_diagonal
