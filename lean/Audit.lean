@@ -79,3 +79,13 @@ import GraphCounts
 #print axioms GraphCounts.Mark.refined_types
 #print axioms GraphCounts.Mark.contribution_eq
 #print axioms GraphCounts.Mark.one_length
+#print axioms GraphCounts.Mark.Slice.main_floor
+#print axioms GraphCounts.Mark.Slice.read
+#print axioms GraphCounts.Mark.Slice.step_correct
+#print axioms GraphCounts.Mark.Joint.prior_iff
+#print axioms GraphCounts.Mark.Joint.joint_step
+#print axioms GraphCounts.Mark.Joint.solve_correct
+#print axioms GraphCounts.Mark.Joint.joint_marks
+#print axioms GraphCounts.Mark.Joint.bound_poly
+#print axioms GraphCounts.Mark.Joint.query_le
+#print axioms GraphCounts.Mark.Joint.query_card

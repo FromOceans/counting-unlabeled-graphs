@@ -15,3 +15,4 @@ import GraphCounts.FixedPairs
 import GraphCounts.Partitions
 import GraphCounts.Restore
 import GraphCounts.OneLength
+import GraphCounts.QueryBounds

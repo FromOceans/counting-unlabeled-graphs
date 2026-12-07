@@ -14,6 +14,12 @@ The proof handles d = 0 using a(0). For d > 0 it reads the normalized layer at c
 
 The sampling plan deliberately uses generous polynomial bounds. With H = dc, δ = n + dc, B = 32(H+δ+1), S = dB+δ and t = 32(S+B+d+δ+c+1), it uses C = 64(t+1)² + j and N = n+d(C−c) for 0 ≤ j ≤ B. These parameters make the proof uniform at the cost of extremely large queries. They differ from the manuscript's choices.
 
+## Joint marks and polynomial query bounds
+
+[JointMarks.lean](GraphCounts/JointMarks.lean) proves `GraphCounts.Mark.Joint.joint_marks`, the joint version of Lemma 4. For a duplicate-free list L of positive lengths it recovers the weighted permutation sum subject to all multiplicities and gcd sums specified by m and f. The decoder accepts answers only on `queries L n c`. The query set does not depend on m or f.
+
+[QueryBounds.lean](GraphCounts/QueryBounds.lean) proves that if n, c and the lengths are at most r and k is the length of L, then every query is at most `bound k r` and the number of distinct queries is at most `bound k r + 1`. For each fixed k the function `bound k` is a polynomial in r. This bound concerns the query set. It does not by itself certify the cost of evaluating the decoder.
+
 ## Reproduce
 
 Install Lean through elan. From this directory run
@@ -47,6 +53,8 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [Scales](GraphCounts/Scales.lean) and [Split](GraphCounts/Split.lean) | The scaled terms form the exact digit expansion plus two nonnegative tails. |
 | [Budget](GraphCounts/Budget.lean), [SmallTail](GraphCounts/SmallTail.lean), [LargeEnergy](GraphCounts/LargeEnergy.lean) and [LargeTail](GraphCounts/LargeTail.lean) | Bounds on the digits, a count of residual shapes, and the two strict half-unit estimates. |
 | [Window](GraphCounts/Window.lean), [RecoverMark](GraphCounts/RecoverMark.lean) and [OneLength](GraphCounts/OneLength.lean) | Explicit sample sizes, composition with graph queries, and correctness for one marked length. |
+| [Slice](GraphCounts/Slice.lean) and [Restrict](GraphCounts/Restrict.lean) | An arbitrary residual filter and its complement have nonnegative rounding errors whose sum is less than one. This proves the filtered decoder correct. |
+| [Shift](GraphCounts/Shift.lean), [JointMarks](GraphCounts/JointMarks.lean) and [QueryBounds](GraphCounts/QueryBounds.lean) | Shift previous gcd constraints, iterate the filtered reduction and bound the nonadaptive query set by a polynomial for a fixed number of marks. |
 | [OneMark](GraphCounts/OneMark.lean) | Alternative to the support filter in Lemma 5. For supplied prime tags it proves the gcd threshold in both directions, uniqueness of a tag and recovery of bounded vectors by congruences. |
 | [Decode](GraphCounts/Decode.lean) | The shifted statistic in Lemma 4, arbitrary-length base expansion, modular peeling under an injectivity hypothesis, and the agreement floor in Lemma 6 under explicit error bounds. |
 | [Tableau](GraphCounts/Tableau.lean) | Unique extension of truth vectors, the bijection between coherent role links and free permutations, and the exact count of deterministic accepting tableaux with explicit domain enumerations and role links. |
@@ -55,4 +63,4 @@ The one-mark variant uses a finite set of distinct primes P in [lo, hi], a prime
 
 ## Outstanding work
 
-The full chain still requires iteration with previous marked statistics held fixed, tag construction and mixed-statistic packing, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.
+The full chain still requires tag construction and mixed-statistic packing, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.

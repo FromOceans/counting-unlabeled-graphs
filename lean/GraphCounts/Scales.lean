@@ -16,10 +16,11 @@ def term (N C d S B H b h : ℕ) :=
 def coef (N C d S B h b : ℕ) :=
   multiplier d S B (sizeAt N C d) h b * T N C d b h
 
-theorem scaled_term (hd : 0 < d) (hb : b ≤ B) (hc : b ≤ C)
-    (hs : sizeAt N C d b ≤ S) (h H : ℕ) :
-    term N C d S B H b h * 2^(h*C) =
-      2^(H*C) * divisor N C d * (C.choose b * coef N C d S B h b) := by
+theorem scale_transport (hd : 0 < d) (hb : b ≤ B) (hc : b ≤ C)
+    (hs : sizeAt N C d b ≤ S) (h H u v : ℕ)
+    (hte : u * den N C d b h = N.factorial * 2^U d C * v) :
+    scale C d S B H * u * 2^(h*C) =
+      2^(H*C) * divisor N C d * (C.choose b * (multiplier d S B (sizeAt N C d) h b * v)) := by
   let s := sizeAt N C d b
   let m := multiplier d S B (sizeAt N C d) h b
   have hm : C.choose b * m * s.factorial * 2^U d b =
@@ -39,13 +40,19 @@ theorem scaled_term (hd : 0 < d) (hb : b ≤ B) (hc : b ≤ C)
           ((C-b).factorial*C.descFactorial b) * (2^(h*b)*2^(h*(C-b))) := by rw [hm]; ring
       _ = _ := by rw [hp,hq,Nat.factorial_mul_descFactorial hc]; rfl
   apply Nat.eq_of_mul_eq_mul_right (den_pos N C d b h hd)
-  change (W d S B * d^C * C.factorial * 2^(H*C) * contribution N C d b h) *
+  change (W d S B * d^C * C.factorial * 2^(H*C) * u) *
     2^(h*C) * den N C d b h =
-    2^(H*C) * (N.factorial * 2^U d C) * (C.choose b * (m * T N C d b h)) * den N C d b h
+    2^(H*C) * (N.factorial * 2^U d C) * (C.choose b * (m * v)) * den N C d b h
   calc
     _ = (W d S B * d^C * C.factorial * 2^(h*C)) * 2^(H*C) *
-        (contribution N C d b h * den N C d b h) := by ring
-    _ = _ := by rw [← hmul,transport N C d b h hd hc]; ring
+        (u * den N C d b h) := by ring
+    _ = _ := by rw [← hmul,hte]; ring
+
+theorem scaled_term (hd : 0 < d) (hb : b ≤ B) (hc : b ≤ C)
+    (hs : sizeAt N C d b ≤ S) (h H : ℕ) :
+    term N C d S B H b h * 2^(h*C) =
+      2^(H*C) * divisor N C d * (C.choose b * coef N C d S B h b) := by
+  exact scale_transport hd hb hc hs h H _ _ (transport N C d b h hd hc)
 
 theorem head_term (hd : 0 < d) (hb : b ≤ B) (hc : b ≤ C)
     (hs : sizeAt N C d b ≤ S) (hh : h ≤ H) :
