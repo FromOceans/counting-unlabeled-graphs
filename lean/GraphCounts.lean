@@ -28,3 +28,4 @@ import GraphCounts.ReverseMerge
 import GraphCounts.GroupSizes
 import GraphCounts.Cover
 import GraphCounts.ScoreImage
+import GraphCounts.CellStatistics

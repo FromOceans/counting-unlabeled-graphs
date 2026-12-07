@@ -155,3 +155,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.combined_covered
 #print axioms GraphCounts.Decode.score_image
 #print axioms GraphCounts.Decode.group_cycles
+#print axioms GraphCounts.Decode.scale_not_dvd
+#print axioms GraphCounts.Decode.fixed_multiplicity
+#print axioms GraphCounts.Decode.cell_statistics
+#print axioms GraphCounts.Decode.cell_score
