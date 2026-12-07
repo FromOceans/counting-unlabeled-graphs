@@ -23,3 +23,4 @@ import GraphCounts.Mixed
 import GraphCounts.Separation
 import GraphCounts.Cells
 import GraphCounts.TagScales
+import GraphCounts.MergeCount

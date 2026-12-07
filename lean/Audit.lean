@@ -125,3 +125,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.triangle_mem
 #print axioms GraphCounts.Decode.triangle_nodup
 #print axioms GraphCounts.Decode.merged_decode
+#print axioms GraphCounts.Decode.no_collision
+#print axioms GraphCounts.Decode.z_append
+#print axioms GraphCounts.Decode.combined_z
+#print axioms GraphCounts.Decode.tuple_count
+#print axioms GraphCounts.Decode.origin_iff
+#print axioms GraphCounts.Decode.recover_group
+#print axioms GraphCounts.Decode.combined_injective
