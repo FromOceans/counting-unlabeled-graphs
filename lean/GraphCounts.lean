@@ -25,3 +25,4 @@ import GraphCounts.Cells
 import GraphCounts.TagScales
 import GraphCounts.MergeCount
 import GraphCounts.ReverseMerge
+import GraphCounts.GroupSizes

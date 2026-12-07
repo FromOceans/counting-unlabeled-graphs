@@ -139,3 +139,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.split_roundtrip
 #print axioms GraphCounts.Decode.reverse_merge
 #print axioms GraphCounts.Decode.admissible_of_cover
+#print axioms GraphCounts.Decode.size_mod
+#print axioms GraphCounts.Decode.size_lt_tag
+#print axioms GraphCounts.Decode.sizes_unique
+#print axioms GraphCounts.Decode.split_sizes
+#print axioms GraphCounts.Decode.coprime_scale
+#print axioms GraphCounts.Decode.total_lt_product
