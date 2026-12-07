@@ -2,6 +2,12 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Main verified reduction
+
+[Reduction.lean](GraphCounts/Reduction.lean) proves `recoverA_correct`. For 0 ≤ c ≤ n put d = n − c. Given the graph counts at the 2d+1 positions returned by `query d`, the executable function `recoverWeight` returns the sum of 2^E over all permutations of n vertices with exactly c vertex cycles. Here E counts the actual orbits on unordered pairs. Every query is fixed before receiving any answers. The theorem `query_bound` bounds the largest index by 64(n+1)² + 2n.
+
+The proof handles d = 0 using a(0). For d > 0 it reads the normalized layer at consecutive indices starting at 64(d+1)². Extending a permutation by fixed points preserves its normalized weight. Grouping by exact support gives the binomial expansion at **every** nonnegative argument, including those below the first query. Finite differences recover the coefficients. Evaluating at n and undoing the normalization gives A(n,c) directly. This proves the oracle identity in Lemma 3. A machine-level polynomial running-time proof remains outstanding.
+
 ## Reproduce
 
 Install Lean through elan. From this directory run
@@ -22,6 +28,8 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [Cycles](GraphCounts/Cycles.lean) | The equivalence closure of one step agrees with the action of the cyclic subgroup. Burnside averaging over this subgroup proves that a permutation of deficit d moves at most 2d points. |
 | [Layers](GraphCounts/Layers.lean) and [Extract](GraphCounts/Extract.lean) | Grouping the actual permutation sum by deficit, numerical tail bounds and base-two extraction in Lemma 3. The intermediate `Estimates` structure separates the combinatorics from the arithmetic. |
 | [Support](GraphCounts/Support.lean), [Stable](GraphCounts/Stable.lean) and [Unconditional](GraphCounts/Unconditional.lean) | An injection into tuples bounds the stratum size. Averaging fixed-edge inequalities proves all remaining estimates. For d ≥ 1 and 64(d+1)² ≤ n ≤ 64(d+1)² + 2d, `read_layer` extracts the normalized deficit-d sum from a(n) with no further hypotheses. |
+| [Extension](GraphCounts/Extension.lean) and [Expansion](GraphCounts/Expansion.lean) | Cyclic subgroup equivalence under extension, fixed edges split into transpositions and fixed endpoints, normalized weight invariance, and the exact support sum. |
+| [Interpolation](GraphCounts/Interpolation.lean) and [Reduction](GraphCounts/Reduction.lean) | Finite-sample interpolation with cached differences, factorial-based binomial evaluation, exact decoding, and the query bound. |
 | [OneMark](GraphCounts/OneMark.lean) | Alternative to the support filter in Lemma 5. For supplied prime tags it proves the gcd threshold in both directions, uniqueness of a tag and recovery of bounded vectors by congruences. |
 | [Decode](GraphCounts/Decode.lean) | The shifted statistic in Lemma 4, arbitrary-length base expansion, modular peeling under an injectivity hypothesis, and the agreement floor in Lemma 6 under explicit error bounds. |
 | [Tableau](GraphCounts/Tableau.lean) | Unique extension of truth vectors, the bijection between coherent role links and free permutations, and the exact count of deterministic accepting tableaux with explicit domain enumerations and role links. |
@@ -30,4 +38,4 @@ The one-mark variant uses a finite set of distinct primes P in [lo, hi], a prime
 
 ## Outstanding work
 
-The full chain still requires support interpolation, marked-cycle recovery, tag construction and mixed-statistic packing, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.
+The full chain still requires marked-cycle recovery, tag construction and mixed-statistic packing, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.

@@ -19,3 +19,13 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.truth_extension
 #print axioms GraphCounts.Tableau.truth_unique
 #print axioms GraphCounts.Tableau.decode_accepting_count
+#print axioms GraphCounts.deficit_ext
+#print axioms GraphCounts.energy_ext
+#print axioms GraphCounts.norm_ext
+#print axioms GraphCounts.fiber_eq
+#print axioms GraphCounts.expansion
+#print axioms GraphCounts.interpolate_correct
+#print axioms GraphCounts.samples_eq
+#print axioms GraphCounts.recoverWeight_correct
+#print axioms GraphCounts.recoverA_correct
+#print axioms GraphCounts.query_bound
