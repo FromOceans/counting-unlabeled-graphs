@@ -12,3 +12,4 @@ import GraphCounts.Marked
 import GraphCounts.Dilation
 import GraphCounts.ClassSize
 import GraphCounts.FixedPairs
+import GraphCounts.Partitions

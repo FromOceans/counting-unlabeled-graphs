@@ -47,3 +47,13 @@ import GraphCounts
 #print axioms GraphCounts.Decode.class_size
 #print axioms GraphCounts.transposed_points
 #print axioms GraphCounts.stable_identity
+#print axioms GraphCounts.periodic_sum
+#print axioms GraphCounts.trace_stride
+#print axioms GraphCounts.trace_product
+#print axioms GraphCounts.power_support
+#print axioms GraphCounts.fixed_trace
+#print axioms GraphCounts.cycles_eq_length
+#print axioms GraphCounts.energy_eq_orbits
+#print axioms GraphCounts.class_formula
+#print axioms GraphCounts.class_weight
+#print axioms GraphCounts.A_partition
