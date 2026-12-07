@@ -98,3 +98,6 @@ import GraphCounts
 #print axioms GraphCounts.Mark.selected_sum
 #print axioms GraphCounts.Mark.orbit_histogram
 #print axioms GraphCounts.Mark.refined_histogram
+#print axioms GraphCounts.Mark.Joint.scaled_test
+#print axioms GraphCounts.Mark.Joint.unweighted_correct
+#print axioms GraphCounts.Mark.Joint.concrete_radix
