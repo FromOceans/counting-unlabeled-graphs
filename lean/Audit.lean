@@ -118,3 +118,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.cell_separation
 #print axioms GraphCounts.Decode.cells_decode
 #print axioms GraphCounts.Decode.matrix_unique
+#print axioms GraphCounts.Decode.scale_gcd
+#print axioms GraphCounts.Decode.tags_compatible
+#print axioms GraphCounts.Decode.merged_product
+#print axioms GraphCounts.Decode.triangle_code
+#print axioms GraphCounts.Decode.triangle_mem
+#print axioms GraphCounts.Decode.triangle_nodup
+#print axioms GraphCounts.Decode.merged_decode
