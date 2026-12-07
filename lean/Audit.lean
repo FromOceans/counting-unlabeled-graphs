@@ -145,3 +145,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.split_sizes
 #print axioms GraphCounts.Decode.coprime_scale
 #print axioms GraphCounts.Decode.total_lt_product
+#print axioms GraphCounts.Decode.read_miss
+#print axioms GraphCounts.Decode.tags_divide
+#print axioms GraphCounts.Decode.absent_pos
+#print axioms GraphCounts.Decode.one_absent
+#print axioms GraphCounts.Decode.coverage_iff
+#print axioms GraphCounts.Decode.sizes_from_score
