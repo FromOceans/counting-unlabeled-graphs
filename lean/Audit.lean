@@ -94,3 +94,7 @@ import GraphCounts
 #print axioms GraphCounts.Mark.stretch_inj
 #print axioms GraphCounts.Mark.stretch_image
 #print axioms GraphCounts.Mark.unweight_sum
+#print axioms GraphCounts.Mark.class_digit
+#print axioms GraphCounts.Mark.selected_sum
+#print axioms GraphCounts.Mark.orbit_histogram
+#print axioms GraphCounts.Mark.refined_histogram
