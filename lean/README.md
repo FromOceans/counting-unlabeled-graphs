@@ -8,6 +8,12 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 The proof handles d = 0 using a(0). For d > 0 it reads the normalized layer at consecutive indices starting at 64(d+1)². Extending a permutation by fixed points preserves its normalized weight. Grouping by exact support gives the binomial expansion at **every** nonnegative argument, including those below the first query. Finite differences recover the coefficients. Evaluating at n and undoing the normalization gives A(n,c) directly. This proves the oracle identity in Lemma 3. A machine-level polynomial running-time proof remains outstanding.
 
+## Recovering a marked statistic
+
+[OneLength.lean](GraphCounts/OneLength.lean) proves `GraphCounts.Mark.one_length`. For d > 0, c ≤ n, m ≤ c and f ≤ dc it recovers the weighted sum over actual permutations having c cycles, exactly m cycles of length d, and sum of gcd(d,x) equal to f over all cycle lengths x. Every cell uses the same finite family of graph counts, indexed by `Plan.oracleIndex`. The theorem assumes only the input ranges and correctness of these answers. Both tail estimates and the sample sizes have proofs.
+
+The sampling plan deliberately uses generous polynomial bounds. With H = dc, δ = n + dc, B = 32(H+δ+1), S = dB+δ and t = 32(S+B+d+δ+c+1), it uses C = 64(t+1)² + j and N = n+d(C−c) for 0 ≤ j ≤ B. These parameters make the proof uniform at the cost of extremely large queries. They differ from the manuscript's choices.
+
 ## Reproduce
 
 Install Lean through elan. From this directory run
@@ -38,6 +44,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [Periods](GraphCounts/Periods.lean) and [CycleBridge](GraphCounts/CycleBridge.lean) | Periodic fixed-point sums and cyclic averaging prove that the list energy is the actual number of edge orbits. This holds in any ordering of the full cycle partition. |
 | [Partitions](GraphCounts/Partitions.lean) | The full conjugacy class formula, including fixed points. `A_partition` identifies the sum recovered from the oracle with the weighted integer-partition sum. |
 | [Residual](GraphCounts/Residual.lean) and [Restore](GraphCounts/Restore.lean) | Bijection deleting all marked cycles. `anchor_identity` proves the exact sum over residual size and gcd loss with cleared denominators. `same_diagonal` proves that the residual totals agree when the number of marked cycles varies at fixed offset. |
+| [Scales](GraphCounts/Scales.lean) and [Split](GraphCounts/Split.lean) | The scaled terms form the exact digit expansion plus two nonnegative tails. |
+| [Budget](GraphCounts/Budget.lean), [SmallTail](GraphCounts/SmallTail.lean), [LargeEnergy](GraphCounts/LargeEnergy.lean) and [LargeTail](GraphCounts/LargeTail.lean) | Bounds on the digits, a count of residual shapes, and the two strict half-unit estimates. |
+| [Window](GraphCounts/Window.lean), [RecoverMark](GraphCounts/RecoverMark.lean) and [OneLength](GraphCounts/OneLength.lean) | Explicit sample sizes, composition with graph queries, and correctness for one marked length. |
 | [OneMark](GraphCounts/OneMark.lean) | Alternative to the support filter in Lemma 5. For supplied prime tags it proves the gcd threshold in both directions, uniqueness of a tag and recovery of bounded vectors by congruences. |
 | [Decode](GraphCounts/Decode.lean) | The shifted statistic in Lemma 4, arbitrary-length base expansion, modular peeling under an injectivity hypothesis, and the agreement floor in Lemma 6 under explicit error bounds. |
 | [Tableau](GraphCounts/Tableau.lean) | Unique extension of truth vectors, the bijection between coherent role links and free permutations, and the exact count of deterministic accepting tableaux with explicit domain enumerations and role links. |
@@ -46,4 +55,4 @@ The one-mark variant uses a finite set of distinct primes P in [lo, hi], a prime
 
 ## Outstanding work
 
-The full chain still requires the scaled digit decomposition and numerical tail bounds for the marked sum, tag construction and mixed-statistic packing, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.
+The full chain still requires iteration with previous marked statistics held fixed, tag construction and mixed-statistic packing, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.

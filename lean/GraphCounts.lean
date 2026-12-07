@@ -14,3 +14,4 @@ import GraphCounts.ClassSize
 import GraphCounts.FixedPairs
 import GraphCounts.Partitions
 import GraphCounts.Restore
+import GraphCounts.OneLength
