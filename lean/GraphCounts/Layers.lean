@@ -1,7 +1,6 @@
 import GraphCounts.Prefix
 
-/-! The carry argument in Lemma 3. The three combinatorial estimates are
-    explicit hypotheses. No tail estimate or digit identity is assumed. -/
+/-! The carry argument in Lemma 3. The geometric inputs are proved in Unconditional. -/
 namespace GraphCounts
 noncomputable section
 open Finset
@@ -29,8 +28,8 @@ theorem grouped (n : ℕ) :
 structure Estimates (n : ℕ) : Prop where
   count (i : ℕ) : (stratum n i).card ≤ n ^ (2*i)
   low (p : PermN n) : cut n (deficit p) ≤ E p
-  near (p : PermN n) : E p + n * deficit p ≤ n.choose 2 + 2 * deficit p ^ 2
-  far (p : PermN n) : 2 * E p + n * deficit p ≤ n*n
+  near (p : PermN n) : E p + n * deficit p ≤ n.choose 2 + 2 * deficit p ^ 2 + 2 * deficit p
+  far (p : PermN n) : 2 * E p + n * deficit p ≤ n*n + 2*n
 
 theorem layer_eq {n : ℕ} (h : Estimates n) (i : ℕ) :
     weight n i = 2 ^ cut n i * digit n i := by
@@ -64,8 +63,8 @@ theorem exp_budget {n i b t : ℕ} (h : Estimates n) (hn : n ≤ 2 ^ b)
 /-- Purely numerical part of the two-regime estimate. -/
 theorem budget_arithmetic {n d i e : ℕ} (hd : 1 ≤ d)
     (hn : 64*(d+1)^2 ≤ n) (hi : d < i)
-    (near : e + n*i ≤ n.choose 2 + 2*i^2)
-    (far : 2*e + n*i ≤ n*n) :
+    (near : e + n*i ≤ n.choose 2 + 2*i^2 + 2*i)
+    (far : 2*e + n*i ≤ n*n + 2*n) :
     e + 5*(d+1)*(2*i) + 5*(d+1) + 1 ≤ cut n d := by
   unfold cut
   have hm : n*n ≤ 2*n.choose 2 + n + 1 := by
@@ -75,14 +74,13 @@ theorem budget_arithmetic {n d i e : ℕ} (hd : 1 ≤ d)
       rw [Nat.mul_sub_left_distrib, Nat.mul_one, Nat.sub_add_cancel (by nlinarith)]
     omega
   apply Nat.le_sub_of_add_le
-  by_cases hs : i ≤ 2*(d+1)
+  by_cases hs : i ≤ 2*d+4
   · have ha := Nat.mul_le_mul_left n (show d+1 ≤ i by omega)
     have hb := Nat.mul_le_mul_left (d+1) hs
     have hc := Nat.pow_le_pow_left hs 2
     nlinarith
   · have hgap : 20*(d+1) ≤ n := by nlinarith
-    have hx := Nat.mul_le_mul (show 2*d+3 ≤ i by omega) (Nat.sub_le n (20*(d+1)))
-    have hy := Nat.mul_le_mul_right (n-20*(d+1)) (show 2*d+3 ≤ i by omega)
+    have hy := Nat.mul_le_mul_right (n-20*(d+1)) (show 2*d+5 ≤ i by omega)
     have hz := Nat.sub_add_cancel hgap
     nlinarith [congrArg (fun j => i*j) hz, congrArg (fun j => d*j) hz]
 

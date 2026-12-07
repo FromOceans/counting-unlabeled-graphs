@@ -5,6 +5,9 @@ import GraphCounts
 #print axioms GraphCounts.witness_card
 #print axioms GraphCounts.carry_criterion
 #print axioms GraphCounts.support_le
+#print axioms GraphCounts.support_count
+#print axioms GraphCounts.stable_bounds
+#print axioms GraphCounts.estimates
 #print axioms GraphCounts.read_layer
 #print axioms GraphCounts.OneMark.threshold
 #print axioms GraphCounts.OneMark.unique_tag

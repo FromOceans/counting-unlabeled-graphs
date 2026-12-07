@@ -50,11 +50,11 @@ theorem digit_fits (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
   intro p hp
   have ha := h.near p
   rw [(mem_filter.mp hp).2] at ha
-  have he : E p - cut n d ≤ 2*d^2 := by unfold cut; omega
-  have hbudget : 2*d^2 + 5*(d+1)*(2*d) < n := by nlinarith
+  have he : E p - cut n d ≤ 2*d^2 + 2*d := by unfold cut; omega
+  have hbudget : 2*d^2 + 2*d + 5*(d+1)*(2*d) < n := by nlinarith
   omega
 
-theorem read_layer (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+theorem read_layer_of_estimates (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
     (hu : n ≤ 64*(d+1)^2 + 2*d) :
     (n.factorial * a n / 2 ^ cut n d) % 2^n = digit n d := by
   have hd' : d ≤ n := by nlinarith
