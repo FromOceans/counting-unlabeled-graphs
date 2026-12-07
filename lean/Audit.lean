@@ -101,3 +101,9 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Joint.scaled_test
 #print axioms GraphCounts.Mark.Joint.unweighted_correct
 #print axioms GraphCounts.Mark.Joint.concrete_radix
+#print axioms GraphCounts.Decode.cross_gcd
+#print axioms GraphCounts.Decode.cross_G
+#print axioms GraphCounts.Decode.mixed_row
+#print axioms GraphCounts.Decode.mixed_energy
+#print axioms GraphCounts.Decode.tail_lt
+#print axioms GraphCounts.Decode.greedy_correct

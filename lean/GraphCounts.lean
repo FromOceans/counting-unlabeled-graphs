@@ -19,3 +19,4 @@ import GraphCounts.QueryBounds
 import GraphCounts.Unweight
 import GraphCounts.OrbitHistogram
 import GraphCounts.JointHistogram
+import GraphCounts.Mixed
