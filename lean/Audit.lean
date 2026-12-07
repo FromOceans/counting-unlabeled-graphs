@@ -29,3 +29,16 @@ import GraphCounts
 #print axioms GraphCounts.recoverWeight_correct
 #print axioms GraphCounts.recoverA_correct
 #print axioms GraphCounts.query_bound
+#print axioms GraphCounts.Decode.energy_eq
+#print axioms GraphCounts.Decode.energy_restore
+#print axioms GraphCounts.Decode.residual_length
+#print axioms GraphCounts.Decode.large_residual
+#print axioms GraphCounts.Decode.clear_multiplier
+#print axioms GraphCounts.Decode.blocks_sum
+#print axioms GraphCounts.Decode.markedDecoder_correct
+#print axioms GraphCounts.Decode.z_dilate
+#print axioms GraphCounts.Decode.F_max
+#print axioms GraphCounts.Decode.F_coprime
+#print axioms GraphCounts.Decode.odd_F
+#print axioms GraphCounts.Decode.energy_dilate
+#print axioms GraphCounts.Decode.histogram
