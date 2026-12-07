@@ -16,3 +16,4 @@ import GraphCounts.Partitions
 import GraphCounts.Restore
 import GraphCounts.OneLength
 import GraphCounts.QueryBounds
+import GraphCounts.Unweight

@@ -89,3 +89,8 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Joint.bound_poly
 #print axioms GraphCounts.Mark.Joint.query_le
 #print axioms GraphCounts.Mark.Joint.query_card
+#print axioms GraphCounts.Mark.stretch_number
+#print axioms GraphCounts.Mark.stretch_weight
+#print axioms GraphCounts.Mark.stretch_inj
+#print axioms GraphCounts.Mark.stretch_image
+#print axioms GraphCounts.Mark.unweight_sum
