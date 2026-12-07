@@ -151,3 +151,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.one_absent
 #print axioms GraphCounts.Decode.coverage_iff
 #print axioms GraphCounts.Decode.sizes_from_score
+#print axioms GraphCounts.Decode.split_positive
+#print axioms GraphCounts.Decode.combined_covered
+#print axioms GraphCounts.Decode.score_image
+#print axioms GraphCounts.Decode.group_cycles
