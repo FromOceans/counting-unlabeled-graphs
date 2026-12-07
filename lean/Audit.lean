@@ -112,3 +112,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.tag_gap
 #print axioms GraphCounts.Decode.tagged_separated
 #print axioms GraphCounts.Decode.sorted_decode
+#print axioms GraphCounts.Decode.retained_inj
+#print axioms GraphCounts.Decode.G_bound
+#print axioms GraphCounts.Decode.digit_bound
+#print axioms GraphCounts.Decode.cell_separation
+#print axioms GraphCounts.Decode.cells_decode
+#print axioms GraphCounts.Decode.matrix_unique

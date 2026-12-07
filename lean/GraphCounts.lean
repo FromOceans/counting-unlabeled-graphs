@@ -21,3 +21,4 @@ import GraphCounts.OrbitHistogram
 import GraphCounts.JointHistogram
 import GraphCounts.Mixed
 import GraphCounts.Separation
+import GraphCounts.Cells
