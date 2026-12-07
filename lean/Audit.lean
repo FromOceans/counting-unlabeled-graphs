@@ -42,3 +42,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.odd_F
 #print axioms GraphCounts.Decode.energy_dilate
 #print axioms GraphCounts.Decode.histogram
+#print axioms GraphCounts.Decode.z_product
+#print axioms GraphCounts.Decode.z_restore
+#print axioms GraphCounts.Decode.class_size
+#print axioms GraphCounts.transposed_points
+#print axioms GraphCounts.stable_identity

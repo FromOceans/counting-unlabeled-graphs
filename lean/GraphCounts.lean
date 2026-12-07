@@ -10,3 +10,5 @@ import GraphCounts.Unconditional
 import GraphCounts.Reduction
 import GraphCounts.Marked
 import GraphCounts.Dilation
+import GraphCounts.ClassSize
+import GraphCounts.FixedPairs
