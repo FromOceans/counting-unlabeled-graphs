@@ -1,0 +1,548 @@
+% Compile with pdflatex twice, or with tectonic exact.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\unary}{\#\mathrm{P}_1}
+\newcommand{\fp}{\mathrm{FP}}
+\newcommand{\pairs}[1]{\binom{#1}{2}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\title{The Complexity of Counting Unlabeled Graphs}
+\author{}
+\date{}
+\begin{document}
+\makeatletter
+\begin{center}
+  {\LARGE\@title\par}
+  \ifx\@author\@empty\else\medskip{\large\@author\par}\fi
+\end{center}
+\makeatother
+\begin{abstract}
+Let $a(n)$ count the isomorphism classes of simple undirected graphs on
+$n$ vertices. We give a polynomial-time nonadaptive reduction from every
+unary counting function in $\unary$ to the sequence $a(n)$. The reduction
+recovers joint statistics of permutations from the binary digits of
+Burnside sums. Products of primes then encode finite relations, and
+greatest common divisors test agreement on shared coordinates.
+Consequently, a polynomial-time algorithm for $a(n)$ would imply
+$\mathrm E=\mathrm{NE}$.
+\end{abstract}
+
+\section{Introduction}
+Wilf asked what constitutes an effective answer to an enumeration
+problem~\cite{wilf}. The conjecture that counting unlabeled graphs takes
+superpolynomial time in the number of vertices is recorded by
+Pak~\cite[Conjecture~1.1]{pak}. We consider all simple undirected graphs,
+including disconnected graphs and graphs with isolated vertices.
+Throughout, the input is $1^n$ and the output is written in binary.
+
+A function belongs to $\unary$ if it counts the strings of a prescribed
+polynomial length accepted by a fixed polynomial-time verifier on unary
+input. Write $f\leq^{\mathrm P}_{\mathrm{tt}}a$ if a polynomial-time
+algorithm can list all its queries to $a$ before receiving any answers
+and then compute $f$ in polynomial time from the answers.
+\begin{theorem}\label{thm:main}
+For every $f\in\unary$, we have $f\leq^{\mathrm P}_{\mathrm{tt}}a$.
+\end{theorem}
+\begin{corollary}\label{cor:main}
+The function $a$ lies in $\fp$ if and only if $\unary\subseteq\fp$.
+Either statement implies $\mathrm E=\mathrm{NE}$.
+\end{corollary}
+\begin{proof}
+The forward implication follows from Theorem~\ref{thm:main}.
+For the converse, $n!a(n)$ counts pairs consisting of a labeled graph
+and a permutation preserving its edges, by the orbit--stabilizer theorem.
+Such pairs have unique polynomial-length encodings and can be verified
+in polynomial time. Compute this count and divide by $n!$.
+
+If $\unary\subseteq\fp$, every unary language in $\mathrm{NP}$ is in
+$\mathrm P$ by testing whether its witness count is positive.
+For $L\in\mathrm{NE}$, encode $x$ by $1^N$, where the binary expansion
+of $N$ is $1x$. The resulting unary language is in $\mathrm{NP}$ since
+$2^{O(|x|)}=N^{O(1)}$. A deterministic polynomial-time algorithm for
+that language decides $L$ in time $2^{O(|x|)}$.
+\end{proof}
+
+The corollary gives a conditional obstruction to a polynomial-time
+algorithm. It does not assume that $a$ itself belongs to $\unary$.
+The distinction matters because verifying a labeled graph together
+with an automorphism counts each isomorphism class $n!$ times.
+
+The proof of Theorem~\ref{thm:main} has two parts. First we extract
+statistics of several permutations using only the numbers $a(N)$.
+The key step is to add many cycles of one length. Their interaction
+with the remaining cycles shifts the binary expansion by an amount
+that depends on the statistic we want to read. Varying the number
+of added cycles separates the contributions by interpolation.
+
+We then use those statistics to count finite relational structures.
+The connection between unary counting and fixed first-order sentences
+is well established~\cite[Theorem~3.1]{beame}. We give a direct
+computation-tableau construction to track the multiplicities introduced
+by our encoding.
+
+\section{Separating cycle statistics}
+For a permutation let $L$ be its multiset of cycle lengths, $m_i(L)$
+the multiplicity of $i$, and $o(L)$ the number of odd cycles. Define
+\[
+ z(L)=\prod_i i^{m_i(L)}m_i(L)!,\qquad
+ G(L,R)=\sum_{x\in L}\sum_{y\in R}\gcd(x,y),\qquad
+ F_d(L)=\sum_{x\in L}\gcd(d,x).
+\]
+All sums count occurrences. Let $E(L)$ denote the number of orbits on
+unordered pairs of distinct vertices. A cycle of length $i$ contributes
+$\lfloor i/2\rfloor$ internal orbits, and two distinct cycles of lengths
+$i,j$ contribute $\gcd(i,j)$ orbits between them. Thus
+\begin{equation}\label{eq:burnside}
+ 2E(L)=G(L,L)-o(L),\qquad
+ N!a(N)=\sum_{\pi\in S_N}2^{E(L(\pi))}.
+\end{equation}
+Indeed, each invariant graph is a union of pair orbits.
+There are $N!/z(L)$ permutations of type $L$. We call $2^{E(L)}$
+the weight of each such permutation.
+
+\begin{lemma}\label{lem:cycles}
+The total weight $A(n,c)$ of permutations on $n$ points with $c$ cycles
+can be computed in polynomial time with access to $a$.
+\end{lemma}
+\begin{proof}
+Let $T(s,b)$ be the total weight of fixed-point-free permutations on
+$s$ points with $b$ cycles. Set $T(0,0)=1$ and use zero for impossible
+parameters. A permutation on $N$ points with $N-d$ cycles moves $s\le 2d$
+points. The fixed points account for
+$\pairs{N-s}+(N-s)(s-d)$ pair orbits. Consequently
+\begin{equation}\label{eq:deficit}
+ N!a(N)=\sum_{d=0}^{N-1}2^{\pairs N-Nd}P_d(N),\qquad
+ P_d(X)=\sum_{s=d}^{2d}\binom Xs 2^{ds-\pairs s}T(s,s-d).
+\end{equation}
+The polynomial $P_d$ has degree at most $2d$ and takes integer values
+at nonnegative integers.
+
+Fix $D\ge1$ and take $N=64(D+1)^2,\ldots,64(D+1)^2+2D$.
+A permutation of deficit $d$ is a product of $d$ transpositions.
+Pairs between moved and fixed points alone lose $d(N-s)$ orbits
+relative to the identity. For $d\le2D+2$ this gives
+\[
+ P_d(N)\le N^{2d}2^{2d^2}\le 2^{N/2}.
+\]
+To bound carries, divide \eqref{eq:deficit} by $2^{\pairs N-ND}$.
+Terms with $D<d\le2D+2$ contribute at most
+$\sum_{j\ge1}2^{-jN+N/2}$. For larger $d$ use
+$2E\le G(L,L)\le N(N-d)$ to bound their contribution by
+\[
+ \sum_{d\ge 2D+3}2^{2d\log_2 N-(d-1)N/2+ND}.
+\]
+Its first term is at most $2^{-N/2}$ and its ratio is $N^2 2^{-N/2}$.
+The two tails together are less than one. We may therefore read
+$P_D(N),P_{D-1}(N),\ldots,P_0(N)$ as successive base-$2^N$ digits
+of the integer part, starting at the units digit.
+
+Interpolation in the basis $\binom Xs$ recovers each $T(s,s-d)$ for
+$d\le D$. Take $D\ge n$ and restore $f$ fixed points to obtain
+\[
+ A(n,c)=\sum_{f=0}^{c}\binom nf 2^{\pairs f+f(c-f)}T(n-f,c-f).
+ \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:anchors}
+For any fixed number of specified positive lengths $d$, the totals
+$A(n,c)$ can be refined jointly by $m_d$ and $F_d$ in polynomial time
+with access to $a$. The lengths may be polynomially large in $n$.
+\end{lemma}
+\begin{proof}
+We add one length $d$ at a time. Fix an integer $\Delta$ and vary $C$,
+taking $N=dC+\Delta$ points and $C$ cycles. Remove every $d$-cycle.
+The remaining multiset $R$ has $b$ cycles on $s=db+\Delta$ points.
+Put
+\[
+ h=db-F_d(R),\qquad U(b)=b\lfloor d/2\rfloor+d\pairs b.
+\]
+Write $T_{b,h}$ for the total weight of all such residual permutations
+on $s$ points, excluding $d$-cycles. These totals are independent of $C$.
+Since $E(L)=E(R)+U(C)-U(b)-h(C-b)$, counting the ways of restoring
+the removed cycles gives
+\begin{equation}\label{eq:anchor}
+ Z(C):=\frac{A(N,C)d^C C!}{N!\,2^{U(C)}}
+ =\sum_{b,h}\fall Cb\frac{d^b T_{b,h}}{s!}\,2^{hb-U(b)-hC},
+\end{equation}
+where $\fall Cb=C!/(C-b)!$ and only feasible terms occur.
+For $i<d$ we have $d-i\le d-\gcd(i,d)$. Hence the sum of the negative
+deviations from $d$ in absolute value is at most $h$, and the positive
+deviations sum to at most $|\Delta|+h$. Since no residual length equals
+$d$, we have $b\le|\Delta|+2h$.
+
+To recover all $h\le H$, choose
+\[
+ \begin{gathered}
+ B=32(H+|\Delta|+1),\qquad S=dB+|\Delta|,\qquad W=S!\,2^{U(B)},\\
+ C_0=4096(S+B+d+10)^3,\qquad C=C_0,\ldots,C_0+B.
+ \end{gathered}
+\]
+In $WZ(C)$ the terms with $b\le B$ have the form
+$\sum_h Q_h(C)2^{-hC}$, where
+\[
+ Q_h(X)=\sum_{b\le B}\fall Xb
+ \frac{W d^b 2^{hb-U(b)}}{(db+\Delta)!}\,T_{b,h}.
+\]
+Omit infeasible indices. Each coefficient in the falling factorial
+basis is an integer since $s\le S$ and $U(b)\le U(B)$.
+Using $\sum_h T_{b,h}\le s!2^{\pairs s}$ and $h\le db$ gives
+\begin{equation}\label{eq:small}
+ \sum_h Q_h(C)\le W(B+1)(dC)^B2^{\pairs S+dB^2}<2^{C/4}.
+\end{equation}
+For the last inequality take binary logarithms and use
+$\log_2 S!\le S\log_2 S$ and $dB^2\le S^2$.
+Thus the terms with $b\le B$ and $h>H$ contribute less than
+$2^{-HC-1}$.
+
+For $b>B$, let $l_1,\ldots,l_C$ be the lengths before removal.
+The bound $\gcd(x,y)\le\min(x,y)$ gives
+\[
+ NC-2E(L)\ge\sum_{i<j}|l_i-l_j|\ge b(C-|\Delta|)/2.
+\]
+Indeed, for each $l_i\ne d$ we have
+$\sum_j|l_i-l_j|\ge|Cl_i-N|\ge C-|\Delta|$, and each pair is counted
+at most twice. Since $2U(C)\ge dC^2-C$, we obtain
+\[
+ E(L)-U(C)\le (|\Delta|+1)C/2-b(C-|\Delta|)/4.
+\]
+There are at most $N^b$ residual types for each $b$, and the factor
+multiplying $2^{E(L)-U(C)}$ in $Z(C)$ for a single type is
+$\fall Cb d^b/z(R)\le(dC)^b$. Using $|\Delta|\le C/4$ and
+$\log_2(NdC)\le C/16$, we bound this second tail in $WZ(C)$ by
+\[
+ W\,2^{(|\Delta|+1)C/2}\sum_{b>B}2^{-bC/8}<2^{-HC-1}.
+\]
+Here $W<2^{C/4}$ follows from the numerical bound in
+\eqref{eq:small}. The two tails total less than $2^{-HC}$.
+
+The base-$2^C$ digits of $\lfloor 2^{HC}WZ(C)\rfloor$ now give
+$Q_H(C),\ldots,Q_0(C)$. Interpolating at the $B+1$ choices of $C$
+recovers $T_{b,h}$ for $h\le H$, since every such $b$ is at most $B$.
+For the target $(n,c)$ take $\Delta=n-dc$ and $H=dc$.
+Restoring $c-b$ cycles gives $m_d=c-b$, $F_d=dc-h$ and the multiplier
+\[
+ \frac{n!}{s!\,d^{c-b}(c-b)!}\,2^{U(c)-U(b)-h(c-b)}
+\]
+on $T_{b,h}$ for $b\le c$.
+
+Finally, for each previously specified $e\ne d$, fix $m_e$ and the
+shifted statistic
+\[
+ F_e(L)-C\gcd(e,d)=F_e(R)-b\gcd(e,d).
+\]
+This restriction is independent of $C$ on the residual side, and
+restricting a nonnegative sum preserves both tail bounds. After
+restoration add $c\gcd(e,d)$ to the shifted statistic. All ranges are
+polynomial, and the number of iterations is fixed.
+\end{proof}
+
+
+\section{Joint statistics of permutations}
+\begin{lemma}\label{lem:joint}
+Fix $k$. Given $n_1,\ldots,n_k$, one can use $a$ to count tuples of
+permutations on the respective labeled sets, classified jointly by their
+cycle counts $c_i$, fixed-point counts $m_1(L_i)$, and all values
+$G(L_i,L_j)$. The running time is polynomial in $\sum_i n_i$.
+\end{lemma}
+\begin{proof}
+We first remove the weight in Lemma~\ref{lem:anchors} while retaining
+the value of $E$. For a target size $n$, choose an odd prime $t$
+larger than $\log_2(n!)$ and all specified lengths. On $tn$ points with
+$c$ cycles require $F_t=tc$. Every cycle length is then divisible by
+$t$, so the type is $tL$ for a type $L$ on $n$ points. We have
+\[
+ z(tL)=t^c z(L),\qquad E(tL)=tE(L)+\lfloor t/2\rfloor o(L).
+\]
+The original statistics are available from $o(L)=2c-F_2(tL)$,
+$F_e(L)=F_e(tL)$ and $m_e(L)=m_{te}(tL)$ for the original lengths $e$.
+In each class with fixed $o=o(L)$ multiply the weighted sum by
+$n!t^c/((tn)!\,2^{\lfloor t/2\rfloor o})$. The result is the sum of
+$(2^t)^{E(L)}$ over the original permutations in the class. Each
+coefficient is at most $n!<2^t$, so reading digits recovers the
+unweighted counts.
+
+Omit empty groups. For $k=1$ use \eqref{eq:burnside}. Otherwise write
+$n=\sum_i n_i$, $B=2^{k+5}(n+2)^4$, and choose primes
+\[
+ P_i\in[B^{2^i},2B^{2^i}],\qquad M=\prod_i P_i,\qquad
+ D_i=M/P_i,\qquad N=\sum_i D_i n_i.
+\]
+Such primes can be found by sieving, by Bertrand's postulate. We have
+$N<M$ since $\sum_i n_i/P_i<1$. A length at most $N$ cannot be
+divisible by two different $D_i$, whose least common multiple is $M$.
+
+For every $e\mid 2M$ obtain $F_e$ on $N$ points. If $C_d$ counts the
+cycles of length divisible by $d$, then
+\[
+ F_e=\sum_{d\mid e}\varphi(d)C_d
+\]
+by the divisor identity for Euler's totient function. Triangular
+inversion recovers all $C_d$ for $d\mid 2M$. Require $\sum_i C_{D_i}$
+to equal the total number of cycles. This assigns each cycle to a unique
+group. Divide lengths in group $i$ by $D_i$, and call their sum $s_i$.
+Then $0\le s_i<P_i$ and $\sum_i D_i s_i=N$. Reducing the equality
+modulo $P_i$ forces $s_i=n_i$. In particular $c_i=C_{D_i}$,
+$o(L_i)=c_i-C_{2D_i}$ and $m_1(L_i)=m_{D_i}$ on the enlarged type.
+
+Every unscaled length is less than every $P_i$. Thus the orbit count
+$E'$ of the enlarged type satisfies
+\begin{equation}\label{eq:packing}
+ 2E'+\sum_i o(L_i)
+ =\sum_i D_iG(L_i,L_i)
+  +\sum_{i<j}\frac{M}{P_iP_j}\,2G(L_i,L_j).
+\end{equation}
+Indeed, a cross-group greatest common divisor acquires exactly the
+factor $M/(P_iP_j)$. Each weight in \eqref{eq:packing} lies between
+$B^v$ and $2^kB^v$, where $v$ is obtained from $\sum_i2^i$ by deleting
+one or two distinct summands. These exponents are distinct. Consecutive
+weights in decreasing order have ratio greater than $2n^2+1$, and
+each digit is at most $2n^2$. The geometric series bound makes the sum
+of all smaller terms less than the current weight. Successive integer
+division therefore recovers all digits.
+
+The enlarged type has centralizer size $\prod_i D_i^{c_i}z(L_i)$.
+Multiplying its permutation count by
+$\bigl(\prod_i n_i!D_i^{c_i}\bigr)/N!$ gives the desired tuple count.
+This factor is constant within each retained class. There are only
+$2^{k+1}$ divisors of $2M$, and all sizes are polynomial for fixed $k$.
+\end{proof}
+
+\section{Encoding relations by cycle lengths}
+Fix a number $k$ of coordinate positions, each with $m$ possible values.
+A table on a nonempty set $S\subseteq\{1,\ldots,k\}$ is a subset of the
+Cartesian product of the corresponding value sets. Two rows on $S,T$
+agree if they coincide on $S\cap T$.
+\begin{lemma}\label{lem:tables}
+For a fixed collection of named tables, each belonging to a prescribed
+partition of its full Cartesian product, one can count assignments of
+the tables subject to prescribed row counts and counts of agreeing
+pairs of rows. We may also require that distinct rows of a given
+table share no coordinate. The computation takes polynomial time in $m$ with
+access to $a$. Counts of ordered pairs within a table are allowed.
+\end{lemma}
+\begin{proof}
+Represent each table by one permutation from Lemma~\ref{lem:joint}.
+We first construct auxiliary permutations that detect divisibility by
+primes in a chosen interval.
+
+\smallskip\noindent\textit{Prime intervals.}
+To force a type $L$ to consist of the first $h$ primes, prescribe $h$
+cycles, no fixed points, total length $N_L$ equal to the sum of these
+primes, and $G(L,L)=N_L+h(h-1)$. The last equality forces pairwise
+coprimality. The least prime factors of the cycles are $h$ distinct
+primes, so equality of sums forces the desired type. For a segment
+$P$ of consecutive primes, subtracting the two prefix statistics against
+$L$ and then subtracting $|P|\,|L|$ gives
+\[
+ J_P(L)=\sum_{x\in L}\sum_{\substack{p\in P\\p\mid x}}(p-1),
+\]
+where $|L|$ counts cycles. An empty prefix contributes zero.
+
+\smallskip\noindent\textit{Encoding one row.}
+Set $C=m^k$, $A=(k+2)2^{k+2}$, $w_j=A+2^j$, and
+$\delta=1/(100(k+1)(C+1)^2)$. Choose an integer
+$B>100\cdot2^k(C+1)^2$. For each $j$ we need a segment $P_j$ of
+$m$ consecutive primes with minimum $L_j$ such that
+\[
+ P_j\subseteq[L_j,(1+\delta)L_j]\subseteq[B^{w_j},2B^{w_j}].
+\]
+To find them, put $X=B^{w_j}$ and split $[X,3X/2]$ into
+$\lceil2/\delta\rceil$ equal subintervals. The prime number theorem
+gives $\gg X/\log X$ primes in this range. For sufficiently large
+polynomial $B$, some subinterval contains at least $m$ primes for
+each $j$. Doubling $B$ until all searches succeed and sieving takes
+polynomial time. The segments are disjoint.
+
+For $S$ put $L_S=\prod_{j\in S}L_j$ and $W_S=\sum_{j\in S}w_j$.
+For a table with $c\le C$ rows require $c$ cycles and impose
+\begin{align}
+ cL_S &\le N_L\le c(1+\delta)^{|S|}L_S,\label{eq:mass}\\
+ c(L_j-1)&\le J_{P_j}(L)\le c((1+\delta)L_j-1)
+ \qquad(j\in S).\label{eq:events}
+\end{align}
+An empty table has size zero. For each $j$, \eqref{eq:events} forces
+exactly $c$ incidences $(x,p)$ with $p\in P_j$ dividing $x$.
+Indeed, the ranges for neighboring incidence counts are disjoint
+because $c\delta L_j<L_j-1$.
+
+For a cycle $x$ let $V(x)$ be the sum of $w_j$ over its incidences
+with the specified segments. Since $x\ge B^{V(x)}$ and
+$N_L<B^{W_S+1}$ by \eqref{eq:mass}, we have $V(x)\le W_S$.
+The sum over cycles is $cW_S$, so equality holds for every cycle.
+As $A>k2^k$, precisely $|S|$ incidences are needed to reach $W_S$.
+Subtracting $|S|A$ leaves $|S|$ powers of two summing to
+$\sum_{j\in S}2^j$. The binary sum has $|S|$ ones, so no carry
+occurred. Each coordinate occurs once. Every cycle is now at least
+$L_S$. An extra factor on any cycle would make the total at least
+$(c+1)L_S$, contradicting \eqref{eq:mass} since
+$c((1+\delta)^k-1)<1$. Thus a cycle is exactly a product of one
+prime per coordinate. Conversely every collection of such rows passes
+both tests.
+
+\smallskip\noindent\textit{Agreement and normalization.}
+For tables $L,R$ on $S,T$ put $I=S\cap T$ and $L_\varnothing=1$.
+The greatest common divisor of two rows is the product of the primes
+at their matching coordinates. Consequently
+\begin{equation}\label{eq:agreement}
+ \left\lfloor G(L,R)/L_I\right\rfloor
+ =\#\{(x,y)\in L\times R:x|_I=y|_I\}.
+\end{equation}
+After division, an agreeing pair contributes between $1$ and
+$(1+\delta)^k$, and a disagreeing pair at most $(1+\delta)^k/B$.
+The total excess over the integer on the right is bounded by
+$C^2((1+\delta)^k-1+(1+\delta)^k/B)<1$.
+
+A self-agreement count of $c$ excludes duplicates since the diagonal
+already contributes $c$. Distinct rows share no coordinate precisely
+when $G(L,L)=N_L+c(c-1)$, since all off-diagonal terms must equal one.
+Pairwise disjoint cells on $S$ whose sizes
+sum to $m^{|S|}$ form a partition. Over all cells in such a partition
+the product of centralizer sizes is the constant
+\[
+ Z_S=\prod_{j\in S}\left(\prod_{p\in P_j}p\right)^{m^{|S|-1}}.
+\]
+Indeed, each row occurs once and all multiplicity factorials are one.
+
+Enumerate all permitted sizes and statistics, using a separate group
+for each cell and each auxiliary prefix. Within each accepted class,
+divide the tuple count by the product of the factorials of all group
+sizes in vertices. Multiply by $Z_S$ for every partition and by
+$z(L)$ for every prefix. Each assignment now has weight one, and its
+sizes and statistics determine a unique summand. All ranges are
+polynomial because the number of groups and the exponents $w_j$ are
+fixed.
+\end{proof}
+
+
+\section{From tables to accepting computations}
+\begin{lemma}\label{lem:logic}
+Fix a finite relational vocabulary of positive arities and a finite
+list of universal sentences with quantifier-free matrices and
+equality. Given $m$ and prescribed cardinalities for any of the
+relations, one can count the satisfying structures on the labeled
+domain $[m]$ in polynomial time with access to $a$.
+\end{lemma}
+\begin{proof}
+We describe how to use Lemma~\ref{lem:tables}. Represent every relation
+by two cells, one for truth and one for falsity. We may sum over
+unspecified cardinalities since there are only a fixed number of
+tables. In particular a test for zero agreeing pairs can be imposed
+without prescribing any other agreement count.
+
+First suppose that each atom reads a table on a subset of distinct
+coordinate positions. For a Boolean constraint on these atoms, take
+a partition on the union of their positions, with one cell for each
+allowed truth vector. Require each cell to have zero agreeing pairs
+with the opposite cell of each atom. Since all positions of the atom
+occur in the union, the projection of each row must have precisely
+the indicated truth value. Thus the partition exists exactly when
+the constraint holds everywhere, and is then unique.
+
+To use a common domain, introduce a binary table and its complement
+between each pair of distinct coordinate positions. Require the
+positive table to have $m$ rows and no two rows sharing a coordinate.
+The table is therefore the graph of a bijection.
+Read it backwards for the inverse. On each triple require that two
+successive links imply the third, by the Boolean construction above.
+Identify the first prime segment with $[m]$ in increasing order.
+Bijections from that segment to the other $k-1$ segments can be
+chosen freely, and all remaining links are then forced. There are
+exactly $(m!)^{k-1}$ consistent choices.
+
+Give each relation a storage table on a separate position for each
+argument. For each universal constraint use a fresh position for each
+variable and, for each occurrence of a relation, a fresh position for
+each argument of that occurrence. Require its copy to agree with the
+storage table whenever corresponding argument positions are linked.
+This fixes the copy uniquely. Impose the constraint whenever each
+argument position is linked to the position of its variable. Each
+variable assignment has exactly one such extension to the argument
+positions. Equality of distinct variables is the link test, and
+self-equality is always true. This construction permits repeated
+variables and arbitrary permutations of arguments.
+
+All positions are allocated before the link tables are introduced.
+Their number $k$ depends only on the fixed constraints. Dividing the
+resulting count by $(m!)^{k-1}$ therefore gives the labeled structure
+count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a verifier for $f$ with certificate length $q(n)$. Use a
+deterministic single-tape machine with separate tracks for the input
+and certificate, a left boundary, and absorbing halting states.
+Choose a polynomial $m=m(n)$ larger than the lengths of both strings,
+the running time plus one, and the number of tape cells used.
+We describe a fixed system as in Lemma~\ref{lem:logic} on $[m]$.
+Only the prescribed cardinalities depend on $n$.
+
+Use a strict total order for both times and tape positions. Two unary
+relations of size one select the least and greatest elements by
+universal inequalities. Require a binary relation of size $m-1$
+whose pairs $(x,y)$ satisfy $x<y$ and admit no $z$ with $x<z<y$.
+These are exactly the successor pairs. Two downward-closed unary
+relations of sizes $n$ and $q(n)$ specify the two initial prefixes.
+An arbitrary subset of the second prefix specifies the positions of
+the certificate bits equal to one. Thus there are exactly $2^{q(n)}$
+possible certificates for each order.
+
+For each tape symbol, with or without a head in one of the machine
+states, introduce a binary relation on time and position. Require
+exactly one of these labels at each pair. At the least time impose
+the initial tracks, blanks elsewhere, and the initial head at the
+least position. For each pair of successive times and each triple of
+consecutive positions, the three old labels determine the new central
+label. This is a fixed finite Boolean constraint, with separate
+boundary rules using the endpoint predicates. It suffices to define
+the update arbitrarily on neighborhoods that cannot occur in a legal
+configuration. Induction from the initial row forces a unique legal
+tableau with exactly one head at each time. At the greatest time
+forbid every head label except an accepting one.
+
+For each of the $m!$ orders, every accepting certificate gives
+exactly one structure, and every satisfying structure gives one
+accepting certificate. Divide the result of Lemma~\ref{lem:logic}
+by $m!$ to obtain $f(1^n)$.
+
+It remains to check the reduction model. For a fixed verifier, the
+numbers of tables, groups, and successive applications of
+Lemma~\ref{lem:anchors} are constants. Each step takes a fixed product
+of polynomial ranges and increases the largest size by at most a
+polynomial. Factorials, powers of two, and the values of $a$ used in
+the construction have polynomial bit length. Both interpolations
+have polynomial degree and polynomial-bit entries, so the determinant
+bound for linear systems gives polynomial bit complexity. The final
+rational sums also have polynomial bit length, even using the product
+of all denominators. Thus there is a polynomial bound $Q(n)$ on every
+query index, independent of the answers. Requesting $a(0),\ldots,a(Q(n))$
+in advance makes the reduction nonadaptive.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{beame}
+P.~Beame, G.~Van den Broeck, E.~Gribkoff, and D.~Suciu.
+\href{https://doi.org/10.1145/2745754.2745760}{Symmetric weighted
+first-order model counting}.
+In \emph{Proceedings of the 34th ACM Symposium on Principles of
+Database Systems}, 313--328, 2015.
+
+\bibitem{pak}
+I.~Pak.
+\href{https://www.math.ucla.edu/~pak/papers/ICM-paper9.pdf}{Complexity
+problems in enumerative combinatorics}.
+In \emph{Proceedings of the International Congress of Mathematicians},
+vol.~3, 3139--3166, Rio de Janeiro, 2018.
+
+\bibitem{wilf}
+H.~S.~Wilf.
+\href{https://doi.org/10.1080/00029890.1982.11995435}{What is an answer?}
+\emph{American Mathematical Monthly} \textbf{89} (1982), 289--292.
+\end{thebibliography}
+\end{document}
