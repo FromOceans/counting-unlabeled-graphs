@@ -107,3 +107,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.mixed_energy
 #print axioms GraphCounts.Decode.tail_lt
 #print axioms GraphCounts.Decode.greedy_correct
+#print axioms GraphCounts.Decode.exponent_unique
+#print axioms GraphCounts.Decode.product_bounds
+#print axioms GraphCounts.Decode.tag_gap
+#print axioms GraphCounts.Decode.tagged_separated
+#print axioms GraphCounts.Decode.sorted_decode
