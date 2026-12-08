@@ -239,3 +239,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.mass_cap
 #print axioms GraphCounts.Decode.Row.encoded_mass
 #print axioms GraphCounts.Decode.Row.row_tests_iff
+#print axioms GraphCounts.Decode.F_minimum
+#print axioms GraphCounts.Decode.G_minimum
+#print axioms GraphCounts.Decode.gcd_perm
+#print axioms GraphCounts.Decode.Row.measured_prefix
+#print axioms GraphCounts.Decode.least_primes
+#print axioms GraphCounts.Decode.force_prefix
