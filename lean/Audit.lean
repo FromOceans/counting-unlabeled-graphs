@@ -256,3 +256,11 @@ import GraphCounts
 #print axioms GraphCounts.Decode.band_density
 #print axioms GraphCounts.Decode.power_band_density
 #print axioms GraphCounts.Decode.dyadic_narrow_band
+#print axioms GraphCounts.Decode.Row.denominator_bounds
+#print axioms GraphCounts.Decode.Row.density_threshold
+#print axioms GraphCounts.Decode.Row.scale_eq
+#print axioms GraphCounts.Decode.Row.coordinate_band
+#print axioms GraphCounts.Decode.Row.scale_bound
+#print axioms GraphCounts.Decode.Row.scale_separated
+#print axioms GraphCounts.Decode.Row.coordinate_labels
+#print axioms GraphCounts.Decode.Row.narrow_labels
