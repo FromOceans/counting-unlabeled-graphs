@@ -204,3 +204,12 @@ import GraphCounts
 #print axioms GraphCounts.Decode.equalPairs_cons
 #print axioms GraphCounts.Decode.equalPairs_ge
 #print axioms GraphCounts.Decode.equalPairs_iff
+#print axioms GraphCounts.Decode.Row.mem_graph
+#print axioms GraphCounts.Decode.Row.graph_inter
+#print axioms GraphCounts.Decode.Row.code_graph
+#print axioms GraphCounts.Decode.Row.prime_product_gcd
+#print axioms GraphCounts.Decode.Row.code_gcd
+#print axioms GraphCounts.Decode.Row.divides_code
+#print axioms GraphCounts.Decode.Row.code_eq_iff
+#print axioms GraphCounts.Decode.Row.encoded_G
+#print axioms GraphCounts.Decode.Row.agreement_floor
