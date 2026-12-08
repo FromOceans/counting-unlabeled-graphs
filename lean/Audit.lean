@@ -229,3 +229,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.exact_of_mass
 #print axioms GraphCounts.Decode.Row.incidence_rigidity
 #print axioms GraphCounts.Decode.Row.valid_rows
+#print axioms GraphCounts.Decode.Row.eventScore_eq
+#print axioms GraphCounts.Decode.Row.event_interval
+#print axioms GraphCounts.Decode.Row.event_iff
+#print axioms GraphCounts.Decode.Row.gcd_event
