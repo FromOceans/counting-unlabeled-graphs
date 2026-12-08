@@ -167,3 +167,14 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Target.selected_iff
 #print axioms GraphCounts.Mark.Joint.full_iff
 #print axioms GraphCounts.Decode.Target.countMerged_correct
+#print axioms GraphCounts.Decode.fiber_card
+#print axioms GraphCounts.Decode.tuple_fiber
+#print axioms GraphCounts.Decode.selected_card
+#print axioms GraphCounts.Decode.Target.family_iff
+#print axioms GraphCounts.Decode.Target.tuples_card
+#print axioms GraphCounts.Decode.Target.realizes_perm
+#print axioms GraphCounts.Decode.Target.combined_perm
+#print axioms GraphCounts.Decode.Target.family_tags
+#print axioms GraphCounts.Decode.Target.merged_eq
+#print axioms GraphCounts.Decode.Target.normalize_merged
+#print axioms GraphCounts.Decode.Target.countTuples_correct
