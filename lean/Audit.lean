@@ -264,3 +264,11 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.scale_separated
 #print axioms GraphCounts.Decode.Row.coordinate_labels
 #print axioms GraphCounts.Decode.Row.narrow_labels
+#print axioms GraphCounts.Decode.Row.search_spec
+#print axioms GraphCounts.Decode.Row.candidates_length
+#print axioms GraphCounts.Decode.Row.label_image
+#print axioms GraphCounts.Decode.Row.label_mem
+#print axioms GraphCounts.Decode.Row.label_prime
+#print axioms GraphCounts.Decode.Row.label_injective
+#print axioms GraphCounts.Decode.Row.label_narrow
+#print axioms GraphCounts.Decode.Row.label_perm

@@ -47,3 +47,4 @@ import GraphCounts.PrimePrefix
 import GraphCounts.PrimeBuckets
 import GraphCounts.PrimeDensity
 import GraphCounts.RowScales
+import GraphCounts.BandSearch
