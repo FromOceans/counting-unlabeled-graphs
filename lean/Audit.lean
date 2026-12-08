@@ -162,3 +162,6 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Joint.Selection.unique_match
 #print axioms GraphCounts.Mark.Joint.Selection.read_correct
 #print axioms GraphCounts.Mark.Joint.readAll_correct
+#print axioms GraphCounts.Decode.Target.digits_iff
+#print axioms GraphCounts.Decode.Target.accepts_iff
+#print axioms GraphCounts.Decode.Target.selected_iff

@@ -30,3 +30,4 @@ import GraphCounts.Cover
 import GraphCounts.ScoreImage
 import GraphCounts.CellStatistics
 import GraphCounts.CellSum
+import GraphCounts.MixedFilter
