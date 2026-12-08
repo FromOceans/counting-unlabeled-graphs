@@ -38,3 +38,4 @@ import GraphCounts.TupleBounds
 import GraphCounts.RowWeights
 import GraphCounts.RowCodes
 import GraphCounts.RowIntervals
+import GraphCounts.RowPartition

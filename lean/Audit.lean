@@ -217,3 +217,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.proper_estimate
 #print axioms GraphCounts.Decode.Row.narrow_agreement
 #print axioms GraphCounts.Decode.Row.disjoint_iff
+#print axioms GraphCounts.Decode.Row.self_iff
+#print axioms GraphCounts.Decode.Row.partition_of_tests
+#print axioms GraphCounts.Decode.Row.weight_of_tests
+#print axioms GraphCounts.Decode.Row.unique_cell
+#print axioms GraphCounts.Decode.Row.label_iff
+#print axioms GraphCounts.Decode.Row.cellsEquiv
