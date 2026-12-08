@@ -185,3 +185,14 @@ import GraphCounts
 #print axioms GraphCounts.Decode.planMarks_pos
 #print axioms GraphCounts.Decode.planMarks_length
 #print axioms GraphCounts.Decode.Target.recoverTuples_correct
+#print axioms GraphCounts.Mark.Joint.NatPolynomial.pow
+#print axioms GraphCounts.Mark.Joint.envelope_poly
+#print axioms GraphCounts.Mark.Joint.le_envelope
+#print axioms GraphCounts.Decode.tupleBound_poly
+#print axioms GraphCounts.Decode.groupScale_le
+#print axioms GraphCounts.Decode.planMarks_le
+#print axioms GraphCounts.Decode.planSize_le
+#print axioms GraphCounts.Decode.tupleQuery_le
+#print axioms GraphCounts.Decode.tupleQuery_card
+#print axioms GraphCounts.Decode.answerBudget_poly
+#print axioms GraphCounts.Decode.tupleAnswer_bits
