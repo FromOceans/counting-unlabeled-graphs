@@ -233,3 +233,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.event_interval
 #print axioms GraphCounts.Decode.Row.event_iff
 #print axioms GraphCounts.Decode.Row.gcd_event
+#print axioms GraphCounts.Decode.Row.coprime_product_dvd
+#print axioms GraphCounts.Decode.Row.hits_dvd
+#print axioms GraphCounts.Decode.Row.rows_of_scores
+#print axioms GraphCounts.Decode.Row.mass_cap
