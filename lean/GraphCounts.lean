@@ -35,3 +35,4 @@ import GraphCounts.AllCells
 import GraphCounts.TupleReduction
 import GraphCounts.PrimePlan
 import GraphCounts.TupleBounds
+import GraphCounts.RowWeights

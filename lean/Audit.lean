@@ -196,3 +196,11 @@ import GraphCounts
 #print axioms GraphCounts.Decode.tupleQuery_card
 #print axioms GraphCounts.Decode.answerBudget_poly
 #print axioms GraphCounts.Decode.tupleAnswer_bits
+#print axioms GraphCounts.Decode.z_nodup
+#print axioms GraphCounts.Decode.partition_weight
+#print axioms GraphCounts.Decode.shape_weight
+#print axioms GraphCounts.Decode.Target.recoverFamilies_correct
+#print axioms GraphCounts.Decode.Target.recoverBlocks_correct
+#print axioms GraphCounts.Decode.equalPairs_cons
+#print axioms GraphCounts.Decode.equalPairs_ge
+#print axioms GraphCounts.Decode.equalPairs_iff
