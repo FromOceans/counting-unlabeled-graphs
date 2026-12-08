@@ -282,3 +282,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.assignment_injective
 #print axioms GraphCounts.Decode.Row.matchingEquiv
 #print axioms GraphCounts.Decode.Row.count_assignments
+#print axioms GraphCounts.Decode.Row.matches_unique
+#print axioms GraphCounts.Decode.Row.countMenu_correct
+#print axioms GraphCounts.Decode.Row.poly_mono
+#print axioms GraphCounts.Decode.Row.menu_subset
+#print axioms GraphCounts.Decode.Row.menu_card

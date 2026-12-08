@@ -50,3 +50,4 @@ import GraphCounts.RowScales
 import GraphCounts.BandSearch
 import GraphCounts.ComputedRows
 import GraphCounts.CellCounting
+import GraphCounts.TargetSum
