@@ -42,3 +42,4 @@ import GraphCounts.RowPartition
 import GraphCounts.RowRigidity
 import GraphCounts.RowEvents
 import GraphCounts.RowSoundness
+import GraphCounts.RowComplete

@@ -237,3 +237,5 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.hits_dvd
 #print axioms GraphCounts.Decode.Row.rows_of_scores
 #print axioms GraphCounts.Decode.Row.mass_cap
+#print axioms GraphCounts.Decode.Row.encoded_mass
+#print axioms GraphCounts.Decode.Row.row_tests_iff
