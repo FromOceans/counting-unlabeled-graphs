@@ -223,3 +223,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.unique_cell
 #print axioms GraphCounts.Decode.Row.label_iff
 #print axioms GraphCounts.Decode.Row.cellsEquiv
+#print axioms GraphCounts.Decode.Row.column_one
+#print axioms GraphCounts.Decode.Row.dyadic_rigidity
+#print axioms GraphCounts.Decode.Row.incidence_count
+#print axioms GraphCounts.Decode.Row.exact_of_mass
+#print axioms GraphCounts.Decode.Row.incidence_rigidity
+#print axioms GraphCounts.Decode.Row.valid_rows
