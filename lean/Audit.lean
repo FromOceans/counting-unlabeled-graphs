@@ -245,3 +245,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.measured_prefix
 #print axioms GraphCounts.Decode.least_primes
 #print axioms GraphCounts.Decode.force_prefix
+#print axioms GraphCounts.Decode.mem_band
+#print axioms GraphCounts.Decode.band_split
+#print axioms GraphCounts.Decode.band_trim
+#print axioms GraphCounts.Decode.dense_bucket
+#print axioms GraphCounts.Decode.narrow_band
+#print axioms GraphCounts.Decode.band_prefix
+#print axioms GraphCounts.Decode.band_score
