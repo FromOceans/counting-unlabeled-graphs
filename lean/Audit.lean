@@ -213,3 +213,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.code_eq_iff
 #print axioms GraphCounts.Decode.Row.encoded_G
 #print axioms GraphCounts.Decode.Row.agreement_floor
+#print axioms GraphCounts.Decode.Row.product_estimate
+#print axioms GraphCounts.Decode.Row.proper_estimate
+#print axioms GraphCounts.Decode.Row.narrow_agreement
+#print axioms GraphCounts.Decode.Row.disjoint_iff
