@@ -295,3 +295,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.accepted_card
 #print axioms GraphCounts.Decode.Row.accepted_iff
 #print axioms GraphCounts.Decode.Row.count_box
+#print axioms GraphCounts.Decode.Row.Layout.valid_weight
+#print axioms GraphCounts.Decode.Row.Layout.mem_encode
+#print axioms GraphCounts.Decode.Row.Layout.encode_injective
+#print axioms GraphCounts.Decode.Row.Layout.exists_encoding
+#print axioms GraphCounts.Decode.Row.Layout.count_relations

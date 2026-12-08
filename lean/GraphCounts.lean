@@ -52,3 +52,4 @@ import GraphCounts.ComputedRows
 import GraphCounts.CellCounting
 import GraphCounts.TargetSum
 import GraphCounts.TargetBox
+import GraphCounts.Relations
