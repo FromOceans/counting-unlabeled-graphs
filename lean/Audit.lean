@@ -277,3 +277,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.search_gap
 #print axioms GraphCounts.Decode.Row.computed_rows_iff
 #print axioms GraphCounts.Decode.Row.computed_score
+#print axioms GraphCounts.Decode.Row.cell_partition
+#print axioms GraphCounts.Decode.Row.shapes_asCells
+#print axioms GraphCounts.Decode.Row.assignment_injective
+#print axioms GraphCounts.Decode.Row.matchingEquiv
+#print axioms GraphCounts.Decode.Row.count_assignments
