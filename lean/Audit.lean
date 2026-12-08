@@ -165,3 +165,5 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Target.digits_iff
 #print axioms GraphCounts.Decode.Target.accepts_iff
 #print axioms GraphCounts.Decode.Target.selected_iff
+#print axioms GraphCounts.Mark.Joint.full_iff
+#print axioms GraphCounts.Decode.Target.countMerged_correct
