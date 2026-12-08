@@ -48,3 +48,4 @@ import GraphCounts.PrimeBuckets
 import GraphCounts.PrimeDensity
 import GraphCounts.RowScales
 import GraphCounts.BandSearch
+import GraphCounts.ComputedRows

@@ -272,3 +272,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.label_injective
 #print axioms GraphCounts.Decode.Row.label_narrow
 #print axioms GraphCounts.Decode.Row.label_perm
+#print axioms GraphCounts.Decode.Row.radius_ge
+#print axioms GraphCounts.Decode.Row.radius_bounds
+#print axioms GraphCounts.Decode.Row.search_gap
+#print axioms GraphCounts.Decode.Row.computed_rows_iff
+#print axioms GraphCounts.Decode.Row.computed_score
