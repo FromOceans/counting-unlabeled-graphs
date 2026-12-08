@@ -159,3 +159,6 @@ import GraphCounts
 #print axioms GraphCounts.Decode.fixed_multiplicity
 #print axioms GraphCounts.Decode.cell_statistics
 #print axioms GraphCounts.Decode.cell_score
+#print axioms GraphCounts.Mark.Joint.Selection.unique_match
+#print axioms GraphCounts.Mark.Joint.Selection.read_correct
+#print axioms GraphCounts.Mark.Joint.readAll_correct
