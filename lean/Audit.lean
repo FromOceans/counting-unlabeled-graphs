@@ -300,3 +300,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Layout.encode_injective
 #print axioms GraphCounts.Decode.Row.Layout.exists_encoding
 #print axioms GraphCounts.Decode.Row.Layout.count_relations
+#print axioms GraphCounts.Decode.Row.Layout.correction_eq
+#print axioms GraphCounts.Decode.Row.Layout.matches_unique
+#print axioms GraphCounts.Decode.Row.Layout.countMenu_correct
+#print axioms GraphCounts.Decode.Row.Layout.accepted_iff
+#print axioms GraphCounts.Decode.Row.Layout.count_box
+#print axioms GraphCounts.Decode.Row.Layout.box_size
+#print axioms GraphCounts.Decode.Row.Layout.box_queries
