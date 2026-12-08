@@ -45,3 +45,4 @@ import GraphCounts.RowSoundness
 import GraphCounts.RowComplete
 import GraphCounts.PrimePrefix
 import GraphCounts.PrimeBuckets
+import GraphCounts.PrimeDensity

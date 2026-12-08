@@ -252,3 +252,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.narrow_band
 #print axioms GraphCounts.Decode.band_prefix
 #print axioms GraphCounts.Decode.band_score
+#print axioms GraphCounts.Decode.central_band_bound
+#print axioms GraphCounts.Decode.band_density
+#print axioms GraphCounts.Decode.power_band_density
+#print axioms GraphCounts.Decode.dyadic_narrow_band
