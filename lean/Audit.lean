@@ -287,3 +287,11 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.poly_mono
 #print axioms GraphCounts.Decode.Row.menu_subset
 #print axioms GraphCounts.Decode.Row.menu_card
+#print axioms GraphCounts.Decode.Row.box_injective
+#print axioms GraphCounts.Decode.Row.box_poly
+#print axioms GraphCounts.Decode.Row.box_card
+#print axioms GraphCounts.Decode.Row.length_bound
+#print axioms GraphCounts.Decode.Row.box_complete
+#print axioms GraphCounts.Decode.Row.accepted_card
+#print axioms GraphCounts.Decode.Row.accepted_iff
+#print axioms GraphCounts.Decode.Row.count_box
