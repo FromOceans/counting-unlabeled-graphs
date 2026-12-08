@@ -24,6 +24,8 @@ The sampling plan deliberately uses generous polynomial bounds. With H = dc, δ 
 
 [TupleReduction.lean](GraphCounts/TupleReduction.lean) proves `Target.countTuples_correct`. Given admissible prime tags, the separation window, the required marks and correct graph counts on the finite query set, the decoder counts ordered tuples of permutations with prescribed group sizes, cycle counts, fixed-point counts and pairwise gcd sums. For merged size N and group scales sᵢ it multiplies the merged count by ∏ᵢ (nᵢ! sᵢ^cᵢ) before dividing by N!. The proof identifies the merged shapes in both directions and counts the permutations above each tuple of shapes. It also covers empty target classes.
 
+[PrimePlan.lean](GraphCounts/PrimePlan.lean) discharges the tag and mark hypotheses. For total size r and k groups, set B = (2r²+1)2ᵏ + r + 2. At index i the decoder searches for the first prime in (m, 2m] with m = B^(2^i). Bertrand’s postulate guarantees success. The deduplicated list of marks has length at most 2k+2. The only hypothesis of `Target.recoverTuples_correct` is correctness of the answers on `tupleQueries n`. The query set depends on group sizes alone. This is an exact identity. The search bounds grow rapidly with k.
+
 ## Reproduce
 
 Install Lean through elan. From this directory run
@@ -59,6 +61,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [Window](GraphCounts/Window.lean), [RecoverMark](GraphCounts/RecoverMark.lean) and [OneLength](GraphCounts/OneLength.lean) | Explicit sample sizes, composition with graph queries, and correctness for one marked length. |
 | [Slice](GraphCounts/Slice.lean) and [Restrict](GraphCounts/Restrict.lean) | An arbitrary residual filter and its complement have nonnegative rounding errors whose sum is less than one. This proves the filtered decoder correct. |
 | [Shift](GraphCounts/Shift.lean), [JointMarks](GraphCounts/JointMarks.lean) and [QueryBounds](GraphCounts/QueryBounds.lean) | Shift previous gcd constraints, iterate the filtered reduction and bound the nonadaptive query set by a polynomial for a fixed number of marks. |
+| [PrimePlan](GraphCounts/PrimePlan.lean) | Construct all prime tags and marks by bounded search and recover tuple counts from graph answers alone. |
 | [TupleFibers](GraphCounts/TupleFibers.lean) and [TupleReduction](GraphCounts/TupleReduction.lean) | Count actual permutation tuples by cycle shape and prove the normalized finite-query decoder correct. |
 | [AllCells](GraphCounts/AllCells.lean) | A finite enumeration over the marked coordinates and the orbit count covers every permutation of the specified cycle count. Under the stated tag and mark hypotheses, `Target.countMerged_correct` counts exactly the merged permutations realizing a prescribed joint target using finite graph-count answers. |
 | [MixedFilter](GraphCounts/MixedFilter.lean) | The executable predicate `Target.accepts` checks coverage, group cycle counts, fixed points and the entire symmetric gcd matrix. On any supplied selection with the required marks, `selected_iff` identifies exactly the permutations retained by the filter with those in the original selection realizing the target. |
@@ -85,4 +88,4 @@ The one-mark variant uses a finite set of distinct primes P in [lo, hi], a prime
 
 ## Outstanding work
 
-The full chain still requires tag construction, the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.
+The full chain still requires the complete row encoding and centralizer normalization, and the compilation of a machine to local first-order constraints. A configuration in the tableau file is an abstract state. The explicit domain enumeration in that file still needs to be related to the first-order order predicate. The repository does not yet formalize the computational cost model, polynomial bit bounds or end-to-end nonadaptive reduction. No placeholder theorem asserts the full result.

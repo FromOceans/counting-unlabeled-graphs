@@ -178,3 +178,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Target.merged_eq
 #print axioms GraphCounts.Decode.Target.normalize_merged
 #print axioms GraphCounts.Decode.Target.countTuples_correct
+#print axioms GraphCounts.Decode.nextTag_spec
+#print axioms GraphCounts.Decode.primeTag_spec
+#print axioms GraphCounts.Decode.primeTag_mono
+#print axioms GraphCounts.Decode.primeTag_window
+#print axioms GraphCounts.Decode.planMarks_pos
+#print axioms GraphCounts.Decode.planMarks_length
+#print axioms GraphCounts.Decode.Target.recoverTuples_correct
