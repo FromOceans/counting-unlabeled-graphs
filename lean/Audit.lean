@@ -324,3 +324,12 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.mem_rowCodes
 #print axioms GraphCounts.Decode.Row.Tables.ready
 #print axioms GraphCounts.Decode.Row.Tables.count_tables
+#print axioms GraphCounts.Decode.Row.Tables.budget_poly
+#print axioms GraphCounts.Decode.Row.Tables.cutoff_le
+#print axioms GraphCounts.Decode.Row.Tables.prefix_le
+#print axioms GraphCounts.Decode.Row.Tables.code_le
+#print axioms GraphCounts.Decode.Row.Tables.rows_le
+#print axioms GraphCounts.Decode.Row.Tables.assignment_le
+#print axioms GraphCounts.Decode.Row.Tables.count_unbounded
+#print axioms GraphCounts.Decode.Row.Tables.queryBudget_poly
+#print axioms GraphCounts.Decode.Row.Tables.queries_le
