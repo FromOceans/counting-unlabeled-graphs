@@ -314,3 +314,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.block_partition
 #print axioms GraphCounts.Decode.Row.Scheme.valid
 #print axioms GraphCounts.Decode.Row.Scheme.count_checked
+#print axioms GraphCounts.Decode.Row.Scheme.complete
+#print axioms GraphCounts.Decode.Row.Scheme.check_iff
+#print axioms GraphCounts.Decode.Row.Scheme.encode_valid
+#print axioms GraphCounts.Decode.Row.Scheme.count_filtered
