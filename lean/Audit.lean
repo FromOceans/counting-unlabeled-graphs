@@ -307,3 +307,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Layout.count_box
 #print axioms GraphCounts.Decode.Row.Layout.box_size
 #print axioms GraphCounts.Decode.Row.Layout.box_queries
+#print axioms GraphCounts.Decode.Row.prefix_iff
+#print axioms GraphCounts.Decode.Row.indexed_perm
+#print axioms GraphCounts.Decode.Row.matrix_score
+#print axioms GraphCounts.Decode.Row.rowTest_iff
+#print axioms GraphCounts.Decode.Row.block_partition
+#print axioms GraphCounts.Decode.Row.Scheme.valid
+#print axioms GraphCounts.Decode.Row.Scheme.count_checked
