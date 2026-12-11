@@ -318,3 +318,9 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Scheme.check_iff
 #print axioms GraphCounts.Decode.Row.Scheme.encode_valid
 #print axioms GraphCounts.Decode.Row.Scheme.count_filtered
+#print axioms GraphCounts.Decode.Row.common_ge
+#print axioms GraphCounts.Decode.Row.common_poly
+#print axioms GraphCounts.Decode.Row.rowCodes_card
+#print axioms GraphCounts.Decode.Row.mem_rowCodes
+#print axioms GraphCounts.Decode.Row.Tables.ready
+#print axioms GraphCounts.Decode.Row.Tables.count_tables

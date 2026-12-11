@@ -56,3 +56,4 @@ import GraphCounts.Relations
 import GraphCounts.RelationSum
 import GraphCounts.LayoutFilter
 import GraphCounts.LayoutComplete
+import GraphCounts.ConcreteScheme
