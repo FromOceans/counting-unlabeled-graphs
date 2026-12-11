@@ -59,3 +59,4 @@ import GraphCounts.LayoutComplete
 import GraphCounts.ConcreteScheme
 import GraphCounts.TableBounds
 import GraphCounts.TruthCells
+import GraphCounts.ArgumentLinks

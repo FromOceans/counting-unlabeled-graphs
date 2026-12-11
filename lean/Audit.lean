@@ -338,3 +338,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Projection.zero_iff
 #print axioms GraphCounts.Decode.Row.conflict_score
 #print axioms GraphCounts.Decode.Row.universal_iff_unique_zero
+#print axioms GraphCounts.Tableau.link_self
+#print axioms GraphCounts.Tableau.link_comp
+#print axioms GraphCounts.Tableau.copy_unique
+#print axioms GraphCounts.Tableau.args_unique
+#print axioms GraphCounts.Tableau.copy_on_args
+#print axioms GraphCounts.Tableau.link_equality
+#print axioms GraphCounts.Tableau.guarded_iff
