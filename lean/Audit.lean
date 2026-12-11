@@ -333,3 +333,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.count_unbounded
 #print axioms GraphCounts.Decode.Row.Tables.queryBudget_poly
 #print axioms GraphCounts.Decode.Row.Tables.queries_le
+#print axioms GraphCounts.Decode.Row.Projection.consistent_iff
+#print axioms GraphCounts.Decode.Row.Projection.unique_extension
+#print axioms GraphCounts.Decode.Row.Projection.zero_iff
+#print axioms GraphCounts.Decode.Row.conflict_score
+#print axioms GraphCounts.Decode.Row.universal_iff_unique_zero
