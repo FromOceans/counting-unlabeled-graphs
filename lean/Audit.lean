@@ -345,3 +345,9 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.copy_on_args
 #print axioms GraphCounts.Tableau.link_equality
 #print axioms GraphCounts.Tableau.guarded_iff
+#print axioms GraphCounts.Tableau.graph_mem
+#print axioms GraphCounts.Tableau.graph_matching
+#print axioms GraphCounts.Tableau.matching_iff
+#print axioms GraphCounts.Tableau.graphs_coherent
+#print axioms GraphCounts.Tableau.graphEquiv
+#print axioms GraphCounts.Tableau.linkTables_card
