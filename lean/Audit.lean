@@ -351,3 +351,9 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.graphs_coherent
 #print axioms GraphCounts.Tableau.graphEquiv
 #print axioms GraphCounts.Tableau.linkTables_card
+#print axioms GraphCounts.Tableau.pair_coprime
+#print axioms GraphCounts.Tableau.both_projections
+#print axioms GraphCounts.Tableau.matching_score
+#print axioms GraphCounts.Tableau.score_iff_unique
+#print axioms GraphCounts.Tableau.pairCode_eq
+#print axioms GraphCounts.Tableau.target_link_iff
