@@ -501,3 +501,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.bitBudget_poly
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.prefix_bits
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.oracle_prefix
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.tape_injective
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.initialSet_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.tracks_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.winnerEquiv
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.grid_input
