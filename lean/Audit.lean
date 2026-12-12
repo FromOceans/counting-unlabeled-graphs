@@ -557,3 +557,14 @@ import GraphCounts
 #print axioms GraphCounts.Newton.sample_numerator
 #print axioms GraphCounts.Newton.sample_shift
 #print axioms GraphCounts.Newton.weight_numerator
+#print axioms GraphCounts.Mark.fits_make
+#print axioms GraphCounts.Mark.Fits.bits_poly
+#print axioms GraphCounts.Mark.Fits.divisor_bound
+#print axioms GraphCounts.Mark.Fits.scaled_bound
+#print axioms GraphCounts.Mark.Fits.offset_bound
+#print axioms GraphCounts.Mark.Fits.samples
+#print axioms GraphCounts.Mark.Fits.recovered
+#print axioms GraphCounts.Mark.Fits.numerator
+#print axioms GraphCounts.Mark.Fits.multiplier_bits
+#print axioms GraphCounts.Mark.Fits.den_bits
+#print axioms GraphCounts.Mark.Fits.backsub
