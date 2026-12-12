@@ -363,3 +363,7 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.rowEquiv
 #print axioms GraphCounts.Decode.Row.Tables.fiber_perm
 #print axioms GraphCounts.Decode.Row.Tables.matrix_agreement
+#print axioms GraphCounts.Decode.Row.Colored.group_mem
+#print axioms GraphCounts.Decode.Row.Colored.groupEquiv
+#print axioms GraphCounts.Decode.Row.Colored.assignmentEquiv
+#print axioms GraphCounts.Decode.Row.Colored.count_colorings
