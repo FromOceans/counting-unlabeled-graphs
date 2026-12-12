@@ -439,3 +439,6 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Colored.decode_bijective
 #print axioms GraphCounts.Decode.Row.Colored.Spec.compile_iff
 #print axioms GraphCounts.Decode.Row.Colored.count_specs
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.bound
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.count_layout
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.queries_bounded
