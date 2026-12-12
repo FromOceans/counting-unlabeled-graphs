@@ -420,3 +420,7 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.projected_transport
 #print axioms GraphCounts.Tableau.transported_copy
 #print axioms GraphCounts.Tableau.Tape.GridClause.linked_grid_iff
+#print axioms GraphCounts.Tableau.CopyClause.projected_iff
+#print axioms GraphCounts.Tableau.CopyClause.unique_extension
+#print axioms GraphCounts.Tableau.CopyClause.unique_pair
+#print axioms GraphCounts.Tableau.CopyClause.scores_iff
