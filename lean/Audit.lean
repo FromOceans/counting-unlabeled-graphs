@@ -546,3 +546,14 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.answer_bits
 #print axioms GraphCounts.UnaryVerifier.decode_correct
 #print axioms GraphCounts.UnaryVerifier.graph_prefix
+#print axioms GraphCounts.Newton.differences
+#print axioms GraphCounts.Newton.coefficients
+#print axioms GraphCounts.Newton.factorial_product
+#print axioms GraphCounts.Newton.sum_bits
+#print axioms GraphCounts.Newton.eval_bits
+#print axioms GraphCounts.Newton.backsub_bits
+#print axioms GraphCounts.Newton.rowOps_eq
+#print axioms GraphCounts.Newton.sample_bound
+#print axioms GraphCounts.Newton.sample_numerator
+#print axioms GraphCounts.Newton.sample_shift
+#print axioms GraphCounts.Newton.weight_numerator
