@@ -478,3 +478,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.gridsEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.structuredEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.structured_card
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.copies
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.ordered
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.recover
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.sound
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.complete
