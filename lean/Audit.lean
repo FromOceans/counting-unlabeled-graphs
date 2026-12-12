@@ -568,3 +568,8 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Fits.multiplier_bits
 #print axioms GraphCounts.Mark.Fits.den_bits
 #print axioms GraphCounts.Mark.Fits.backsub
+#print axioms GraphCounts.Mark.Joint.measured_eq
+#print axioms GraphCounts.Mark.Joint.work_poly
+#print axioms GraphCounts.Mark.Joint.work_le
+#print axioms GraphCounts.Mark.Joint.measured_correct
+#print axioms GraphCounts.Mark.Joint.joint_bound
