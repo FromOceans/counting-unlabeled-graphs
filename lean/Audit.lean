@@ -389,3 +389,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.local_iff
 #print axioms GraphCounts.Tableau.Tape.forced_cells
 #print axioms GraphCounts.Tableau.Tape.cellRunEquiv
+#print axioms GraphCounts.Tableau.Tape.moveRel_iff
+#print axioms GraphCounts.Tableau.Tape.unique_destination
+#print axioms GraphCounts.Tableau.Tape.orderCellStep_iff
+#print axioms GraphCounts.Tableau.Tape.gridLegal_iff
+#print axioms GraphCounts.Tableau.Tape.gridRunEquiv
