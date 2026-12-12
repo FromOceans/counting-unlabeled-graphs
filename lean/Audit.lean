@@ -463,3 +463,12 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.count_joint
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.valid_links
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.joint_queries
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.linkData_read
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.valid_linkData
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.copy_bits
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.copy_holds_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.grid_holds_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.forced_occ
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.grid_sound
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.valid_ext
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.grid_complete
