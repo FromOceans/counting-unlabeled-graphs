@@ -380,3 +380,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.orderTables_card
 #print axioms GraphCounts.Tableau.successor_iff
 #print axioms GraphCounts.Tableau.ordered_tableaux_card
+#print axioms GraphCounts.Tableau.first_iff
+#print axioms GraphCounts.Tableau.last_iff
+#print axioms GraphCounts.Tableau.orderedLegal_iff
+#print axioms GraphCounts.Tableau.orderedRunEquiv
+#print axioms GraphCounts.Tableau.orderedRuns_card
