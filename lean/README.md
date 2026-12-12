@@ -2,7 +2,11 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
-## Main verified reduction
+## Unary verifier theorem
+
+[UnaryReduction.lean](GraphCounts/UnaryReduction.lean) gives the main oracle identity. A `UnaryVerifier` has finite states and alphabet, polynomial certificate length and time, a semi-infinite single tape and absorbing halting states. The theorem `UnaryVerifier.decode_correct` proves that the concrete decoder on correct graph answers returns the number of accepting certificates. The theorem `UnaryVerifier.graph_prefix` bundles the identity with polynomial bounds for the number of graph queries and their total answer length. This is a mathematical definition of the decoder. Its bit running time remains to be proved.
+
+## First extraction step
 
 [Reduction.lean](GraphCounts/Reduction.lean) proves `recoverA_correct`. For 0 ≤ c ≤ n put d = n − c. Given the graph counts at the 2d+1 positions returned by `query d`, the executable function `recoverWeight` returns the sum of 2^E over all permutations of n vertices with exactly c vertex cycles. Here E counts the actual orbits on unordered pairs. Every query is fixed before receiving any answers. The theorem `query_bound` bounds the largest index by 64(n+1)² + 2n.
 
@@ -140,6 +144,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [TrackLayout](GraphCounts/TrackLayout.lean) | Extend the layout by the two prefix masks and their truth partition. The resulting assignments count accepting binary certificates with multiplicity (m!)^6. |
 | [CertificateOracle](GraphCounts/CertificateOracle.lean) | For prescribed unary input and certificate lengths, recover the exact accepting witness count from graph counts. Bound the prefix, total answer bits and raw target enumeration polynomially. |
 | [InfiniteTape](GraphCounts/InfiniteTape.lean) | Simulate a semi-infinite tape up to the time bound. Absorbing halting states preserve acceptance during padding. |
+| [UnaryReduction](GraphCounts/UnaryReduction.lean) | Package the semi-infinite unary verifier, explicit graph-prefix decoder and polynomial query and answer-length bounds. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

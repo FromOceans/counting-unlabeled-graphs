@@ -536,3 +536,13 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.stable_state
 #print axioms GraphCounts.Tableau.Tape.Unary.accepts_iff
 #print axioms GraphCounts.Tableau.Tape.Unary.count_eq
+#print axioms GraphCounts.UnaryVerifier.steps_poly
+#print axioms GraphCounts.UnaryVerifier.padded
+#print axioms GraphCounts.UnaryVerifier.bounded_count
+#print axioms GraphCounts.UnaryVerifier.witnesses_le
+#print axioms GraphCounts.UnaryVerifier.queries_poly
+#print axioms GraphCounts.UnaryVerifier.answerBits_poly
+#print axioms GraphCounts.UnaryVerifier.candidates_poly
+#print axioms GraphCounts.UnaryVerifier.answer_bits
+#print axioms GraphCounts.UnaryVerifier.decode_correct
+#print axioms GraphCounts.UnaryVerifier.graph_prefix
