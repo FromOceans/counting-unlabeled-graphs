@@ -506,3 +506,6 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.tracks_iff
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.winnerEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.grid_input
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.goodGridEquiv
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.modelEquiv
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.models_card
