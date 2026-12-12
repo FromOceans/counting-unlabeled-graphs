@@ -402,3 +402,6 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.universalStep_iff
 #print axioms GraphCounts.Tableau.Tape.universalGrid_iff
 #print axioms GraphCounts.Tableau.Tape.universalGridEquiv
+#print axioms GraphCounts.Tableau.Tape.initialCells_iff
+#print axioms GraphCounts.Tableau.Tape.finalCells_encode
+#print axioms GraphCounts.Tableau.Tape.boundaryGridEquiv
