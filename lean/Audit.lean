@@ -430,3 +430,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.readAt_eq
 #print axioms GraphCounts.Tableau.Tape.GridClause.shared_read
 #print axioms GraphCounts.Tableau.Tape.GridClause.reads_iff_scores
+#print axioms GraphCounts.Tableau.Tape.GridClause.separated
+#print axioms GraphCounts.Tableau.Tape.GridClause.bounded
+#print axioms GraphCounts.Tableau.Tape.GridClause.original_eq
+#print axioms GraphCounts.Tableau.Tape.GridClause.copies_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.grid_iff_copies
