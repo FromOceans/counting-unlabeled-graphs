@@ -575,3 +575,15 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Joint.joint_bound
 #print axioms GraphCounts.UnaryVerifier.charge_poly
 #print axioms GraphCounts.UnaryVerifier.jointCharge_le
+#print axioms GraphCounts.Mark.Joint.index_card
+#print axioms GraphCounts.Mark.Joint.pool_le
+#print axioms GraphCounts.Decode.tupleWork_poly
+#print axioms GraphCounts.Decode.tupleWork_le
+#print axioms GraphCounts.Mark.Joint.Call.Valid.child_valid
+#print axioms GraphCounts.Mark.Joint.Call.Reach.valid
+#print axioms GraphCounts.Mark.Joint.Call.Valid.output
+#print axioms GraphCounts.Mark.Joint.Call.Reach.radius_eq
+#print axioms GraphCounts.Mark.Joint.Call.Reach.fits
+#print axioms GraphCounts.Mark.Joint.Call.Reach.scaled
+#print axioms GraphCounts.Mark.Joint.Call.Reach.leaf_query
+#print axioms GraphCounts.Mark.Joint.Call.branch_bits_poly
