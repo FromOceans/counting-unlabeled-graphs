@@ -108,6 +108,30 @@ theorem conflict_score (v : {v : I → Bool // allow v}) (i : I)
   · rintro ⟨ha,hb,hc⟩
     exact ⟨⟨ha,hb⟩,fun a h => by simpa [extendRow,h,sub i h] using hc ⟨a,h⟩⟩
 
+/-- For a realized target containing the truth cells and opposite atom
+cells, the indicated matrix entries test consistency of the whole labeling. -/
+theorem matrix_zero_iff_consistent {k : ℕ} {n : Fin k → ℕ} {u : Target k}
+    {R : Fin k → Mark.Shape} (hR : R ∈ u.families n)
+    (a : {v : I → Bool // allow v} → Fin k) (b : I → Bool → Fin k)
+    (ha : ∀ v, (lists R (a v)).Perm
+      (encoded (labelAt hm) S (truthCell S allow g v) (extendRow S)))
+    (hb : ∀ i bit, (lists R (b i bit)).Perm
+      (encoded (labelAt hm) (A i) (opposite A atom i bit) (extendRow (A i))))
+    (width : ∀ v i, 2*((A i).card+1)*
+      ((truthCell S allow g v).card*(opposite A atom i (v.val i)).card+1) ≤ denominator r) :
+    (∀ v i, u.matrix (a v) (b i (v.val i)) /
+      floorProduct (fun j => (searchBand r m j).1) (A i) = 0) ↔
+      (restriction S A sub).Consistent atom allow g := by
+  classical
+  rw [← (restriction S A sub).zero_iff atom allow g]
+  apply forall_congr'
+  intro v
+  apply forall_congr'
+  intro i
+  rw [← conflict_score hm S A sub atom allow g v i (width v i)]
+  have hu := ((u.family_iff R).mp hR).2
+  rw [gcd_perm (ha v).symm,G_symm,gcd_perm (hb i (v.val i)).symm,G_symm,hu.2.2]
+
 omit g in
 theorem universal_iff_unique_zero
     (width : ∀ i, 2*((A i).card+1)*(m^S.card*m^(A i).card+1) ≤ denominator r) :

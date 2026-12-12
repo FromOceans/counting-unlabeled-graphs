@@ -357,3 +357,6 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.score_iff_unique
 #print axioms GraphCounts.Tableau.pairCode_eq
 #print axioms GraphCounts.Tableau.target_link_iff
+#print axioms GraphCounts.Tableau.Triangle.projected_iff
+#print axioms GraphCounts.Tableau.Triangle.triangles_iff_unique_scores
+#print axioms GraphCounts.Decode.Row.matrix_zero_iff_consistent
