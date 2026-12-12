@@ -573,3 +573,5 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Joint.work_le
 #print axioms GraphCounts.Mark.Joint.measured_correct
 #print axioms GraphCounts.Mark.Joint.joint_bound
+#print axioms GraphCounts.UnaryVerifier.charge_poly
+#print axioms GraphCounts.UnaryVerifier.jointCharge_le

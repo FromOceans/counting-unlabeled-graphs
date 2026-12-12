@@ -103,3 +103,4 @@ import GraphCounts.UnaryReduction
 import GraphCounts.InterpolationBounds
 import GraphCounts.RefineBounds
 import GraphCounts.JointWork
+import GraphCounts.TupleWork
