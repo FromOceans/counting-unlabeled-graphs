@@ -78,3 +78,4 @@ import GraphCounts.TapeBoundary
 import GraphCounts.MarkerGroups
 import GraphCounts.MarkerClause
 import GraphCounts.GridClause
+import GraphCounts.SharedRows
