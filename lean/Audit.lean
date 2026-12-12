@@ -493,3 +493,11 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.feasible_passes
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.feasibleEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.feasible_card
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.conditions_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.budget_poly
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.query_subset
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.count_tapes
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.recover_tapes
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.bitBudget_poly
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.prefix_bits
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.oracle_prefix
