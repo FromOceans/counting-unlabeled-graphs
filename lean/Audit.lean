@@ -509,3 +509,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.goodGridEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.modelEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.models_card
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.witnesses
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.card_mask
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.checksTracks_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.valid_masks
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.checks_restrict
