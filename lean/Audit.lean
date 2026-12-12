@@ -488,3 +488,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.size_iff
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.passes_iff
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.passes_unique
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.tests_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.unique_labels
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.feasible_passes
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.feasibleEquiv
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.feasible_card
