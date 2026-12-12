@@ -529,3 +529,10 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.terms_poly
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.terms_le
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.raw_terms_le
+#print axioms GraphCounts.Tableau.Tape.shift_agree
+#print axioms GraphCounts.Tableau.Tape.agree_step
+#print axioms GraphCounts.Tableau.Tape.head_le
+#print axioms GraphCounts.Tableau.Tape.agree_run
+#print axioms GraphCounts.Tableau.Tape.stable_state
+#print axioms GraphCounts.Tableau.Tape.Unary.accepts_iff
+#print axioms GraphCounts.Tableau.Tape.Unary.count_eq

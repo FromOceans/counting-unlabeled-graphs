@@ -98,3 +98,4 @@ import GraphCounts.CertificateCount
 import GraphCounts.TrackClause
 import GraphCounts.TrackLayout
 import GraphCounts.CertificateOracle
+import GraphCounts.InfiniteTape
