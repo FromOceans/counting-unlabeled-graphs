@@ -410,3 +410,6 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.BinaryGroup.card
 #print axioms GraphCounts.Decode.Row.Tables.MarkerGroups.check_iff
 #print axioms GraphCounts.Decode.Row.Tables.MarkerGroups.checkedGridEquiv
+#print axioms GraphCounts.Decode.Row.MarkerClause.projected_iff
+#print axioms GraphCounts.Decode.Row.MarkerClause.check_unique_iff
+#print axioms GraphCounts.Decode.Row.MarkerClause.check_scores_iff
