@@ -448,3 +448,9 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.write_read
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.read_write
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.linkRows_card
+#print axioms GraphCounts.Decode.Row.Colored.mem_selected
+#print axioms GraphCounts.Decode.Row.Colored.selected_card
+#print axioms GraphCounts.Decode.Row.Colored.BinarySpec.read_eq
+#print axioms GraphCounts.Decode.Row.Colored.BinarySpec.check_iff
+#print axioms GraphCounts.Decode.Row.Colored.checks_iff
+#print axioms GraphCounts.Decode.Row.Colored.count_checked
