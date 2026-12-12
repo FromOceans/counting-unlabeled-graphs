@@ -372,3 +372,6 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.count_forbidden
 #print axioms GraphCounts.Decode.Row.Tables.Clause.valid_iff
 #print axioms GraphCounts.Decode.Row.Tables.count_clauses
+#print axioms GraphCounts.Decode.Row.Tables.BinaryGroup.endpoints_injective
+#print axioms GraphCounts.Decode.Row.Tables.BinaryGroup.check_iff
+#print axioms GraphCounts.Decode.Row.Tables.count_clauses_permutations
