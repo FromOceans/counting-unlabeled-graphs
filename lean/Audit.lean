@@ -454,3 +454,12 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Colored.BinarySpec.check_iff
 #print axioms GraphCounts.Decode.Row.Colored.checks_iff
 #print axioms GraphCounts.Decode.Row.Colored.count_checked
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.off_read
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.diagonal_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.edge_mem
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.bits_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.links_valid
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.triangle_extension
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.count_joint
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.valid_links
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.joint_queries

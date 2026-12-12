@@ -86,3 +86,4 @@ import GraphCounts.ColoredClauses
 import GraphCounts.GridLayout
 import GraphCounts.DistinctLinks
 import GraphCounts.NamedGroups
+import GraphCounts.LinkLayout
