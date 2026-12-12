@@ -68,3 +68,4 @@ import GraphCounts.ColoredTables
 import GraphCounts.ForbiddenPairs
 import GraphCounts.ClausePairs
 import GraphCounts.BinaryGroups
+import GraphCounts.OrderTables

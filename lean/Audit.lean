@@ -375,3 +375,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.BinaryGroup.endpoints_injective
 #print axioms GraphCounts.Decode.Row.Tables.BinaryGroup.check_iff
 #print axioms GraphCounts.Decode.Row.Tables.count_clauses_permutations
+#print axioms GraphCounts.Tableau.StrictOrderTable.rank_iff
+#print axioms GraphCounts.Tableau.orderTableEquiv
+#print axioms GraphCounts.Tableau.orderTables_card
+#print axioms GraphCounts.Tableau.successor_iff
+#print axioms GraphCounts.Tableau.ordered_tableaux_card
