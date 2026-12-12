@@ -442,3 +442,9 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.bound
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.count_layout
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.queries_bounded
+#print axioms GraphCounts.Tableau.coherent_of_distinct
+#print axioms GraphCounts.Tableau.localLinksEquiv
+#print axioms GraphCounts.Tableau.localLinks_card
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.write_read
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.read_write
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.linkRows_card
