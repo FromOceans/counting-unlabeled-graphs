@@ -399,3 +399,6 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.markers_valid
 #print axioms GraphCounts.Tableau.markers_valid_iff
 #print axioms GraphCounts.Tableau.marker_move_iff
+#print axioms GraphCounts.Tableau.Tape.universalStep_iff
+#print axioms GraphCounts.Tableau.Tape.universalGrid_iff
+#print axioms GraphCounts.Tableau.Tape.universalGridEquiv
