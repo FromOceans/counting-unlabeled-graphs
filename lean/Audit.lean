@@ -413,3 +413,5 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.MarkerClause.projected_iff
 #print axioms GraphCounts.Decode.Row.MarkerClause.check_unique_iff
 #print axioms GraphCounts.Decode.Row.MarkerClause.check_scores_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.projected_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.unique_extension

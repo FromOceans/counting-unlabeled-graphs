@@ -77,3 +77,4 @@ import GraphCounts.UniversalSteps
 import GraphCounts.TapeBoundary
 import GraphCounts.MarkerGroups
 import GraphCounts.MarkerClause
+import GraphCounts.GridClause
