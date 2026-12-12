@@ -472,3 +472,9 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.grid_sound
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.valid_ext
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.grid_complete
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.order_ext
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.source_ext
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.rank_step
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.gridsEquiv
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.structuredEquiv
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.structured_card
