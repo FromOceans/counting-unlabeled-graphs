@@ -435,3 +435,7 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.original_eq
 #print axioms GraphCounts.Tableau.Tape.GridClause.copies_iff
 #print axioms GraphCounts.Tableau.Tape.GridClause.grid_iff_copies
+#print axioms GraphCounts.Decode.Row.Colored.schema_eq
+#print axioms GraphCounts.Decode.Row.Colored.decode_bijective
+#print axioms GraphCounts.Decode.Row.Colored.Spec.compile_iff
+#print axioms GraphCounts.Decode.Row.Colored.count_specs
