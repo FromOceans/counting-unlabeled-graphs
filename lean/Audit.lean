@@ -370,3 +370,5 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.exists_fits
 #print axioms GraphCounts.Decode.Row.Tables.ForbiddenPair.check_iff
 #print axioms GraphCounts.Decode.Row.Tables.count_forbidden
+#print axioms GraphCounts.Decode.Row.Tables.Clause.valid_iff
+#print axioms GraphCounts.Decode.Row.Tables.count_clauses
