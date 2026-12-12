@@ -70,3 +70,4 @@ import GraphCounts.ClausePairs
 import GraphCounts.BinaryGroups
 import GraphCounts.OrderTables
 import GraphCounts.OrderedRuns
+import GraphCounts.TapeCells

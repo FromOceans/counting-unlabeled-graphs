@@ -385,3 +385,7 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.orderedLegal_iff
 #print axioms GraphCounts.Tableau.orderedRunEquiv
 #print axioms GraphCounts.Tableau.orderedRuns_card
+#print axioms GraphCounts.Tableau.Tape.encode_injective
+#print axioms GraphCounts.Tableau.Tape.local_iff
+#print axioms GraphCounts.Tableau.Tape.forced_cells
+#print axioms GraphCounts.Tableau.Tape.cellRunEquiv
