@@ -405,3 +405,8 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.initialCells_iff
 #print axioms GraphCounts.Tableau.Tape.finalCells_encode
 #print axioms GraphCounts.Tableau.Tape.boundaryGridEquiv
+#print axioms GraphCounts.Decode.Row.Tables.fiber_card
+#print axioms GraphCounts.Decode.Row.Tables.UnaryGroup.card
+#print axioms GraphCounts.Decode.Row.Tables.BinaryGroup.card
+#print axioms GraphCounts.Decode.Row.Tables.MarkerGroups.check_iff
+#print axioms GraphCounts.Decode.Row.Tables.MarkerGroups.checkedGridEquiv
