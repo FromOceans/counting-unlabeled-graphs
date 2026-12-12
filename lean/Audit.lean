@@ -519,3 +519,13 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.extend
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.assignmentEquiv
 #print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.assignment_card
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.conditions_iff
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.query_subset
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.count_certificates
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.recover_certificates
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.prefix_poly
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.bits_poly
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.bits_le
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.terms_poly
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.terms_le
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.raw_terms_le
