@@ -360,3 +360,6 @@ import GraphCounts
 #print axioms GraphCounts.Tableau.Triangle.projected_iff
 #print axioms GraphCounts.Tableau.Triangle.triangles_iff_unique_scores
 #print axioms GraphCounts.Decode.Row.matrix_zero_iff_consistent
+#print axioms GraphCounts.Decode.Row.rowEquiv
+#print axioms GraphCounts.Decode.Row.Tables.fiber_perm
+#print axioms GraphCounts.Decode.Row.Tables.matrix_agreement

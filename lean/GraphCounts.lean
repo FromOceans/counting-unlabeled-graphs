@@ -63,3 +63,4 @@ import GraphCounts.ArgumentLinks
 import GraphCounts.LinkTables
 import GraphCounts.LinkScores
 import GraphCounts.TriangleScores
+import GraphCounts.TableFibers
