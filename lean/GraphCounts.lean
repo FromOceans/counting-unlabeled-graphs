@@ -65,3 +65,4 @@ import GraphCounts.LinkScores
 import GraphCounts.TriangleScores
 import GraphCounts.TableFibers
 import GraphCounts.ColoredTables
+import GraphCounts.ForbiddenPairs

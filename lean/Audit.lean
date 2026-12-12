@@ -367,3 +367,6 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Colored.groupEquiv
 #print axioms GraphCounts.Decode.Row.Colored.assignmentEquiv
 #print axioms GraphCounts.Decode.Row.Colored.count_colorings
+#print axioms GraphCounts.Decode.Row.Tables.exists_fits
+#print axioms GraphCounts.Decode.Row.Tables.ForbiddenPair.check_iff
+#print axioms GraphCounts.Decode.Row.Tables.count_forbidden
