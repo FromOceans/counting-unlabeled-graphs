@@ -243,6 +243,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [TargetCheck](GraphCounts/TargetCheck.lean) | Bound each target predicate including coverage, cycle, fixed-point and matrix tests. |
 | [CellCheck](GraphCounts/CellCheck.lean) | Combine feasibility and target tests uniformly over arbitrary raw histogram cells. |
 | [FilterProfile](GraphCounts/FilterProfile.lean) | Sum the numerical predicate fees over all histogram candidates. |
+| [PrimeCheck](GraphCounts/PrimeCheck.lean) | Charge primality tests and complete tag searches with operand-sensitive fees. |
+| [TagSetup](GraphCounts/TagSetup.lean) | Bound base arithmetic, prime scans and all tag computations per target. |
+| [ScaleSetup](GraphCounts/ScaleSetup.lean) | Compute the group scales, matrix weights, merged size and stretch with polynomial charges. |
+| [PrimeInterval](GraphCounts/PrimeInterval.lean) | Prove a single prefix scan counts a prime interval, including reversed endpoints. |
+| [BandCheck](GraphCounts/BandCheck.lean) | Charge the interval search predicate at every candidate pair in each coordinate. |
+| [SetupProfile](GraphCounts/SetupProfile.lean) | Combine the measured setup charges with binary postprocessing. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -284,6 +290,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 
 [FilterProfile](GraphCounts/FilterProfile.lean) bounds arithmetic and comparison fees for all histogram candidates per retained target. [CellCheck](GraphCounts/CellCheck.lean) proves agreement with the actual list filter. The upper bound pays for both sides of conjunctions and includes discarded cells. It assumes the tags, group scales and cell weights are already available.
 
+[SetupProfile](GraphCounts/SetupProfile.lean) adds a separate bound for the trial-division search predicates, tag generation, group scales, matrix weights, merged sizes, histogram tests and candidate-list counters. The estimates include all candidates of the specified searches, even where a first successful result would suffice. They use the fixed dimension of a verifier and assume shared precomputation.
+
 ## Outstanding work
 
-The numerical profile takes the schedule, group scales and common correction factor as inputs. It omits the cost of constructing them, memory access and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
+The compiler still needs a uniform running-time bound. In particular the separate estimates do not cover all raw target tests, correction factors, materialization of literals, register relocation, data movement and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.

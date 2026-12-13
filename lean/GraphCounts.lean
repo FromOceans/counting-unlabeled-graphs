@@ -180,3 +180,9 @@ import GraphCounts.MatrixCheck
 import GraphCounts.TargetCheck
 import GraphCounts.CellCheck
 import GraphCounts.FilterProfile
+import GraphCounts.PrimeCheck
+import GraphCounts.TagSetup
+import GraphCounts.ScaleSetup
+import GraphCounts.PrimeInterval
+import GraphCounts.BandCheck
+import GraphCounts.SetupProfile
