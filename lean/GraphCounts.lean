@@ -186,3 +186,12 @@ import GraphCounts.ScaleSetup
 import GraphCounts.PrimeInterval
 import GraphCounts.BandCheck
 import GraphCounts.SetupProfile
+import GraphCounts.TestSyntax
+import GraphCounts.RowSyntax
+import GraphCounts.BlockSyntax
+import GraphCounts.StaticTest
+import GraphCounts.KeyBounds
+import GraphCounts.PrefixStats
+import GraphCounts.TestProfile
+import GraphCounts.SymmetryFee
+import GraphCounts.Screening
