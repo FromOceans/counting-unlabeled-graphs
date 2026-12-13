@@ -135,3 +135,6 @@ import GraphCounts.DigitCost
 import GraphCounts.HistogramCost
 import GraphCounts.SumCost
 import GraphCounts.MergeCost
+import GraphCounts.NormalizeCost
+import GraphCounts.FamilyCost
+import GraphCounts.NumericalProfile

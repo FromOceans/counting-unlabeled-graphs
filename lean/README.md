@@ -188,6 +188,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [HistogramCost](GraphCounts/HistogramCost.lean) | Sum recursive and digit charges over the cells retained by a target. |
 | [SumCost](GraphCounts/SumCost.lean) | Account for each addition in sums of nonnegative outputs. |
 | [MergeCost](GraphCounts/MergeCost.lean) | Include the cell and row additions in the histogram bound. |
+| [NormalizeCost](GraphCounts/NormalizeCost.lean) | Trace fixed products and the two cancellations after merging. |
+| [FamilyCost](GraphCounts/FamilyCost.lean) | Prove polynomial total cost over accepted verifier targets including additions. |
+| [NumericalProfile](GraphCounts/NumericalProfile.lean) | Combine witness-count correctness and polynomial numerical charge on a correct prefix. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -219,6 +222,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 
 [JointCost](GraphCounts/JointCost.lean) proves a polynomial bound for the numerical kernels of the recursive solver at any fixed mark depth. The traced solver agrees with `solve` on arbitrary answers. The cost theorem assumes valid calls and correct graph answers on the requested indices. Each addition, truncated subtraction, multiplication, division or remainder of operands x and y costs (1 + bits(x) + bits(y))². Factorials, powers and binomials expand into elementary operations. The charge excludes plan construction, shifts of mark targets, memory access and control flow.
 
+[NumericalProfile](GraphCounts/NumericalProfile.lean) proves `UnaryVerifier.numerical_profile`. Given a correct graph-count prefix, the instrumented computation returns the witness count with polynomial arithmetic charge. It covers the selected histogram cells, dilation reversal, merging, normalization, summation over accepted targets and division by the final multiplicity. The proof also identifies its value with the direct decoder on arbitrary answers. The instrumentation uses finite sets with an unspecified list order. The bound works for any such order.
+
 ## Outstanding work
 
-The oracle identities do not establish a polynomial running time for computing the decoder. A complexity proof still needs an efficient implementation of the finite enumerations and arithmetic, bounds for intermediate bit lengths, and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
+The numerical profile takes the schedule, group scales and common correction factor as inputs. It omits the cost of constructing them, memory access and control flow. A full complexity proof still needs an efficient implementation of the enumerations, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
