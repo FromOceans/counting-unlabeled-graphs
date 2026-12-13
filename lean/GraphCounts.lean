@@ -248,3 +248,9 @@ import GraphCounts.UnifiedBuilder
 import GraphCounts.MeteredStack
 import GraphCounts.WordOracle
 import GraphCounts.WordReduction
+import GraphCounts.ChargedScan
+import GraphCounts.ChargedCells
+import GraphCounts.FamilyExtras
+import GraphCounts.ChargedTargets
+import GraphCounts.Overhead
+import GraphCounts.IntegratedWords
