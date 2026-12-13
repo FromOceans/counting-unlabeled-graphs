@@ -230,3 +230,9 @@ import GraphCounts.TreeKernels
 import GraphCounts.TreeJoint
 import GraphCounts.TreeSum
 import GraphCounts.TreeProfile
+import GraphCounts.FlatCode
+import GraphCounts.FlatPair
+import GraphCounts.DirectTree
+import GraphCounts.DirectDepth
+import GraphCounts.FlatStack
+import GraphCounts.DirectProfile

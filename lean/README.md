@@ -293,6 +293,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [TreeJoint](GraphCounts/TreeJoint.lean) | Bound construction nodes independently of mark depth. |
 | [TreeSum](GraphCounts/TreeSum.lean) | Bound construction nodes through both histogram sums and all targets. |
 | [TreeProfile](GraphCounts/TreeProfile.lean) | Bound all code-constructor visits by a quadratic in emitted length. |
+| [FlatCode](GraphCounts/FlatCode.lean) | Assign permanent register numbers and accumulate instructions in reverse order. |
+| [FlatPair](GraphCounts/FlatPair.lean) | Compile shared inputs and arithmetic operations using permanent addresses. |
+| [DirectTree](GraphCounts/DirectTree.lean) | Compile a composition tree in one pass and track the depth of operand lookups. |
+| [DirectDepth](GraphCounts/DirectDepth.lean) | Bound every source path and the cumulative number of operand lookup steps. |
+| [FlatStack](GraphCounts/FlatStack.lean) | Convert permanent numbers to offsets and recover the original stack program. |
+| [DirectProfile](GraphCounts/DirectProfile.lean) | Bound source paths and tree visits in the direct compiler. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -351,6 +357,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 [LinearKeep](GraphCounts/LinearKeep.lean) replaces repeated suffix traversals by a single pass. For $g$ gates the visit count drops from $(g^2+5g+2)/2$ to $g+1$, with identical code. [RegisterTree](GraphCounts/RegisterTree.lean) counts visits in a typed composition tree with $s$ nodes. Its interpreter visits at most $s(5g+11)$ tree and code constructors. These visits do not measure the evaluation of functions stored in return nodes.
 
 [TreeProfile](GraphCounts/TreeProfile.lean) constructs the entire decoder as a composition tree. With $g$ gates it has at most $26g+2$ nodes. For an emitted bit string of length $L$, the visit count is at most $(26L+2)(5L+11)$. The proof includes empty sums and zero-degree samples. The two projections used for arithmetic and for wiring are separate implementations that emit identical bits.
+
+[DirectProfile](GraphCounts/DirectProfile.lean) uses permanent register numbers and a reversed instruction list. Every arithmetic operand follows a single chain of source maps, of depth at most one plus the tree size. The count of tree visits and path steps, including the output lookup, is quadratic in emitted length. The stack program is identical to the original one. A step through a source map counts one application of that map. Its internal computation and physical memory access require separate bounds.
 
 ## Outstanding work
 
