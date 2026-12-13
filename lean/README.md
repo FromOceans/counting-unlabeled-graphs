@@ -2,6 +2,12 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Current counter theorem
+
+[SerialProfile](GraphCounts/SerialProfile.lean) proves `serial_counting` and `serial_language`. Each verifier has one finite decoder for all lengths. For each polynomial bound on the cost of a correct graph oracle, there are constants $C,d$ such that the decoder returns the correct answer with counter at most $C(n+1)^d$. The interpreter reads two bit strings, the program and the serialized answer prefix. It charges a round trip across every skipped word when accessing a stack operand. [SerialChecks](GraphCounts/SerialChecks.lean) exercises the direct compiler, arithmetic, interpolation and the packed store.
+
+The counter is an explicit mathematical cost model. Its connection to polynomial time on a standard machine remains open. In particular the cost supplied by an oracle is a hypothesis.
+
 ## Class-level statements
 
 [UnaryCounting](GraphCounts/UnaryCounting.lean) states the results for all counting functions and languages defined by the unary verifier model. The theorem `unary_counting_prefix` produces a single decoder for all input lengths. For each n, any function agreeing with the graph counts on the specified prefix gives the same witness count. Theorem `unary_language_prefix` decides existence by testing positivity. See [FiniteDecoder](GraphCounts/FiniteDecoder.lean) for the array evaluator. A polynomial prefix alone does not imply a polynomial-time truth-table reduction.
@@ -317,6 +323,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [ChargedTargets](GraphCounts/ChargedTargets.lean) | Fuse symmetry, target testing and charged family folds. |
 | [Overhead](GraphCounts/Overhead.lean) | Integrate screening and setup counters into a single binary builder. |
 | [IntegratedWords](GraphCounts/IntegratedWords.lean) | Prove polynomial integrated counters for unary counting and decision. |
+| [BitStore](GraphCounts/BitStore.lean) | Read operands from a single packed bit string. |
+| [SerialWork](GraphCounts/SerialWork.lean) | Bound round trips and new payload writes throughout stack execution. |
+| [SerialStack](GraphCounts/SerialStack.lean) | Interpret the program with a contiguous store and prove equivalence. |
+| [SerialPrefix](GraphCounts/SerialPrefix.lean) | Write prefix answers directly into the serialized store. |
+| [SerialProfile](GraphCounts/SerialProfile.lean) | Bound serialized counting and decision with round-trip stack access. |
+| [SerialChecks](GraphCounts/SerialChecks.lean) | Check the direct compiler, packed stack, interpolation and zero words. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

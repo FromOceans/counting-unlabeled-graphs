@@ -254,3 +254,9 @@ import GraphCounts.FamilyExtras
 import GraphCounts.ChargedTargets
 import GraphCounts.Overhead
 import GraphCounts.IntegratedWords
+import GraphCounts.BitStore
+import GraphCounts.SerialWork
+import GraphCounts.SerialStack
+import GraphCounts.SerialPrefix
+import GraphCounts.SerialProfile
+import GraphCounts.SerialChecks
