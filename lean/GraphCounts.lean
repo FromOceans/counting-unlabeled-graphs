@@ -119,3 +119,4 @@ import GraphCounts.OracleComposition
 import GraphCounts.StaticPlan
 import GraphCounts.FiniteDecoder
 import GraphCounts.UnaryCounting
+import GraphCounts.ArithmeticCost

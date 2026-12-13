@@ -676,3 +676,11 @@ import GraphCounts
 #print axioms GraphCounts.FiniteDecoder.query_bits
 #print axioms GraphCounts.unary_counting_prefix
 #print axioms GraphCounts.unary_language_prefix
+#print axioms GraphCounts.Arithmetic.charge_poly
+#print axioms GraphCounts.Arithmetic.cost_le
+#print axioms GraphCounts.Arithmetic.product_out
+#print axioms GraphCounts.Arithmetic.product_length
+#print axioms GraphCounts.Arithmetic.product_fits
+#print axioms GraphCounts.Arithmetic.factorial_out
+#print axioms GraphCounts.Arithmetic.power_out
+#print axioms GraphCounts.Arithmetic.factorial_fits
