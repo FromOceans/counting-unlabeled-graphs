@@ -238,6 +238,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [BitProgram](GraphCounts/BitProgram.lean) | Encode stack programs as binary strings and prove streaming interpreter correctness. |
 | [BitProfile](GraphCounts/BitProfile.lean) | Bound emitted code length, stack work and polynomially charged graph queries together. |
 | [BinaryChecks](GraphCounts/BinaryChecks.lean) | Run executable arithmetic and interpreter regression checks during the build. |
+| [CheckCost](GraphCounts/CheckCost.lean) | Charge scalar comparisons and conjunctions, including the untaken side of short circuits. |
+| [MatrixCheck](GraphCounts/MatrixCheck.lean) | Check all mixed-radix matrix digits with charged division, remainder and equality tests. |
+| [TargetCheck](GraphCounts/TargetCheck.lean) | Bound each target predicate including coverage, cycle, fixed-point and matrix tests. |
+| [CellCheck](GraphCounts/CellCheck.lean) | Combine feasibility and target tests uniformly over arbitrary raw histogram cells. |
+| [FilterProfile](GraphCounts/FilterProfile.lean) | Sum the numerical predicate fees over all histogram candidates. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -276,6 +281,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 [BinaryWork](GraphCounts/BinaryWork.lean) implements the five arithmetic operations on little-endian Boolean lists. `Binary.event_out` proves canonical output for each event. `Binary.trace_le` bounds the sum of the word traversal counters by ten times the arithmetic charge. These counters cover the ripple loop, shift-and-add multiplication, long division and trimming. They assume canonical operands are available. They exclude storage management, locating operands and compiling the decoder to a bit machine.
 
 [EventProfile](GraphCounts/EventProfile.lean) retains a log of every event charged in the numerical profile. Its theorem `UnaryVerifier.event_profile` bounds the combined operand and result volume and binary traversal count by a polynomial in the unary input. The log records operands for accounting. It has no operand addresses or dependency order and cannot by itself serve as a machine program.
+
+[FilterProfile](GraphCounts/FilterProfile.lean) bounds arithmetic and comparison fees for all histogram candidates per retained target. [CellCheck](GraphCounts/CellCheck.lean) proves agreement with the actual list filter. The upper bound pays for both sides of conjunctions and includes discarded cells. It assumes the tags, group scales and cell weights are already available.
 
 ## Outstanding work
 

@@ -175,3 +175,8 @@ import GraphCounts.StackWork
 import GraphCounts.BitProgram
 import GraphCounts.BitProfile
 import GraphCounts.BinaryChecks
+import GraphCounts.CheckCost
+import GraphCounts.MatrixCheck
+import GraphCounts.TargetCheck
+import GraphCounts.CellCheck
+import GraphCounts.FilterProfile
