@@ -689,3 +689,8 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.choose_fits
 #print axioms GraphCounts.Arithmetic.choose_budget_poly
 #print axioms GraphCounts.Arithmetic.choose_cost
+#print axioms GraphCounts.Arithmetic.dot_out
+#print axioms GraphCounts.Arithmetic.dot_length
+#print axioms GraphCounts.Arithmetic.dot_fits
+#print axioms GraphCounts.Arithmetic.dotBudget_poly
+#print axioms GraphCounts.Arithmetic.dot_cost
