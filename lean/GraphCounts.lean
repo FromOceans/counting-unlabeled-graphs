@@ -120,3 +120,4 @@ import GraphCounts.StaticPlan
 import GraphCounts.FiniteDecoder
 import GraphCounts.UnaryCounting
 import GraphCounts.ArithmeticCost
+import GraphCounts.ChooseCost

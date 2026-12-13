@@ -684,3 +684,8 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.factorial_out
 #print axioms GraphCounts.Arithmetic.power_out
 #print axioms GraphCounts.Arithmetic.factorial_fits
+#print axioms GraphCounts.Arithmetic.choose_out
+#print axioms GraphCounts.Arithmetic.choose_length
+#print axioms GraphCounts.Arithmetic.choose_fits
+#print axioms GraphCounts.Arithmetic.choose_budget_poly
+#print axioms GraphCounts.Arithmetic.choose_cost
