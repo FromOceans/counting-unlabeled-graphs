@@ -670,3 +670,9 @@ import GraphCounts
 #print axioms GraphCounts.FiniteDecoder.read_collect
 #print axioms GraphCounts.FiniteDecoder.reads_only_prefix
 #print axioms GraphCounts.UnaryVerifier.finite_decoder
+#print axioms GraphCounts.language_iff
+#print axioms GraphCounts.FiniteDecoder.collect_size
+#print axioms GraphCounts.FiniteDecoder.collect_get
+#print axioms GraphCounts.FiniteDecoder.query_bits
+#print axioms GraphCounts.unary_counting_prefix
+#print axioms GraphCounts.unary_language_prefix

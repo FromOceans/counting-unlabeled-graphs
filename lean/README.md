@@ -2,6 +2,10 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Class-level statements
+
+[UnaryCounting](GraphCounts/UnaryCounting.lean) states the results for all counting functions and languages defined by the unary verifier model. The theorem `unary_counting_prefix` produces a single decoder for all input lengths. For each n, any function agreeing with the graph counts on the specified prefix gives the same witness count. Theorem `unary_language_prefix` decides existence by testing positivity. See [FiniteDecoder](GraphCounts/FiniteDecoder.lean) for the array evaluator. A polynomial prefix alone does not imply a polynomial-time truth-table reduction.
+
 ## Unary verifier theorem
 
 [UnaryReduction.lean](GraphCounts/UnaryReduction.lean) gives the main oracle identity. A `UnaryVerifier` has finite states and alphabet, polynomial certificate length and time, a semi-infinite single tape and absorbing halting states. The theorem `UnaryVerifier.decode_correct` proves that the concrete decoder on correct graph answers returns the number of accepting certificates. The theorem `UnaryVerifier.graph_prefix` bundles the identity with polynomial bounds for the number of graph queries and their total answer length. This is a mathematical definition of the decoder. Its bit running time remains to be proved.
@@ -167,6 +171,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [OracleComposition](GraphCounts/OracleComposition.lean) | Combine unary query writing, graph evaluation and answer lengths with the verified resource estimates under one polynomial envelope. |
 | [StaticPlan](GraphCounts/StaticPlan.lean) | Compile a constant finite program per verifier. Its evaluator takes three lengths and a shared oracle and scans the numerical target box. |
 | [FiniteDecoder](GraphCounts/FiniteDecoder.lean) | Encode length parameters as finite expressions. The evaluator consumes a natural input and a graph-count array and ignores every entry outside the prescribed prefix. |
+| [UnaryCounting](GraphCounts/UnaryCounting.lean) | Derive class-level prefix identities for unary verifier counting functions and existential languages. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
