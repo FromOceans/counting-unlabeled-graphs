@@ -195,3 +195,7 @@ import GraphCounts.PrefixStats
 import GraphCounts.TestProfile
 import GraphCounts.SymmetryFee
 import GraphCounts.Screening
+import GraphCounts.RowProduct
+import GraphCounts.IntervalProduct
+import GraphCounts.CorrectionCode
+import GraphCounts.CorrectionProfile
