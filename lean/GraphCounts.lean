@@ -126,3 +126,8 @@ import GraphCounts.NewtonCost
 import GraphCounts.SampleCost
 import GraphCounts.WeightCost
 import GraphCounts.ScalarCost
+import GraphCounts.ExponentCost
+import GraphCounts.BlockCost
+import GraphCounts.RestoreCost
+import GraphCounts.RefineCost
+import GraphCounts.JointCost

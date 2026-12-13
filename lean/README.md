@@ -179,6 +179,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [SampleCost](GraphCounts/SampleCost.lean) | Trace the factorial, shifts and modular reduction of each graph sample. |
 | [WeightCost](GraphCounts/WeightCost.lean) | Bound the total arithmetic charge of reconstruction and rescaling for one weight. |
 | [ScalarCost](GraphCounts/ScalarCost.lean) | Compose polynomial bounds for traced scalar operations, factorials, powers and pairs. |
+| [ExponentCost](GraphCounts/ExponentCost.lean) | Prove numerical bounds for exponents and factorial arguments. |
+| [BlockCost](GraphCounts/BlockCost.lean) | Charge both divisions and the residue in a marked digit extraction. |
+| [RestoreCost](GraphCounts/RestoreCost.lean) | Bound the multiplier, restoration denominator and final division. |
+| [RefineCost](GraphCounts/RefineCost.lean) | Compose all marked digits, cached interpolation and restoration at an internal node. |
+| [JointCost](GraphCounts/JointCost.lean) | Prove a polynomial arithmetic bound for all numerical kernels in a valid recursive call. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -207,6 +212,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 ## Arithmetic and enumeration bounds
 
 [TupleWork](GraphCounts/TupleWork.lean) sums a unit-cost charge for the joint solver over the unfiltered histogram of each selected target. It counts recursive calls, oracle reads and Newton row operations. [HistogramTrace](GraphCounts/HistogramTrace.lean) bounds scaled samples along all the branches. [DigitBounds](GraphCounts/DigitBounds.lean) treats the dilation digits. [VerifierBounds](GraphCounts/VerifierBounds.lean) bounds the two normalization dividends and arbitrary partial sums before dividing by the order and link multiplicity. These bounds apply to correct graph answers.
+
+[JointCost](GraphCounts/JointCost.lean) proves a polynomial bound for the numerical kernels of the recursive solver at any fixed mark depth. The traced solver agrees with `solve` on arbitrary answers. The cost theorem assumes valid calls and correct graph answers on the requested indices. Each addition, truncated subtraction, multiplication, division or remainder of operands x and y costs (1 + bits(x) + bits(y))². Factorials, powers and binomials expand into elementary operations. The charge excludes plan construction, shifts of mark targets, memory access and control flow.
 
 ## Outstanding work
 
