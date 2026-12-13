@@ -107,3 +107,4 @@ import GraphCounts.TupleWork
 import GraphCounts.JointTrace
 import GraphCounts.HistogramTrace
 import GraphCounts.DigitBounds
+import GraphCounts.NormalizeBounds

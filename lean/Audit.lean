@@ -600,3 +600,11 @@ import GraphCounts
 #print axioms GraphCounts.Decode.digit_offset
 #print axioms GraphCounts.UnaryVerifier.digitBound_poly
 #print axioms GraphCounts.UnaryVerifier.digitBound_le
+#print axioms GraphCounts.Decode.normalization_bound
+#print axioms GraphCounts.Decode.merged_bound
+#print axioms GraphCounts.Decode.vertex_bound
+#print axioms GraphCounts.Decode.tuples_bound
+#print axioms GraphCounts.Decode.merge_dividend
+#print axioms GraphCounts.Decode.Row.Tables.correction_bound
+#print axioms GraphCounts.Decode.Row.Tables.cancel_poly
+#print axioms GraphCounts.Decode.Row.Tables.family_dividend
