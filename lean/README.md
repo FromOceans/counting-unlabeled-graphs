@@ -22,6 +22,10 @@ The counter is an explicit mathematical cost model. Its connection to polynomial
 
 The theorem bounds the generated computation. A polynomial-time uniformity proof for the generator remains open. A program per length with an unbounded generation time would be insufficient for the hardness theorem.
 
+## Finite-stack verifiers
+
+[StackReduction](GraphCounts/StackReduction.lean) extends the reduction to fixed finite-control machines operating on any fixed finite family of stacks. A step reads every top symbol and performs an independent push, pop or idle action per stack. [SweepTime](GraphCounts/SweepTime.lean) simulates $t$ steps in $t(2b+t+2)$ single-tape steps for initial maximum depth at most $b$. [StackVerifier](GraphCounts/StackVerifier.lean) proves that each certificate is accepted exactly when its tape simulation accepts. This simulation applies to the source verifier.
+
 ## Unary verifier theorem
 
 [UnaryReduction.lean](GraphCounts/UnaryReduction.lean) gives the main oracle identity. A `UnaryVerifier` has finite states and alphabet, polynomial certificate length and time, a semi-infinite single tape and absorbing halting states. The theorem `UnaryVerifier.decode_correct` proves that the concrete decoder on correct graph answers returns the number of accepting certificates. The theorem `UnaryVerifier.graph_prefix` bundles the identity with polynomial bounds for the number of graph queries and their total answer length. This is a mathematical definition of the decoder. Its bit running time remains to be proved.
@@ -329,6 +333,14 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [SerialPrefix](GraphCounts/SerialPrefix.lean) | Write prefix answers directly into the serialized store. |
 | [SerialProfile](GraphCounts/SerialProfile.lean) | Bound serialized counting and decision with round-trip stack access. |
 | [SerialChecks](GraphCounts/SerialChecks.lean) | Check the direct compiler, packed stack, interpolation and zero words. |
+| [MultiStack](GraphCounts/MultiStack.lean) | Define simultaneous finite-stack transitions and prove the two-pass column identity. |
+| [SweepRule](GraphCounts/SweepRule.lean) | Encode a two-sweep transition as a fixed finite single-tape rule. |
+| [SweepOut](GraphCounts/SweepOut.lean) | Simulate simultaneous pushes on the outgoing tape sweep. |
+| [SweepBack](GraphCounts/SweepBack.lean) | Turn at the unused column and simulate all pops on the return sweep. |
+| [SweepTime](GraphCounts/SweepTime.lean) | Simulate t simultaneous transitions in t(2b+t+2) single-tape steps. |
+| [StackInput](GraphCounts/StackInput.lean) | Initialize unary and certificate stacks directly from the injective tape codec. |
+| [StackVerifier](GraphCounts/StackVerifier.lean) | Preserve the entire witness set and count under single-tape simulation. |
+| [StackReduction](GraphCounts/StackReduction.lean) | Apply the graph reduction to polynomial-time finite-stack verifiers. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
