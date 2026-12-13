@@ -594,3 +594,9 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.target_bound
 #print axioms GraphCounts.UnaryVerifier.scaleBits_poly
 #print axioms GraphCounts.UnaryVerifier.scale_bits
+#print axioms GraphCounts.Decode.digit_poly
+#print axioms GraphCounts.Decode.digit_numerator
+#print axioms GraphCounts.Decode.digit_denominator
+#print axioms GraphCounts.Decode.digit_offset
+#print axioms GraphCounts.UnaryVerifier.digitBound_poly
+#print axioms GraphCounts.UnaryVerifier.digitBound_le
