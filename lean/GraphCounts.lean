@@ -199,3 +199,9 @@ import GraphCounts.RowProduct
 import GraphCounts.IntervalProduct
 import GraphCounts.CorrectionCode
 import GraphCounts.CorrectionProfile
+import GraphCounts.ShiftTrace
+import GraphCounts.PlanTrace
+import GraphCounts.AddressTrace
+import GraphCounts.MarkCache
+import GraphCounts.PreparedJoint
+import GraphCounts.PreparedCost
