@@ -22,6 +22,10 @@ The counter is an explicit mathematical cost model. Its connection to polynomial
 
 The theorem bounds the generated computation. A polynomial-time uniformity proof for the generator remains open. A program per length with an unbounded generation time would be insufficient for the hardness theorem.
 
+## Multitape verifiers
+
+[ManyReduction](GraphCounts/ManyReduction.lean) proves the counting and decision counter theorems for verifiers with a fixed finite family of two-way infinite tapes. On each step the finite control reads all scanned symbols, writes one symbol per tape and moves each head independently. [TapePhases](GraphCounts/TapePhases.lean) simulates one step by three simultaneous stack rounds. For input length $n$, certificate length $q$ and time $t$, [ManyVerifier](GraphCounts/ManyVerifier.lean) constructs the single-tape verifier with time bound $3t(2(n+q)+3t+2)$ and the same accepting certificates.
+
 ## Finite-stack verifiers
 
 [StackReduction](GraphCounts/StackReduction.lean) extends the reduction to fixed finite-control machines operating on any fixed finite family of stacks. A step reads every top symbol and performs an independent push, pop or idle action per stack. [SweepTime](GraphCounts/SweepTime.lean) simulates $t$ steps in $t(2b+t+2)$ single-tape steps for initial maximum depth at most $b$. [StackVerifier](GraphCounts/StackVerifier.lean) proves that each certificate is accepted exactly when its tape simulation accepts. This simulation applies to the source verifier.
@@ -341,6 +345,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [StackInput](GraphCounts/StackInput.lean) | Initialize unary and certificate stacks directly from the injective tape codec. |
 | [StackVerifier](GraphCounts/StackVerifier.lean) | Preserve the entire witness set and count under single-tape simulation. |
 | [StackReduction](GraphCounts/StackReduction.lean) | Apply the graph reduction to polynomial-time finite-stack verifiers. |
+| [TapeZipper](GraphCounts/TapeZipper.lean) | Represent a two-way tape by the finite lists on each side of its head. |
+| [ManyTape](GraphCounts/ManyTape.lean) | Define simultaneous independent head motions on integer-indexed tapes. |
+| [TapeActions](GraphCounts/TapeActions.lean) | Realize every multitape update with three rounds of stack commands. |
+| [TapePhases](GraphCounts/TapePhases.lean) | Simulate a multitape run using finite control and two stacks per tape. |
+| [ManyVerifier](GraphCounts/ManyVerifier.lean) | Preserve witnesses and compute the exact padded single-tape time bound. |
+| [ManyReduction](GraphCounts/ManyReduction.lean) | Transfer the counting and decision reductions to fixed multitape verifiers. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -410,4 +420,4 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 
 ## Outstanding work
 
-The compiler still needs a uniform running-time bound. In particular the separate estimates do not cover all parameter computations, data movement and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
+The compiler still needs a uniform running-time bound. In particular the separate estimates do not cover all parameter computations, data movement and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis of the decoder and a formal connection to the desired complexity classes. No theorem asserts the full complexity separation.

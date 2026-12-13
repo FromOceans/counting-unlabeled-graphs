@@ -268,3 +268,9 @@ import GraphCounts.SweepTime
 import GraphCounts.StackInput
 import GraphCounts.StackVerifier
 import GraphCounts.StackReduction
+import GraphCounts.TapeZipper
+import GraphCounts.ManyTape
+import GraphCounts.TapeActions
+import GraphCounts.TapePhases
+import GraphCounts.ManyVerifier
+import GraphCounts.ManyReduction
