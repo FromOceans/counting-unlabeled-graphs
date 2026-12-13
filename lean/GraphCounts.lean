@@ -154,3 +154,10 @@ import GraphCounts.BinaryWork
 import GraphCounts.JointEvents
 import GraphCounts.FamilyEvents
 import GraphCounts.EventProfile
+import GraphCounts.Register
+import GraphCounts.Fanout
+import GraphCounts.Tabulate
+import GraphCounts.LinearCode
+import GraphCounts.NewtonCode
+import GraphCounts.SampleCode
+import GraphCounts.WeightCode

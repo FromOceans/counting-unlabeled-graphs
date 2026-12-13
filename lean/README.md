@@ -207,6 +207,13 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [JointEvents](GraphCounts/JointEvents.lean) | Retain the charged arithmetic events of every recursive call. |
 | [FamilyEvents](GraphCounts/FamilyEvents.lean) | Preserve the event log through all histogram and family sums. |
 | [EventProfile](GraphCounts/EventProfile.lean) | Bound binary word volume and traversal counts for the numerical event log. |
+| [Register](GraphCounts/Register.lean) | Define typed straight-line arithmetic programs and verify register substitution and sequencing. |
+| [Fanout](GraphCounts/Fanout.lean) | Share earlier outputs and add exact evaluation costs under branching and sequencing. |
+| [Tabulate](GraphCounts/Tabulate.lean) | Construct vectors of register outputs and prove additive cost and scalar composition. |
+| [LinearCode](GraphCounts/LinearCode.lean) | Compile Newton linear forms and forward differences with exact row sharing. |
+| [NewtonCode](GraphCounts/NewtonCode.lean) | Verify a straight-line Newton interpolator with shared intermediate rows. |
+| [SampleCode](GraphCounts/SampleCode.lean) | Compile sample normalization and weight rescaling with fixed literals. |
+| [WeightCode](GraphCounts/WeightCode.lean) | Recover one cycle stratum by a fixed register program with polynomial arithmetic charge. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
