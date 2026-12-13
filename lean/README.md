@@ -6,6 +6,10 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [UnaryCounting](GraphCounts/UnaryCounting.lean) states the results for all counting functions and languages defined by the unary verifier model. The theorem `unary_counting_prefix` produces a single decoder for all input lengths. For each n, any function agreeing with the graph counts on the specified prefix gives the same witness count. Theorem `unary_language_prefix` decides existence by testing positivity. See [FiniteDecoder](GraphCounts/FiniteDecoder.lean) for the array evaluator. A polynomial prefix alone does not imply a polynomial-time truth-table reduction.
 
+## Binary postprocessing
+
+[BitProfile](GraphCounts/BitProfile.lean) proves `unary_counting_binary`. For a fixed verifier, `D.emit n` is an explicit bit string. The same [interpreter](GraphCounts/BitProgram.lean) handles every verifier. Given this string and the true graph-count prefix in binary, it returns the canonical binary witness count. The theorem gives a bound of the form C(n+1)^d on the sum of the prefix charge, the bit length of the string and the stack evaluator work counter. The prefix charge allows any polynomially bounded cost per graph query. The evaluator counts unary stack offsets, literals, returned word lengths and the binary arithmetic traversal counters. The result does not bound the construction time of `D.emit` or prove a tape-machine simulation.
+
 ## Straight-line postprocessing
 
 [StraightLine](GraphCounts/StraightLine.lean) proves `unary_counting_straight_line`. For each function in the formal unary counting model there is one finite decoder D. Given n, [D.compile](GraphCounts/Compile.lean) produces an arithmetic register program before reading any graph counts. On the true prefix its output is the witness count. Its gate count, arithmetic charge, sum of operand and result lengths, and binary traversal counters are polynomially bounded. [Register](GraphCounts/Register.lean) permits references to input slots, previous results and literals. [NewtonCode](GraphCounts/NewtonCode.lean) uses shared registers for the rows of the interpolation. [SumEnvelope](GraphCounts/SumEnvelope.lean) handles the change to an explicit list order.
@@ -229,6 +233,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [FamilyCode](GraphCounts/FamilyCode.lean) | Enumerate accepted targets and compile both normalization stages. |
 | [Compile](GraphCounts/Compile.lean) | Compile the static plan and replace every oracle reference by a prefix input or zero. |
 | [StraightLine](GraphCounts/StraightLine.lean) | Prove polynomial gate and numerical bounds for compiled unary counting on true prefixes. |
+| [StackCode](GraphCounts/StackCode.lean) | Lower register programs to executable stack code with unary offsets and binary literals. |
+| [StackWork](GraphCounts/StackWork.lean) | Charge instruction storage, literal and stack access, result copying and binary operation traversals. |
+| [BitProgram](GraphCounts/BitProgram.lean) | Encode stack programs as binary strings and prove streaming interpreter correctness. |
+| [BitProfile](GraphCounts/BitProfile.lean) | Bound emitted code length, stack work and polynomially charged graph queries together. |
+| [BinaryChecks](GraphCounts/BinaryChecks.lean) | Run executable arithmetic and interpreter regression checks during the build. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

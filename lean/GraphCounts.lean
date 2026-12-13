@@ -170,3 +170,8 @@ import GraphCounts.MergeCode
 import GraphCounts.FamilyCode
 import GraphCounts.Compile
 import GraphCounts.StraightLine
+import GraphCounts.StackCode
+import GraphCounts.StackWork
+import GraphCounts.BitProgram
+import GraphCounts.BitProfile
+import GraphCounts.BinaryChecks
