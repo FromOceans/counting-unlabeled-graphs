@@ -635,3 +635,11 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.resources_poly
 #print axioms GraphCounts.UnaryVerifier.used_le
 #print axioms GraphCounts.UnaryVerifier.direct_profile
+#print axioms GraphCounts.Decode.readWeights_le
+#print axioms GraphCounts.Decode.coverage_le
+#print axioms GraphCounts.Decode.matrix_le
+#print axioms GraphCounts.Decode.cellWeight_le
+#print axioms GraphCounts.Decode.tag_le_scale
+#print axioms GraphCounts.Decode.cellSums_le
+#print axioms GraphCounts.UnaryVerifier.filter_poly
+#print axioms GraphCounts.UnaryVerifier.filter_bounds
