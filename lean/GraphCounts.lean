@@ -105,3 +105,4 @@ import GraphCounts.RefineBounds
 import GraphCounts.JointWork
 import GraphCounts.TupleWork
 import GraphCounts.JointTrace
+import GraphCounts.HistogramTrace

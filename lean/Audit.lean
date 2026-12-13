@@ -587,3 +587,10 @@ import GraphCounts
 #print axioms GraphCounts.Mark.Joint.Call.Reach.scaled
 #print axioms GraphCounts.Mark.Joint.Call.Reach.leaf_query
 #print axioms GraphCounts.Mark.Joint.Call.branch_bits_poly
+#print axioms GraphCounts.Decode.root_valid
+#print axioms GraphCounts.Decode.root_small
+#print axioms GraphCounts.Decode.root_radius
+#print axioms GraphCounts.Decode.scaled_bits
+#print axioms GraphCounts.UnaryVerifier.target_bound
+#print axioms GraphCounts.UnaryVerifier.scaleBits_poly
+#print axioms GraphCounts.UnaryVerifier.scale_bits
