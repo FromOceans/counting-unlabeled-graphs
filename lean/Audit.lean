@@ -615,3 +615,11 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.finalBits_poly
 #print axioms GraphCounts.UnaryVerifier.subtotal_eq
 #print axioms GraphCounts.UnaryVerifier.subtotal_bits
+#print axioms GraphCounts.Decode.Trial.prime_iff
+#print axioms GraphCounts.Decode.Trial.tag_eq
+#print axioms GraphCounts.Decode.Trial.band_eq
+#print axioms GraphCounts.Decode.Trial.band_poly
+#print axioms GraphCounts.Decode.Trial.band_le
+#print axioms GraphCounts.Decode.Trial.tag_le
+#print axioms GraphCounts.UnaryVerifier.trial_poly
+#print axioms GraphCounts.UnaryVerifier.trial_le
