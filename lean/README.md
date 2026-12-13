@@ -304,6 +304,13 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [Rebuild](GraphCounts/Rebuild.lean) | Bound operand and counter arithmetic by the encoded stack size. |
 | [PackInto](GraphCounts/PackInto.lean) | Serialize payloads into the output tail with one write per bit. |
 | [FlatProfile](GraphCounts/FlatProfile.lean) | Include operand conversion and serialization in the direct compiler bound. |
+| [KernelBuilder](GraphCounts/KernelBuilder.lean) | Produce interpolation trees and their static arithmetic fees together. |
+| [JointBuilder](GraphCounts/JointBuilder.lean) | Share child computations between tree and fee projections. |
+| [TargetBuilder](GraphCounts/TargetBuilder.lean) | Build charged trees for all selected cells and target sums. |
+| [UnifiedBuilder](GraphCounts/UnifiedBuilder.lean) | Combine the charged tree builder and direct binary compiler. |
+| [MeteredStack](GraphCounts/MeteredStack.lean) | Read the binary program and return the stack charge with its answer. |
+| [WordOracle](GraphCounts/WordOracle.lean) | Collect binary prefix answers and compose generation with execution. |
+| [WordReduction](GraphCounts/WordReduction.lean) | Fix a decoder before choosing an oracle or its polynomial cost bound. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -366,6 +373,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 [DirectProfile](GraphCounts/DirectProfile.lean) uses permanent register numbers and a reversed instruction list. Every arithmetic operand follows a single chain of source maps, of depth at most one plus the tree size. The count of tree visits and path steps, including the output lookup, is quadratic in emitted length. The stack program is identical to the original one. A step through a source map counts one application of that map. Its internal computation and physical memory access require separate bounds.
 
 [FlatProfile](GraphCounts/FlatProfile.lean) charges literal conversion by division and remainder, integer address arithmetic, instruction counters and the final bit writes. Serialization writes each bit exactly once. The combined bound also includes the lookup paths of the direct compiler.
+
+[UnifiedBuilder](GraphCounts/UnifiedBuilder.lean) constructs the tree and its static arithmetic charge together, then compiles the tree directly. [WordReduction](GraphCounts/WordReduction.lean) gives one decoder for each unary counting function or language in the verifier model. The decoder is fixed before the oracle and its cost bound. It collects the prefix, executes the emitted bit string and returns a counter. For correct binary answers with polynomial declared cost, this counter has a polynomial bound. The counter includes the prefix, builder and metered interpreter. Screening and setup are still separate estimates. The oracle cost is supplied by the caller.
 
 ## Outstanding work
 

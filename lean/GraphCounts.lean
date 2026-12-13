@@ -241,3 +241,10 @@ import GraphCounts.OperandTrace
 import GraphCounts.Rebuild
 import GraphCounts.PackInto
 import GraphCounts.FlatProfile
+import GraphCounts.KernelBuilder
+import GraphCounts.JointBuilder
+import GraphCounts.TargetBuilder
+import GraphCounts.UnifiedBuilder
+import GraphCounts.MeteredStack
+import GraphCounts.WordOracle
+import GraphCounts.WordReduction
