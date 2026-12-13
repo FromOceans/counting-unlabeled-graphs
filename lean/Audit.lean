@@ -648,3 +648,7 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.scan_sum
 #print axioms GraphCounts.UnaryVerifier.scan_correct
 #print axioms GraphCounts.UnaryVerifier.scan_bits
+#print axioms GraphCounts.Decode.Row.Tables.band_limits
+#print axioms GraphCounts.Decode.Row.Tables.floors
+#print axioms GraphCounts.Decode.Row.Tables.rowLimit_poly
+#print axioms GraphCounts.Decode.Row.Tables.row_limits
