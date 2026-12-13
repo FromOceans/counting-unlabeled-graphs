@@ -707,3 +707,9 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.sample_fits
 #print axioms GraphCounts.Arithmetic.sample_poly
 #print axioms GraphCounts.Arithmetic.sample_cost
+#print axioms GraphCounts.Arithmetic.rescale_out
+#print axioms GraphCounts.Arithmetic.scale_poly
+#print axioms GraphCounts.Arithmetic.scale_cost
+#print axioms GraphCounts.Arithmetic.weight_out
+#print axioms GraphCounts.Arithmetic.weight_poly
+#print axioms GraphCounts.Arithmetic.weight_cost
