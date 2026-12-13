@@ -145,3 +145,9 @@ import GraphCounts.TableWork
 import GraphCounts.ListWork
 import GraphCounts.ScanWork
 import GraphCounts.ScanProfile
+import GraphCounts.BinaryWords
+import GraphCounts.Ripple
+import GraphCounts.BinaryAdd
+import GraphCounts.BinaryMul
+import GraphCounts.BinaryDiv
+import GraphCounts.BinaryWork
