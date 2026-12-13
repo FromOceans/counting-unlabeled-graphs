@@ -6,6 +6,12 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [UnaryCounting](GraphCounts/UnaryCounting.lean) states the results for all counting functions and languages defined by the unary verifier model. The theorem `unary_counting_prefix` produces a single decoder for all input lengths. For each n, any function agreeing with the graph counts on the specified prefix gives the same witness count. Theorem `unary_language_prefix` decides existence by testing positivity. See [FiniteDecoder](GraphCounts/FiniteDecoder.lean) for the array evaluator. A polynomial prefix alone does not imply a polynomial-time truth-table reduction.
 
+## Straight-line postprocessing
+
+[StraightLine](GraphCounts/StraightLine.lean) proves `unary_counting_straight_line`. For each function in the formal unary counting model there is one finite decoder D. Given n, [D.compile](GraphCounts/Compile.lean) produces an arithmetic register program before reading any graph counts. On the true prefix its output is the witness count. Its gate count, arithmetic charge, sum of operand and result lengths, and binary traversal counters are polynomially bounded. [Register](GraphCounts/Register.lean) permits references to input slots, previous results and literals. [NewtonCode](GraphCounts/NewtonCode.lean) uses shared registers for the rows of the interpolation. [SumEnvelope](GraphCounts/SumEnvelope.lean) handles the change to an explicit list order.
+
+The theorem bounds the generated computation. A polynomial-time uniformity proof for the generator remains open. A program per length with an unbounded generation time would be insufficient for the hardness theorem.
+
 ## Unary verifier theorem
 
 [UnaryReduction.lean](GraphCounts/UnaryReduction.lean) gives the main oracle identity. A `UnaryVerifier` has finite states and alphabet, polynomial certificate length and time, a semi-infinite single tape and absorbing halting states. The theorem `UnaryVerifier.decode_correct` proves that the concrete decoder on correct graph answers returns the number of accepting certificates. The theorem `UnaryVerifier.graph_prefix` bundles the identity with polynomial bounds for the number of graph queries and their total answer length. This is a mathematical definition of the decoder. Its bit running time remains to be proved.
@@ -214,6 +220,15 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [NewtonCode](GraphCounts/NewtonCode.lean) | Verify a straight-line Newton interpolator with shared intermediate rows. |
 | [SampleCode](GraphCounts/SampleCode.lean) | Compile sample normalization and weight rescaling with fixed literals. |
 | [WeightCode](GraphCounts/WeightCode.lean) | Recover one cycle stratum by a fixed register program with polynomial arithmetic charge. |
+| [MarkedCode](GraphCounts/MarkedCode.lean) | Compile marked digit extraction and restoration from the selected coefficient. |
+| [RefineCode](GraphCounts/RefineCode.lean) | Connect shared row inputs to one compiled refinement node. |
+| [JointCode](GraphCounts/JointCode.lean) | Compile a whole recursive call and prove correctness and a polynomial gate bound. |
+| [SumEnvelope](GraphCounts/SumEnvelope.lean) | Allow a change of summation order with an explicit polynomial cost bound. |
+| [SumCode](GraphCounts/SumCode.lean) | Compile sums in any duplicate-free order and control their arithmetic cost. |
+| [MergeCode](GraphCounts/MergeCode.lean) | Compile selected histogram cells in explicit list order with a polynomial cost transfer. |
+| [FamilyCode](GraphCounts/FamilyCode.lean) | Enumerate accepted targets and compile both normalization stages. |
+| [Compile](GraphCounts/Compile.lean) | Compile the static plan and replace every oracle reference by a prefix input or zero. |
+| [StraightLine](GraphCounts/StraightLine.lean) | Prove polynomial gate and numerical bounds for compiled unary counting on true prefixes. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
