@@ -8,6 +8,8 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [DirectOracle](GraphCounts/DirectOracle.lean) gives an equivalent decoder with direct prefix lookups. [DirectWork](GraphCounts/DirectWork.lean) proves `UnaryVerifier.direct_profile`. The polynomial bound covers query count, correct answer length, raw target count, trial divisions for precomputed prime tables and the joint solver counters for selected cells. These counters exclude the bit cost of the integer primitives, data movement and the computation of the filters.
 
+[StaticPlan](GraphCounts/StaticPlan.lean) separates fixed program data from the varying input. The theorem `UnaryVerifier.fixed_program` gives one record of finite tables, forbidden pairs, size parameters and binary groups for all input lengths. Given this record, `StaticPlan.run` is a Lean `def` that scans the raw box using the three varying lengths and the shared oracle. The construction of the record uses classical finite enumerations once per verifier. This theorem gives no practical size guarantee for the fixed record.
+
 ## First extraction step
 
 [Reduction.lean](GraphCounts/Reduction.lean) proves `recoverA_correct`. For 0 ≤ c ≤ n put d = n − c. Given the graph counts at the 2d+1 positions returned by `query d`, the executable function `recoverWeight` returns the sum of 2^E over all permutations of n vertices with exactly c vertex cycles. Here E counts the actual orbits on unordered pairs. Every query is fixed before receiving any answers. The theorem `query_bound` bounds the largest index by 64(n+1)² + 2n.
@@ -163,6 +165,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [RawEvaluation](GraphCounts/RawEvaluation.lean) | Evaluate the verifier decoder by a rectangular scan of raw targets, with polynomial bounds on arbitrary partial sums. |
 | [LayoutBounds](GraphCounts/LayoutBounds.lean) | Bound coordinate products, radii, row tests and score operands for arbitrary symmetric targets before selection. |
 | [OracleComposition](GraphCounts/OracleComposition.lean) | Combine unary query writing, graph evaluation and answer lengths with the verified resource estimates under one polynomial envelope. |
+| [StaticPlan](GraphCounts/StaticPlan.lean) | Compile a constant finite program per verifier. Its evaluator takes three lengths and a shared oracle and scans the numerical target box. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -657,3 +657,9 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.profile_poly
 #print axioms GraphCounts.UnaryVerifier.evaluate_correct
 #print axioms GraphCounts.UnaryVerifier.compose_profile
+#print axioms GraphCounts.Decode.Row.erased_pairs
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.fixed_counts
+#print axioms GraphCounts.Tableau.Tape.GridClause.Layout.Joint.Source.Certificate.fixed_test
+#print axioms GraphCounts.UnaryVerifier.program_eq
+#print axioms GraphCounts.UnaryVerifier.program_correct
+#print axioms GraphCounts.UnaryVerifier.fixed_program
