@@ -1133,3 +1133,15 @@ import GraphCounts
 #print axioms GraphCounts.Register.Formula.refine_fee
 #print axioms GraphCounts.Register.Formula.build_code
 #print axioms GraphCounts.Register.Formula.build_fee
+#print axioms GraphCounts.Register.Formula.buildMerge_eq
+#print axioms GraphCounts.Register.Formula.buildMerge_bound
+#print axioms GraphCounts.Register.Formula.normal_fee
+#print axioms GraphCounts.Register.Formula.targets_eq
+#print axioms GraphCounts.Register.Formula.targets_bound
+#print axioms GraphCounts.LengthExpr.traced_val
+#print axioms GraphCounts.LengthExpr.traced_control
+#print axioms GraphCounts.LengthExpr.traced_fee
+#print axioms GraphCounts.Register.Formula.divide_bound
+#print axioms GraphCounts.FiniteDecoder.generate_eq
+#print axioms GraphCounts.FiniteDecoder.generate_bound
+#print axioms GraphCounts.UnaryVerifier.generated_profile

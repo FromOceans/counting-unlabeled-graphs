@@ -215,3 +215,7 @@ import GraphCounts.SampleFormula
 import GraphCounts.NewtonFormula
 import GraphCounts.KernelFormula
 import GraphCounts.JointFormula
+import GraphCounts.MergeFormula
+import GraphCounts.TargetFormula
+import GraphCounts.LengthTrace
+import GraphCounts.GeneratedProfile
