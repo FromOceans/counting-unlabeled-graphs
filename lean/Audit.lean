@@ -694,3 +694,9 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.dot_fits
 #print axioms GraphCounts.Arithmetic.dotBudget_poly
 #print axioms GraphCounts.Arithmetic.dot_cost
+#print axioms GraphCounts.Arithmetic.differences_fit
+#print axioms GraphCounts.Arithmetic.reconstruct_eq
+#print axioms GraphCounts.Arithmetic.reconstruct_length
+#print axioms GraphCounts.Arithmetic.reconstruct_fits
+#print axioms GraphCounts.Arithmetic.newton_poly
+#print axioms GraphCounts.Arithmetic.newton_cost
