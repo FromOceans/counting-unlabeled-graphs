@@ -224,3 +224,9 @@ import GraphCounts.RegisterPass
 import GraphCounts.LinearKeep
 import GraphCounts.PairPass
 import GraphCounts.RegisterTree
+import GraphCounts.TreeRows
+import GraphCounts.TreeNewton
+import GraphCounts.TreeKernels
+import GraphCounts.TreeJoint
+import GraphCounts.TreeSum
+import GraphCounts.TreeProfile
