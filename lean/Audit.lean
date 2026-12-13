@@ -663,3 +663,10 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.program_eq
 #print axioms GraphCounts.UnaryVerifier.program_correct
 #print axioms GraphCounts.UnaryVerifier.fixed_program
+#print axioms GraphCounts.LengthExpr.poly
+#print axioms GraphCounts.LengthExpr.represent
+#print axioms GraphCounts.LengthExpr.majorant_poly
+#print axioms GraphCounts.LengthExpr.eval_le
+#print axioms GraphCounts.FiniteDecoder.read_collect
+#print axioms GraphCounts.FiniteDecoder.reads_only_prefix
+#print axioms GraphCounts.UnaryVerifier.finite_decoder
