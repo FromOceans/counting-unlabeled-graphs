@@ -236,3 +236,8 @@ import GraphCounts.DirectTree
 import GraphCounts.DirectDepth
 import GraphCounts.FlatStack
 import GraphCounts.DirectProfile
+import GraphCounts.LiteralBits
+import GraphCounts.OperandTrace
+import GraphCounts.Rebuild
+import GraphCounts.PackInto
+import GraphCounts.FlatProfile

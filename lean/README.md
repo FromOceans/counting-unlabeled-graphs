@@ -299,6 +299,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [DirectDepth](GraphCounts/DirectDepth.lean) | Bound every source path and the cumulative number of operand lookup steps. |
 | [FlatStack](GraphCounts/FlatStack.lean) | Convert permanent numbers to offsets and recover the original stack program. |
 | [DirectProfile](GraphCounts/DirectProfile.lean) | Bound source paths and tree visits in the direct compiler. |
+| [LiteralBits](GraphCounts/LiteralBits.lean) | Trace conversion of arithmetic literals into little-endian bits. |
+| [OperandTrace](GraphCounts/OperandTrace.lean) | Charge literal bits and stack address arithmetic. |
+| [Rebuild](GraphCounts/Rebuild.lean) | Bound operand and counter arithmetic by the encoded stack size. |
+| [PackInto](GraphCounts/PackInto.lean) | Serialize payloads into the output tail with one write per bit. |
+| [FlatProfile](GraphCounts/FlatProfile.lean) | Include operand conversion and serialization in the direct compiler bound. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -360,6 +365,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 
 [DirectProfile](GraphCounts/DirectProfile.lean) uses permanent register numbers and a reversed instruction list. Every arithmetic operand follows a single chain of source maps, of depth at most one plus the tree size. The count of tree visits and path steps, including the output lookup, is quadratic in emitted length. The stack program is identical to the original one. A step through a source map counts one application of that map. Its internal computation and physical memory access require separate bounds.
 
+[FlatProfile](GraphCounts/FlatProfile.lean) charges literal conversion by division and remainder, integer address arithmetic, instruction counters and the final bit writes. Serialization writes each bit exactly once. The combined bound also includes the lookup paths of the direct compiler.
+
 ## Outstanding work
 
-The compiler still needs a uniform running-time bound. In particular the separate estimates do not cover all parameter computations, register relocation, conversion of literals to bits, data movement and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
+The compiler still needs a uniform running-time bound. In particular the separate estimates do not cover all parameter computations, data movement and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
