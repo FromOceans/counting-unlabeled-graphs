@@ -713,3 +713,11 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.weight_out
 #print axioms GraphCounts.Arithmetic.weight_poly
 #print axioms GraphCounts.Arithmetic.weight_cost
+#print axioms GraphCounts.Arithmetic.Scalar.input
+#print axioms GraphCounts.Arithmetic.Scalar.scalar
+#print axioms GraphCounts.Arithmetic.Scalar.constant
+#print axioms GraphCounts.Arithmetic.Scalar.bin_le
+#print axioms GraphCounts.Arithmetic.Scalar.Controlled.bin
+#print axioms GraphCounts.Arithmetic.Scalar.Controlled.fact
+#print axioms GraphCounts.Arithmetic.Scalar.Controlled.pairs
+#print axioms GraphCounts.Arithmetic.Scalar.Controlled.power

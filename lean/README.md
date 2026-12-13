@@ -178,6 +178,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [NewtonCost](GraphCounts/NewtonCost.lean) | Bound a full reconstruction trace by a polynomial in the degree, shift and sample bit bound, under the quadratic arithmetic charge. |
 | [SampleCost](GraphCounts/SampleCost.lean) | Trace the factorial, shifts and modular reduction of each graph sample. |
 | [WeightCost](GraphCounts/WeightCost.lean) | Bound the total arithmetic charge of reconstruction and rescaling for one weight. |
+| [ScalarCost](GraphCounts/ScalarCost.lean) | Compose polynomial bounds for traced scalar operations, factorials, powers and pairs. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
