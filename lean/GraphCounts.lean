@@ -208,3 +208,10 @@ import GraphCounts.PreparedCost
 import GraphCounts.PreparedMerge
 import GraphCounts.PreparedTargets
 import GraphCounts.PreparedProfile
+import GraphCounts.LiteralExpr
+import GraphCounts.MarkedFormula
+import GraphCounts.FinalFormula
+import GraphCounts.SampleFormula
+import GraphCounts.NewtonFormula
+import GraphCounts.KernelFormula
+import GraphCounts.JointFormula
