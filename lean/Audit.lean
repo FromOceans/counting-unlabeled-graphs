@@ -652,3 +652,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.floors
 #print axioms GraphCounts.Decode.Row.Tables.rowLimit_poly
 #print axioms GraphCounts.Decode.Row.Tables.row_limits
+#print axioms GraphCounts.polynomial_envelope
+#print axioms GraphCounts.UnaryVerifier.prefixCost_le
+#print axioms GraphCounts.UnaryVerifier.profile_poly
+#print axioms GraphCounts.UnaryVerifier.evaluate_correct
+#print axioms GraphCounts.UnaryVerifier.compose_profile

@@ -115,3 +115,4 @@ import GraphCounts.DirectWork
 import GraphCounts.FilterBounds
 import GraphCounts.RawEvaluation
 import GraphCounts.LayoutBounds
+import GraphCounts.OracleComposition
