@@ -623,3 +623,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Trial.tag_le
 #print axioms GraphCounts.UnaryVerifier.trial_poly
 #print axioms GraphCounts.UnaryVerifier.trial_le
+#print axioms GraphCounts.Mark.Joint.solve_congr
+#print axioms GraphCounts.Mark.Joint.direct_eq
+#print axioms GraphCounts.Mark.Joint.digit_eq
+#print axioms GraphCounts.Decode.directMerged_eq
+#print axioms GraphCounts.Decode.directFamilies_eq
+#print axioms GraphCounts.UnaryVerifier.direct_eq
+#print axioms GraphCounts.UnaryVerifier.direct_correct
