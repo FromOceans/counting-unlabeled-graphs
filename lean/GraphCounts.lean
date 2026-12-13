@@ -151,3 +151,6 @@ import GraphCounts.BinaryAdd
 import GraphCounts.BinaryMul
 import GraphCounts.BinaryDiv
 import GraphCounts.BinaryWork
+import GraphCounts.JointEvents
+import GraphCounts.FamilyEvents
+import GraphCounts.EventProfile
