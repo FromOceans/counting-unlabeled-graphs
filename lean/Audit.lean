@@ -1098,3 +1098,12 @@ import GraphCounts
 #print axioms GraphCounts.Register.Code.prepared_code
 #print axioms GraphCounts.Register.Code.coordinate_cost
 #print axioms GraphCounts.Register.Code.prepared_bound
+#print axioms GraphCounts.Register.Code.buildSum_eq
+#print axioms GraphCounts.Register.Code.buildSum_bound
+#print axioms GraphCounts.Register.Code.buildMerge_eq
+#print axioms GraphCounts.Register.Code.buildMerge_bound
+#print axioms GraphCounts.Register.Code.buildTargets_eq
+#print axioms GraphCounts.Register.Code.buildTargets_bound
+#print axioms GraphCounts.FiniteDecoder.assemble_eq
+#print axioms GraphCounts.FiniteDecoder.assemble_bound
+#print axioms GraphCounts.UnaryVerifier.prepared_profile

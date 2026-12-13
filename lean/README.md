@@ -268,6 +268,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [MarkCache](GraphCounts/MarkCache.lean) | Materialize shifted targets on the remaining coordinates and prove validity. |
 | [PreparedJoint](GraphCounts/PreparedJoint.lean) | Build joint code with cached shifted targets and instrumented sample addresses. |
 | [PreparedCost](GraphCounts/PreparedCost.lean) | Bound preparation arithmetic over a complete joint recursion tree. |
+| [PreparedMerge](GraphCounts/PreparedMerge.lean) | Aggregate preparation fees over selected histogram cells. |
+| [PreparedTargets](GraphCounts/PreparedTargets.lean) | Sum preparation fees over all accepted targets. |
+| [PreparedProfile](GraphCounts/PreparedProfile.lean) | Include preparation over all selected cells in the binary decoder bound. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -316,6 +319,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 [CorrectionProfile](GraphCounts/CorrectionProfile.lean) charges the scans and arithmetic for the common correction once per input. For a nonempty schema of size $s$, each prime in a coordinate occurs in $m^{s-1}$ row products. The compiler therefore multiplies the coordinate products and takes a single power. The empty schema contributes one. The resulting bits agree with the original program for every input.
 
 [PreparedJoint](GraphCounts/PreparedJoint.lean) builds the same register program using explicit sample coordinates, a finite table of shifted targets and cached leaf addresses. [PreparedCost](GraphCounts/PreparedCost.lean) proves a polynomial bound for this arithmetic over the entire call tree at fixed mark depth. The bound includes Euclidean remainders. It excludes table access, construction of register wiring and literal computations inside the interpolation kernels.
+
+[PreparedProfile](GraphCounts/PreparedProfile.lean) combines the preparation bound for all retained cells with correction, screening, setup, program length and execution. The first projection of `FiniteDecoder.assemble` is the emitted bit string. The second records the correction and joint preparation charges.
 
 ## Outstanding work
 

@@ -205,3 +205,6 @@ import GraphCounts.AddressTrace
 import GraphCounts.MarkCache
 import GraphCounts.PreparedJoint
 import GraphCounts.PreparedCost
+import GraphCounts.PreparedMerge
+import GraphCounts.PreparedTargets
+import GraphCounts.PreparedProfile
