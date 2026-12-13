@@ -630,3 +630,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.directFamilies_eq
 #print axioms GraphCounts.UnaryVerifier.direct_eq
 #print axioms GraphCounts.UnaryVerifier.direct_correct
+#print axioms GraphCounts.Decode.selected_le
+#print axioms GraphCounts.UnaryVerifier.selected_bound
+#print axioms GraphCounts.UnaryVerifier.resources_poly
+#print axioms GraphCounts.UnaryVerifier.used_le
+#print axioms GraphCounts.UnaryVerifier.direct_profile

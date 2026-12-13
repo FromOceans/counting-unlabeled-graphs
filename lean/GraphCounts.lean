@@ -111,3 +111,4 @@ import GraphCounts.NormalizeBounds
 import GraphCounts.VerifierBounds
 import GraphCounts.PrimeWork
 import GraphCounts.DirectOracle
+import GraphCounts.DirectWork
