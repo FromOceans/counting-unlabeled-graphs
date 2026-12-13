@@ -745,3 +745,16 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.leaf_poly
 #print axioms GraphCounts.Arithmetic.leaf_cost
 #print axioms GraphCounts.Arithmetic.joint_budget
+#print axioms GraphCounts.Arithmetic.digit_control
+#print axioms GraphCounts.Arithmetic.digit_budget
+#print axioms GraphCounts.Arithmetic.cell_out
+#print axioms GraphCounts.Arithmetic.valid_cell
+#print axioms GraphCounts.Arithmetic.cell_budget
+#print axioms GraphCounts.Arithmetic.histogram_budget
+#print axioms GraphCounts.Arithmetic.collect_val
+#print axioms GraphCounts.Arithmetic.collect_cost
+#print axioms GraphCounts.Arithmetic.gather_val
+#print axioms GraphCounts.Arithmetic.gather_cost
+#print axioms GraphCounts.Arithmetic.merge_out
+#print axioms GraphCounts.Arithmetic.merge_le
+#print axioms GraphCounts.Arithmetic.merge_budget

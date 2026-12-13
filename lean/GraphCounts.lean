@@ -131,3 +131,7 @@ import GraphCounts.BlockCost
 import GraphCounts.RestoreCost
 import GraphCounts.RefineCost
 import GraphCounts.JointCost
+import GraphCounts.DigitCost
+import GraphCounts.HistogramCost
+import GraphCounts.SumCost
+import GraphCounts.MergeCost
