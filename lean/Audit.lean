@@ -608,3 +608,10 @@ import GraphCounts
 #print axioms GraphCounts.Decode.Row.Tables.correction_bound
 #print axioms GraphCounts.Decode.Row.Tables.cancel_poly
 #print axioms GraphCounts.Decode.Row.Tables.family_dividend
+#print axioms GraphCounts.UnaryVerifier.mergeBits_poly
+#print axioms GraphCounts.UnaryVerifier.merged_bits
+#print axioms GraphCounts.UnaryVerifier.familyBits_poly
+#print axioms GraphCounts.UnaryVerifier.family_bits
+#print axioms GraphCounts.UnaryVerifier.finalBits_poly
+#print axioms GraphCounts.UnaryVerifier.subtotal_eq
+#print axioms GraphCounts.UnaryVerifier.subtotal_bits

@@ -153,6 +153,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [HistogramTrace](GraphCounts/HistogramTrace.lean) | Instantiate the uniform scaled-sample bound for every histogram cell and target of a unary verifier, across all recursive branches. |
 | [DigitBounds](GraphCounts/DigitBounds.lean) | Uniform polynomial bit bounds for the numerator, denominator and digit offset used to undo dilation. |
 | [NormalizeBounds](GraphCounts/NormalizeBounds.lean) | Bound the merged permutation count, tuple normalization and fixed auxiliary correction factors before integer division. |
+| [VerifierBounds](GraphCounts/VerifierBounds.lean) | Apply both normalization bounds to every verifier target and bound arbitrary partial sums of the final nonnegative count. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -177,6 +178,10 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 ## Prescribed certificates
 
 [CertificateOracle](GraphCounts/CertificateOracle.lean) specializes the construction to the two input tracks of the manuscript. For a fixed injection of pairs in Bool × Option Bool into the tape alphabet, the first track is true on the initial n cells. The second contains the q certificate bits followed by blank symbols. The hypotheses n ≤ d+1 and q ≤ d+1 allow either track to be empty or to fill the tape. Theorem `recover_certificates` evaluates a specific expression on the graph prefix and returns exactly the number of accepted binary strings of length q. Both the size of the prefix and the bound for the unfiltered enumeration of statistic targets depend only on the fixed machine and the time bound. See `prefix_poly`, `bits_poly`, `bits_le`, `terms_poly` and `raw_terms_le`.
+
+## Arithmetic and enumeration bounds
+
+[TupleWork](GraphCounts/TupleWork.lean) sums a unit-cost charge for the joint solver over the unfiltered histogram of each selected target. It counts recursive calls, oracle reads and Newton row operations. [HistogramTrace](GraphCounts/HistogramTrace.lean) bounds scaled samples along all the branches. [DigitBounds](GraphCounts/DigitBounds.lean) treats the dilation digits. [VerifierBounds](GraphCounts/VerifierBounds.lean) bounds the two normalization dividends and arbitrary partial sums before dividing by the order and link multiplicity. These bounds apply to correct graph answers.
 
 ## Outstanding work
 

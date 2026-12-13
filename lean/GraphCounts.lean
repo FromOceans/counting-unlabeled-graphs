@@ -108,3 +108,4 @@ import GraphCounts.JointTrace
 import GraphCounts.HistogramTrace
 import GraphCounts.DigitBounds
 import GraphCounts.NormalizeBounds
+import GraphCounts.VerifierBounds
