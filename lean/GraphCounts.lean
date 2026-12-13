@@ -138,3 +138,10 @@ import GraphCounts.MergeCost
 import GraphCounts.NormalizeCost
 import GraphCounts.FamilyCost
 import GraphCounts.NumericalProfile
+import GraphCounts.Enumeration
+import GraphCounts.ScanLists
+import GraphCounts.ListDecoder
+import GraphCounts.TableWork
+import GraphCounts.ListWork
+import GraphCounts.ScanWork
+import GraphCounts.ScanProfile

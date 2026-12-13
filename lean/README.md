@@ -191,6 +191,13 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [NormalizeCost](GraphCounts/NormalizeCost.lean) | Trace fixed products and the two cancellations after merging. |
 | [FamilyCost](GraphCounts/FamilyCost.lean) | Prove polynomial total cost over accepted verifier targets including additions. |
 | [NumericalProfile](GraphCounts/NumericalProfile.lean) | Combine witness-count correctness and polynomial numerical charge on a correct prefix. |
+| [Enumeration](GraphCounts/Enumeration.lean) | Build complete duplicate-free lists for finite products and dependent tables. |
+| [ScanLists](GraphCounts/ScanLists.lean) | Enumerate all raw boxes and all histogram indices and bound their lengths. |
+| [ListDecoder](GraphCounts/ListDecoder.lean) | Replace histogram, cycle and target sums by explicit list scans. |
+| [TableWork](GraphCounts/TableWork.lean) | Bound intermediate dependent-product tables under nonempty coordinate alphabets. |
+| [ListWork](GraphCounts/ListWork.lean) | Bound list construction charges for Cartesian products and dependent grids. |
+| [ScanWork](GraphCounts/ScanWork.lean) | Prove polynomial construction charges for both variable search spaces. |
+| [ScanProfile](GraphCounts/ScanProfile.lean) | Combine explicit list decoding with construction, visit and numerical bounds. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -224,6 +231,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 
 [NumericalProfile](GraphCounts/NumericalProfile.lean) proves `UnaryVerifier.numerical_profile`. Given a correct graph-count prefix, the instrumented computation returns the witness count with polynomial arithmetic charge. It covers the selected histogram cells, dilation reversal, merging, normalization, summation over accepted targets and division by the final multiplicity. The proof also identifies its value with the direct decoder on arbitrary answers. The instrumentation uses finite sets with an unspecified list order. The bound works for any such order.
 
+[ListDecoder](GraphCounts/ListDecoder.lean) implements explicit list scans of the rectangular target and histogram spaces. [ScanProfile](GraphCounts/ScanProfile.lean) bounds construction and visits, including cached intermediate tables. Its theorem `UnaryVerifier.list_profile` combines correctness of the list decoder with a polynomial bound on these counts, the separate numerical instrumentation and the earlier resource counters. These are separate measures of equivalent formulas. They do not measure elapsed time or every operation of the executable.
+
 ## Outstanding work
 
-The numerical profile takes the schedule, group scales and common correction factor as inputs. It omits the cost of constructing them, memory access and control flow. A full complexity proof still needs an efficient implementation of the enumerations, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
+The numerical profile takes the schedule, group scales and common correction factor as inputs. It omits the cost of constructing them, memory access and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis and a connection between general polynomial-time verification and the bounded single-tape model. No theorem asserts the full complexity separation.
