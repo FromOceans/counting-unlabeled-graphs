@@ -282,6 +282,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [TargetFormula](GraphCounts/TargetFormula.lean) | Bound literal generation over all accepted targets. |
 | [LengthTrace](GraphCounts/LengthTrace.lean) | Trace fixed parameter expressions and bound the final divisor. |
 | [GeneratedProfile](GraphCounts/GeneratedProfile.lean) | Bound the combined generator counter and prove bit equality. |
+| [GateCounts](GraphCounts/GateCounts.lean) | Count gates exactly under register operations and bound them by encoded space. |
+| [RegisterPass](GraphCounts/RegisterPass.lean) | Instrument register traversals and derive the quadratic cost of retaining inputs. |
+| [LinearKeep](GraphCounts/LinearKeep.lean) | Retain all input positions in a single pass with identical wiring. |
+| [PairPass](GraphCounts/PairPass.lean) | Count visits for fanout and binary gates using linear retention. |
+| [RegisterTree](GraphCounts/RegisterTree.lean) | Interpret composition trees and bound visits to code constructors. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -336,6 +341,8 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 [LiteralExpr](GraphCounts/LiteralExpr.lean) separates constant evaluation from run-time gates. Their charges add up to the exact scalar trace cost. [JointFormula](GraphCounts/JointFormula.lean) extends the cached builder with literal generation for sampling, both Newton interpolations, marked digits and restoration. It emits the same code. Its fee is bounded by the preparation charge plus the numerical trace for any valid answer vector.
 
 [GeneratedProfile](GraphCounts/GeneratedProfile.lean) combines these bounds with traced length expressions, constants for digit extraction and normalization, and the final divisor. The generator emits the original bit string on every input. The fee projection has a polynomial bound for every fixed finite decoder. The combined verifier theorem also bounds the separately defined screening and setup charges and the interpreter work on correct answers.
+
+[LinearKeep](GraphCounts/LinearKeep.lean) replaces repeated suffix traversals by a single pass. For $g$ gates the visit count drops from $(g^2+5g+2)/2$ to $g+1$, with identical code. [RegisterTree](GraphCounts/RegisterTree.lean) counts visits in a typed composition tree with $s$ nodes. Its interpreter visits at most $s(5g+11)$ tree and code constructors. These visits do not measure the evaluation of functions stored in return nodes.
 
 ## Outstanding work
 

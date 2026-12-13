@@ -219,3 +219,8 @@ import GraphCounts.MergeFormula
 import GraphCounts.TargetFormula
 import GraphCounts.LengthTrace
 import GraphCounts.GeneratedProfile
+import GraphCounts.GateCounts
+import GraphCounts.RegisterPass
+import GraphCounts.LinearKeep
+import GraphCounts.PairPass
+import GraphCounts.RegisterTree
