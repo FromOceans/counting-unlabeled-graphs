@@ -700,3 +700,10 @@ import GraphCounts
 #print axioms GraphCounts.Arithmetic.reconstruct_fits
 #print axioms GraphCounts.Arithmetic.newton_poly
 #print axioms GraphCounts.Arithmetic.newton_cost
+#print axioms GraphCounts.Arithmetic.sample_out
+#print axioms GraphCounts.Arithmetic.normalized_eq
+#print axioms GraphCounts.Arithmetic.two_power_fit
+#print axioms GraphCounts.Arithmetic.sample_length
+#print axioms GraphCounts.Arithmetic.sample_fits
+#print axioms GraphCounts.Arithmetic.sample_poly
+#print axioms GraphCounts.Arithmetic.sample_cost

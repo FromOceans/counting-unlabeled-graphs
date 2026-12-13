@@ -123,3 +123,4 @@ import GraphCounts.ArithmeticCost
 import GraphCounts.ChooseCost
 import GraphCounts.DotCost
 import GraphCounts.NewtonCost
+import GraphCounts.SampleCost
