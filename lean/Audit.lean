@@ -643,3 +643,8 @@ import GraphCounts
 #print axioms GraphCounts.Decode.cellSums_le
 #print axioms GraphCounts.UnaryVerifier.filter_poly
 #print axioms GraphCounts.UnaryVerifier.filter_bounds
+#print axioms GraphCounts.Decode.Row.scan_subtype
+#print axioms GraphCounts.Decode.Row.scan_eq
+#print axioms GraphCounts.UnaryVerifier.scan_sum
+#print axioms GraphCounts.UnaryVerifier.scan_correct
+#print axioms GraphCounts.UnaryVerifier.scan_bits
