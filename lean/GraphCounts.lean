@@ -367,3 +367,5 @@ import GraphCounts.UniformPlan
 import GraphCounts.TargetMachine
 import GraphCounts.ColumnMachine
 import GraphCounts.MergedColumns
+import GraphCounts.OrbitSweep
+import GraphCounts.CoordinateScan

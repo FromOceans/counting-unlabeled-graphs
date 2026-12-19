@@ -1656,3 +1656,10 @@ import GraphCounts
 #print axioms GraphCounts.While.Params.column_large
 #print axioms GraphCounts.While.Params.row_eq
 #print axioms GraphCounts.While.Params.merged_columns
+#print axioms GraphCounts.While.Params.TargetData.pull
+#print axioms GraphCounts.While.Params.sweep_large
+#print axioms GraphCounts.While.Params.merged_sweeps
+#print axioms GraphCounts.While.Params.sum_fin
+#print axioms GraphCounts.While.Params.Scan.merged
+#print axioms GraphCounts.While.Params.vertex_large
+#print axioms GraphCounts.While.Params.Scan.families
