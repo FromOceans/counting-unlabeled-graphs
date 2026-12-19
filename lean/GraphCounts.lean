@@ -358,3 +358,6 @@ import GraphCounts.RefineMachine
 import GraphCounts.FamilyGCD
 import GraphCounts.JointMachine
 import GraphCounts.HistogramMachine
+import GraphCounts.FamilyPredicate
+import GraphCounts.DedupMachine
+import GraphCounts.GuardMachine

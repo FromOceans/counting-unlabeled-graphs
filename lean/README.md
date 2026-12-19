@@ -8,6 +8,8 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [JointMachine](GraphCounts/JointMachine.lean) proves `solve_large` by induction on the number of marked lengths. The depth is fixed, but the lengths and requested statistics can vary with the input. [HistogramMachine](GraphCounts/HistogramMachine.lean) proves `cell_large` for an individual valid cell. It recovers the **cardinality** of the permutations satisfying the multiplicity, gcd-sum, cycle and edge-orbit constraints. The construction includes the odd dilation, division by factorials and digit extraction.
 
+[GuardMachine](GraphCounts/GuardMachine.lean) extends the result to arbitrary coordinates with $c\le n$ and positive candidate lengths including 1 and 2. The theorem `cell_total` accepts repetitions among the marks. [DedupMachine](GraphCounts/DedupMachine.lean) tests equality at run time, so the number of distinct marks may vary. Invalid cells are proved empty before being assigned zero.
+
 ## Uniform interpolation
 
 [UniformNewton](GraphCounts/UniformNewton.lean) proves that a single tape can generate the complete serialized Newton program, including a variable output index. [NewtonTrace](GraphCounts/NewtonTrace.lean) identifies two triangular instruction streams with the existing recursive compiler. [NewtonMachine](GraphCounts/NewtonMachine.lean) combines generation, sample serialization and evaluation. In a parameter family, a unary degree and origin and a uniformly computable row of binary samples suffice to compute a selected coefficient. This also covers degree zero.
@@ -471,6 +473,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [FamilyGCD](GraphCounts/FamilyGCD.lean) | Compute unary greatest common divisors by bounded threshold search. |
 | [JointMachine](GraphCounts/JointMachine.lean) | Compile a fixed depth of marked refinements with input-dependent mark lengths. |
 | [HistogramMachine](GraphCounts/HistogramMachine.lean) | Recover unweighted permutation counts for individual valid histogram cells. |
+| [FamilyPredicate](GraphCounts/FamilyPredicate.lean) | Build uniform predicates by comparisons, Boolean operations and finite quantification. |
+| [DedupMachine](GraphCounts/DedupMachine.lean) | Remove repeated marks even when collisions vary with the input. |
+| [GuardMachine](GraphCounts/GuardMachine.lean) | Handle arbitrary histogram coordinates, including infeasible cells. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
