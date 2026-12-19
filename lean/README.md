@@ -2,6 +2,12 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Remaining uniformity question
+
+[TapeHardness](GraphCounts/TapeHardness.lean) states the conditional reduction using the same single-tape model for the generator, individual graph count and final output. The precise missing premise is `D.Generable`, polynomial-time generation of `(D.program n).pack` from unary n for the decoder produced by the reduction. A polynomial bound on the length alone would leave this premise open.
+
+[TapeStackEquiv](GraphCounts/TapeStackEquiv.lean) proves `tape_iff_stack` for arbitrary unary-to-binary functions. The reverse simulation stores the scanned symbol in finite control, uses parallel tracks for the two sides of the head, and reverses the collected output once. It respects the left boundary and early halting.
+
 ## Conditional stack reduction
 
 [StackHardness](GraphCounts/StackHardness.lean) proves `stack_counting`, `stack_language` and `stack_hardness`. Each unary counting problem has a specific finite decoder. If its packed program can be generated in polynomial time on finite stacks, and an individual graph count can be computed in that model, the witness count is computable in polynomial time on a single tape. The uniformity premise `D.Uniform` remains open.
@@ -414,6 +420,13 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [UnaryProduct](GraphCounts/UnaryProduct.lean) | Multiply unary counters with exact nested-loop timing. |
 | [PolynomialCounter](GraphCounts/PolynomialCounter.lean) | Evaluate every natural polynomial in unary and use its value as a subroutine input. |
 | [StackHardness](GraphCounts/StackHardness.lean) | Reduce unary counting and decision to individual stack graph counts given a uniform program generator. |
+| [HeadTape](GraphCounts/HeadTape.lean) | Represent a semi-infinite tape by two stacks and the scanned symbol. |
+| [HeadPorts](GraphCounts/HeadPorts.lean) | Represent symbols and finite control by Boolean tracks and markers. |
+| [HeadMotion](GraphCounts/HeadMotion.lean) | Simulate writing and moving with one simultaneous action, including the left boundary. |
+| [HeadLoop](GraphCounts/HeadLoop.lean) | Simulate the transducer through its first halting state. |
+| [HeadOutput](GraphCounts/HeadOutput.lean) | Recover the output word at head position zero, including trailing blank cells. |
+| [TapeStackEquiv](GraphCounts/TapeStackEquiv.lean) | Prove equivalence of finite-stack and single-tape polynomial time for unary-to-binary functions. |
+| [TapeHardness](GraphCounts/TapeHardness.lean) | State the conditional reduction for single-tape machines on both sides. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

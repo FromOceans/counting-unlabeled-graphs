@@ -319,3 +319,10 @@ import GraphCounts.PrefixLoop
 import GraphCounts.UnaryProduct
 import GraphCounts.PolynomialCounter
 import GraphCounts.StackHardness
+import GraphCounts.HeadTape
+import GraphCounts.HeadPorts
+import GraphCounts.HeadMotion
+import GraphCounts.HeadLoop
+import GraphCounts.HeadOutput
+import GraphCounts.TapeStackEquiv
+import GraphCounts.TapeHardness
