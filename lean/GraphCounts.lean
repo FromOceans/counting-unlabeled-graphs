@@ -279,3 +279,9 @@ import GraphCounts.FinitePC
 import GraphCounts.WhileMachine
 import GraphCounts.SweepOutput
 import GraphCounts.WhileTape
+import GraphCounts.RipplePorts
+import GraphCounts.WhileRipple
+import GraphCounts.WhileTrim
+import GraphCounts.WhileMinus
+import GraphCounts.RowRipple
+import GraphCounts.RowReturn

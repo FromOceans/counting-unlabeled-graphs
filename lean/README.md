@@ -356,6 +356,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [WhileMachine](GraphCounts/WhileMachine.lean) | Compile structured stack programs to finite control with one final transition. |
 | [SweepOutput](GraphCounts/SweepOutput.lean) | Preserve every output stack and restore the head to the origin. |
 | [WhileTape](GraphCounts/WhileTape.lean) | Compile polynomial-time structured stack programs to fixed unary tape transducers. |
+| [RipplePorts](GraphCounts/RipplePorts.lean) | Give Boolean stack operations for a single carry or borrow step. |
+| [WhileRipple](GraphCounts/WhileRipple.lean) | Implement ripple addition and subtraction with exact dispatch counts. |
+| [WhileTrim](GraphCounts/WhileTrim.lean) | Reverse and normalize the sum with an exact linear transition count. |
+| [WhileMinus](GraphCounts/WhileMinus.lean) | Implement truncated subtraction with equal running times for both borrow outcomes. |
+| [RowRipple](GraphCounts/RowRipple.lean) | Save unequal operands during a single ripple scan. |
+| [RowReturn](GraphCounts/RowReturn.lean) | Restore the saved operand and commit or discard a trial result. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
