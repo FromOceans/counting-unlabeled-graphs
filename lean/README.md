@@ -2,6 +2,12 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Direct conditional reduction
+
+[EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
+
+The remaining construction on this route is explicit in the fields of `Enumeration`. It must enumerate the accepted targets without repetition, compute their sizes and target statistics, enumerate coordinate tables with uniform access, and compute the correction factor. The alternative packed-program route below has a different premise. Neither route yet establishes the general hardness implication from the complexity assumption alone.
+
 ## Direct single-tape reduction for cycle counts
 
 [LayerMachine](GraphCounts/LayerMachine.lean) proves `cycles_tape`. If exact unlabeled graph counts are polynomial-time computable on a single tape, then so is the sum of $2^{E(\pi)}$ over permutations of $n$ with exactly $c$ cycles, for polynomial parameters $n,c$ of the unary input. The proof includes the zero-defect case and returns zero when $c>n$. The stronger family statement `A_large` applies inside indexed loops. It uses [LayerSamples](GraphCounts/LayerSamples.lean) and uniform interpolation directly and has no program-generation hypothesis.
@@ -492,6 +498,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [MergedColumns](GraphCounts/MergedColumns.lean) | Prove equality with the original merged decoder after eliminating the cycle loop. |
 | [OrbitSweep](GraphCounts/OrbitSweep.lean) | Sum the orbit coordinate at fixed multiplicities and gcd sums. |
 | [CoordinateScan](GraphCounts/CoordinateScan.lean) | Reduce the tuple family computation to uniform enumeration of coordinate tables. |
+| [EnumerationReduction](GraphCounts/EnumerationReduction.lean) | Derive a single-tape reduction from uniform enumeration and verifier data. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

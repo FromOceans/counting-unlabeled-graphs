@@ -369,3 +369,4 @@ import GraphCounts.ColumnMachine
 import GraphCounts.MergedColumns
 import GraphCounts.OrbitSweep
 import GraphCounts.CoordinateScan
+import GraphCounts.EnumerationReduction

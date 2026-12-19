@@ -1663,3 +1663,6 @@ import GraphCounts
 #print axioms GraphCounts.While.Params.Scan.merged
 #print axioms GraphCounts.While.Params.vertex_large
 #print axioms GraphCounts.While.Params.Scan.families
+#print axioms GraphCounts.UnaryVerifier.family_sum
+#print axioms GraphCounts.UnaryVerifier.enumeration_reduce
+#print axioms GraphCounts.UnaryVerifier.enumeration_hardness
