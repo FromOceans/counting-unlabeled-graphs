@@ -1666,3 +1666,5 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.family_sum
 #print axioms GraphCounts.UnaryVerifier.enumeration_reduce
 #print axioms GraphCounts.UnaryVerifier.enumeration_hardness
+#print axioms GraphCounts.While.Params.padded_sum
+#print axioms GraphCounts.While.Params.filtered_scan
