@@ -10,6 +10,12 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [GuardMachine](GraphCounts/GuardMachine.lean) extends the result to arbitrary coordinates with $c\le n$ and positive candidate lengths including 1 and 2. The theorem `cell_total` accepts repetitions among the marks. [DedupMachine](GraphCounts/DedupMachine.lean) tests equality at run time, so the number of distinct marks may vary. Invalid cells are proved empty before being assigned zero.
 
+## Prime labels and histogram columns
+
+[BoundedTests](GraphCounts/BoundedTests.lean) and [FirstMachine](GraphCounts/FirstMachine.lean) implement trial division and bounded selection. [UniformPlan](GraphCounts/UniformPlan.lean) constructs all prime tags, the merged size and normalization for fixed group count. [TargetMachine](GraphCounts/TargetMachine.lean) checks the selection predicate, including mixed-radix matrix recovery.
+
+[ColumnMachine](GraphCounts/ColumnMachine.lean) proves `column_large` under the graph counting hypothesis for uniformly supplied group sizes, target data and coordinate lookups. For a fixed histogram index, $F(1)$ counts the cycles. Only the term $c=F(1)$ can contribute, and the whole column vanishes if that index exceeds the merged size. [MergedColumns](GraphCounts/MergedColumns.lean) proves `merged_columns`, an exact identity replacing the original sum over cycle counts and histogram indices by one column per histogram index. This removes a factor of $N+1$ in the number of candidate pairs scanned for merged size $N$. It does not assert the same improvement in total running time.
+
 ## Uniform interpolation
 
 [UniformNewton](GraphCounts/UniformNewton.lean) proves that a single tape can generate the complete serialized Newton program, including a variable output index. [NewtonTrace](GraphCounts/NewtonTrace.lean) identifies two triangular instruction streams with the existing recursive compiler. [NewtonMachine](GraphCounts/NewtonMachine.lean) combines generation, sample serialization and evaluation. In a parameter family, a unary degree and origin and a uniformly computable row of binary samples suffice to compute a selected coefficient. This also covers degree zero.
@@ -476,6 +482,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [FamilyPredicate](GraphCounts/FamilyPredicate.lean) | Build uniform predicates by comparisons, Boolean operations and finite quantification. |
 | [DedupMachine](GraphCounts/DedupMachine.lean) | Remove repeated marks even when collisions vary with the input. |
 | [GuardMachine](GraphCounts/GuardMachine.lean) | Handle arbitrary histogram coordinates, including infeasible cells. |
+| [BoundedTests](GraphCounts/BoundedTests.lean) | Count bounded witnesses and implement trial division and prime counts. |
+| [FirstMachine](GraphCounts/FirstMachine.lean) | Find the first successful bounded candidate and generate prime tags. |
+| [UniformPlan](GraphCounts/UniformPlan.lean) | Generate the prime labels, merged size and normalization for a fixed number of groups. |
+| [TargetMachine](GraphCounts/TargetMachine.lean) | Check coverage, multiplicity and mixed-radix matrix constraints on a single tape. |
+| [ColumnMachine](GraphCounts/ColumnMachine.lean) | Compile one histogram column and eliminate the sum over cycle counts. |
+| [MergedColumns](GraphCounts/MergedColumns.lean) | Prove equality with the original merged decoder after eliminating the cycle loop. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

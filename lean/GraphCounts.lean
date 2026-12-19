@@ -361,3 +361,9 @@ import GraphCounts.HistogramMachine
 import GraphCounts.FamilyPredicate
 import GraphCounts.DedupMachine
 import GraphCounts.GuardMachine
+import GraphCounts.BoundedTests
+import GraphCounts.FirstMachine
+import GraphCounts.UniformPlan
+import GraphCounts.TargetMachine
+import GraphCounts.ColumnMachine
+import GraphCounts.MergedColumns
