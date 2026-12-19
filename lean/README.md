@@ -2,9 +2,15 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Conditional stack reduction
+
+[StackHardness](GraphCounts/StackHardness.lean) proves `stack_counting`, `stack_language` and `stack_hardness`. Each unary counting problem has a specific finite decoder. If its packed program can be generated in polynomial time on finite stacks, and an individual graph count can be computed in that model, the witness count is computable in polynomial time on a single tape. The uniformity premise `D.Uniform` remains open.
+
+[PrefixLoop](GraphCounts/PrefixLoop.lean) calls the individual routine in descending order, clearing its workspace each time. [PolynomialCounter](GraphCounts/PolynomialCounter.lean) supplies the query count in unary. [PostprocessCompose](GraphCounts/PostprocessCompose.lean) connects the two resulting strings to the interpreter. These theorems use actual machine executions throughout the prefix and postprocessing stages.
+
 ## Single-tape postprocessing
 
-[TapePostprocess](GraphCounts/TapePostprocess.lean) proves `tape_postprocessing`. For every unary counting function there is a finite decoder and a polynomial bounding both input lengths and the number of single-tape steps. The same fixed machine takes the packed program and the serialized graph-count prefix on parallel tracks, returns the canonical witness count, halts and brings the head back to zero. The theorem assumes the two strings are already on the tape. Their uniform construction from unary input remains to be proved.
+[TapePostprocess](GraphCounts/TapePostprocess.lean) proves `tape_postprocessing`. For every unary counting function there is a finite decoder and a polynomial bounding both input lengths and the number of single-tape steps. The same fixed machine takes the packed program and the serialized graph-count prefix on parallel tracks, returns the canonical witness count, halts and brings the head back to zero. The theorem assumes the two strings are already on the tape. The preceding conditional result supplies the prefix given an individual graph-count routine.
 
 [InterpreterLoop](GraphCounts/InterpreterLoop.lean) proves correctness for every well-formed program and initial store. The interpreter has eleven Boolean stacks. It decodes operation tags, follows unary offsets, restores the traversed store, executes each gate and writes its result. [InterpreterTime](GraphCounts/InterpreterTime.lean) bounds actual dispatches by twelve times the square of the serial work counter. [InterpreterTape](GraphCounts/InterpreterTape.lean) gives the single-tape simulation.
 
@@ -397,6 +403,17 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [InterpreterTime](GraphCounts/InterpreterTime.lean) | Bound interpreter dispatches by twelve times the squared serial charge. |
 | [InterpreterTape](GraphCounts/InterpreterTape.lean) | Use one fixed single-tape transducer for all programs and initial stores. |
 | [TapePostprocess](GraphCounts/TapePostprocess.lean) | Prove polynomial single-tape postprocessing for every unary counting verifier given both input strings. |
+| [StackPoly](GraphCounts/StackPoly.lean) | Combine independent unary computations with a common stack consumer. |
+| [PostprocessCompose](GraphCounts/PostprocessCompose.lean) | Connect the two unary input producers to the fixed interpreter. |
+| [StackDepth](GraphCounts/StackDepth.lean) | Bound all workspace depths and the output length by the input length plus elapsed dispatches. |
+| [CallFan](GraphCounts/CallFan.lean) | Prepare a unary input on every designated stack and preserve the caller counter. |
+| [CallClear](GraphCounts/CallClear.lean) | Capture the reversed output and clear the whole workspace in a single pass. |
+| [StackCompose](GraphCounts/StackCompose.lean) | Substitute a polynomial unary input into a fixed stack subroutine. |
+| [PrefixStep](GraphCounts/PrefixStep.lean) | Decrement the query index, call the routine and prepend its answer to the store. |
+| [PrefixLoop](GraphCounts/PrefixLoop.lean) | Compute the entire serialized prefix in polynomial time by descending individual queries. |
+| [UnaryProduct](GraphCounts/UnaryProduct.lean) | Multiply unary counters with exact nested-loop timing. |
+| [PolynomialCounter](GraphCounts/PolynomialCounter.lean) | Evaluate every natural polynomial in unary and use its value as a subroutine input. |
+| [StackHardness](GraphCounts/StackHardness.lean) | Reduce unary counting and decision to individual stack graph counts given a uniform program generator. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

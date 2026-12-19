@@ -308,3 +308,14 @@ import GraphCounts.InterpreterLoop
 import GraphCounts.InterpreterTime
 import GraphCounts.InterpreterTape
 import GraphCounts.TapePostprocess
+import GraphCounts.StackPoly
+import GraphCounts.PostprocessCompose
+import GraphCounts.StackDepth
+import GraphCounts.CallFan
+import GraphCounts.CallClear
+import GraphCounts.StackCompose
+import GraphCounts.PrefixStep
+import GraphCounts.PrefixLoop
+import GraphCounts.UnaryProduct
+import GraphCounts.PolynomialCounter
+import GraphCounts.StackHardness
