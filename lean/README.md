@@ -6,6 +6,8 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [LayerMachine](GraphCounts/LayerMachine.lean) proves `cycles_tape`. If exact unlabeled graph counts are polynomial-time computable on a single tape, then so is the sum of $2^{E(\pi)}$ over permutations of $n$ with exactly $c$ cycles, for polynomial parameters $n,c$ of the unary input. The proof includes the zero-defect case and returns zero when $c>n$. The stronger family statement `A_large` applies inside indexed loops. It uses [LayerSamples](GraphCounts/LayerSamples.lean) and uniform interpolation directly and has no program-generation hypothesis.
 
+[JointMachine](GraphCounts/JointMachine.lean) proves `solve_large` by induction on the number of marked lengths. The depth is fixed, but the lengths and requested statistics can vary with the input. [HistogramMachine](GraphCounts/HistogramMachine.lean) proves `cell_large` for an individual valid cell. It recovers the **cardinality** of the permutations satisfying the multiplicity, gcd-sum, cycle and edge-orbit constraints. The construction includes the odd dilation, division by factorials and digit extraction.
+
 ## Uniform interpolation
 
 [UniformNewton](GraphCounts/UniformNewton.lean) proves that a single tape can generate the complete serialized Newton program, including a variable output index. [NewtonTrace](GraphCounts/NewtonTrace.lean) identifies two triangular instruction streams with the existing recursive compiler. [NewtonMachine](GraphCounts/NewtonMachine.lean) combines generation, sample serialization and evaluation. In a parameter family, a unary degree and origin and a uniformly computable row of binary samples suffice to compute a selected coefficient. This also covers degree zero.
@@ -465,6 +467,10 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [LayerSamples](GraphCounts/LayerSamples.lean) | Extract a binomial coefficient of the normalized permutation sum from graph counts. |
 | [LayerMachine](GraphCounts/LayerMachine.lean) | Compute prescribed cycle-count weights in uniform polynomial time given graph counting. |
 | [MarkParameters](GraphCounts/MarkParameters.lean) | Construct a marked sampling plan and compute its scaling factors. |
+| [RefineMachine](GraphCounts/RefineMachine.lean) | Compute a marked refinement from a uniform row of conditional weights. |
+| [FamilyGCD](GraphCounts/FamilyGCD.lean) | Compute unary greatest common divisors by bounded threshold search. |
+| [JointMachine](GraphCounts/JointMachine.lean) | Compile a fixed depth of marked refinements with input-dependent mark lengths. |
+| [HistogramMachine](GraphCounts/HistogramMachine.lean) | Recover unweighted permutation counts for individual valid histogram cells. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

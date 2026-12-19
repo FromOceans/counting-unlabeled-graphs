@@ -354,3 +354,7 @@ import GraphCounts.FamilySum
 import GraphCounts.LayerSamples
 import GraphCounts.LayerMachine
 import GraphCounts.MarkParameters
+import GraphCounts.RefineMachine
+import GraphCounts.FamilyGCD
+import GraphCounts.JointMachine
+import GraphCounts.HistogramMachine

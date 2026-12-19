@@ -1599,3 +1599,15 @@ import GraphCounts
 #print axioms GraphCounts.While.Params.Ready.scale
 #print axioms GraphCounts.While.Params.Ready.factor
 #print axioms GraphCounts.While.Params.Ready.den
+#print axioms GraphCounts.While.Params.Ready.samples
+#print axioms GraphCounts.While.Params.Ready.recover
+#print axioms GraphCounts.While.Params.Ready.refine
+#print axioms GraphCounts.While.Params.gcd_bound
+#print axioms GraphCounts.While.Params.hits_pos
+#print axioms GraphCounts.While.Params.count_hits
+#print axioms GraphCounts.While.Params.hits_large
+#print axioms GraphCounts.While.Params.Small.gcd
+#print axioms GraphCounts.While.Params.solve_large
+#print axioms GraphCounts.While.Params.Cells.dilate
+#print axioms GraphCounts.While.Params.digit_large
+#print axioms GraphCounts.While.Params.cell_large
