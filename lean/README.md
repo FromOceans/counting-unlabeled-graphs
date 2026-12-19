@@ -2,6 +2,12 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Single-tape postprocessing
+
+[TapePostprocess](GraphCounts/TapePostprocess.lean) proves `tape_postprocessing`. For every unary counting function there is a finite decoder and a polynomial bounding both input lengths and the number of single-tape steps. The same fixed machine takes the packed program and the serialized graph-count prefix on parallel tracks, returns the canonical witness count, halts and brings the head back to zero. The theorem assumes the two strings are already on the tape. Their uniform construction from unary input remains to be proved.
+
+[InterpreterLoop](GraphCounts/InterpreterLoop.lean) proves correctness for every well-formed program and initial store. The interpreter has eleven Boolean stacks. It decodes operation tags, follows unary offsets, restores the traversed store, executes each gate and writes its result. [InterpreterTime](GraphCounts/InterpreterTime.lean) bounds actual dispatches by twelve times the square of the serial work counter. [InterpreterTape](GraphCounts/InterpreterTape.lean) gives the single-tape simulation.
+
 ## Machine implementations
 
 [StackArithmetic](GraphCounts/StackArithmetic.lean) implements the five arithmetic gates on nine Boolean stacks. For arbitrary bit strings of lengths $a,b$, each gate takes at most $12(1+a+b)^2$ dispatches, including normalization and cleanup. For canonical inputs this is at most twelve times the arithmetic event charge. [TapeArithmetic](GraphCounts/TapeArithmetic.lean) proves correctness on parallel input tracks of a single tape with a bound of $195(1+a+b)^4$ steps. [GateChecks](GraphCounts/GateChecks.lean) runs the dispatcher on examples including underflow and noncanonical zero.
@@ -12,7 +18,7 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [SerialProfile](GraphCounts/SerialProfile.lean) proves `serial_counting` and `serial_language`. Each verifier has one finite decoder for all lengths. For each polynomial bound on the cost of a correct graph oracle, there are constants $C,d$ such that the decoder returns the correct answer with counter at most $C(n+1)^d$. The interpreter reads two bit strings, the program and the serialized answer prefix. It charges a round trip across every skipped word when accessing a stack operand. [SerialChecks](GraphCounts/SerialChecks.lean) exercises the direct compiler, arithmetic, interpolation and the packed store.
 
-The counter is an explicit mathematical cost model. Its connection to polynomial time on a standard machine remains open. In particular the cost supplied by an oracle is a hypothesis.
+The interpreter portion is now simulated by the machine above. For the generator and the oracle, these counters still require separate machine implementations.
 
 ## Class-level statements
 
@@ -385,6 +391,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [ReadSeek](GraphCounts/ReadSeek.lean) | Let the unary address bits drive the register lookup loop. |
 | [ReadOperand](GraphCounts/ReadOperand.lean) | Decode either argument form and prove that the original store is restored exactly. |
 | [WriteOperand](GraphCounts/WriteOperand.lean) | Write a self-delimiting result onto the serialized store with a linear dispatch count. |
+| [InterpreterPorts](GraphCounts/InterpreterPorts.lean) | Share eleven Boolean stacks among the arithmetic bank, input program and serialized memory. |
+| [InterpreterHeader](GraphCounts/InterpreterHeader.lean) | Decode three-bit operation tags and dispatch the corresponding arithmetic program. |
+| [InterpreterLoop](GraphCounts/InterpreterLoop.lean) | Prove that a fixed stack interpreter evaluates every well-formed program. |
+| [InterpreterTime](GraphCounts/InterpreterTime.lean) | Bound interpreter dispatches by twelve times the squared serial charge. |
+| [InterpreterTape](GraphCounts/InterpreterTape.lean) | Use one fixed single-tape transducer for all programs and initial stores. |
+| [TapePostprocess](GraphCounts/TapePostprocess.lean) | Prove polynomial single-tape postprocessing for every unary counting verifier given both input strings. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

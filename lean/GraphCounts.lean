@@ -302,3 +302,9 @@ import GraphCounts.ReadPath
 import GraphCounts.ReadSeek
 import GraphCounts.ReadOperand
 import GraphCounts.WriteOperand
+import GraphCounts.InterpreterPorts
+import GraphCounts.InterpreterHeader
+import GraphCounts.InterpreterLoop
+import GraphCounts.InterpreterTime
+import GraphCounts.InterpreterTape
+import GraphCounts.TapePostprocess
