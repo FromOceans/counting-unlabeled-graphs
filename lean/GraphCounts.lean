@@ -326,3 +326,11 @@ import GraphCounts.HeadLoop
 import GraphCounts.HeadOutput
 import GraphCounts.TapeStackEquiv
 import GraphCounts.TapeHardness
+import GraphCounts.WordFamily
+import GraphCounts.FamilyCombine
+import GraphCounts.FamilyCopy
+import GraphCounts.FamilyCall
+import GraphCounts.FamilyLoop
+import GraphCounts.FamilyFeed
+import GraphCounts.FamilyIndex
+import GraphCounts.FamilyConcat

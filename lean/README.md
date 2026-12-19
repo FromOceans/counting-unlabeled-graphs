@@ -427,6 +427,14 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [HeadOutput](GraphCounts/HeadOutput.lean) | Recover the output word at head position zero, including trailing blank cells. |
 | [TapeStackEquiv](GraphCounts/TapeStackEquiv.lean) | Prove equivalence of finite-stack and single-tape polynomial time for unary-to-binary functions. |
 | [TapeHardness](GraphCounts/TapeHardness.lean) | State the conditional reduction for single-tape machines on both sides. |
+| [WordFamily](GraphCounts/WordFamily.lean) | Allow a single finite program to use several unary parameters under one polynomial bound. |
+| [FamilyCombine](GraphCounts/FamilyCombine.lean) | Compose multi-parameter programs and close them under concatenation and unary arithmetic. |
+| [FamilyCopy](GraphCounts/FamilyCopy.lean) | Copy a bank of unequal-length words by two synchronized passes. |
+| [FamilyCall](GraphCounts/FamilyCall.lean) | Execute one indexed subroutine while retaining its outer parameters and index. |
+| [FamilyLoop](GraphCounts/FamilyLoop.lean) | Generate variable-length chunks in increasing order by a descending loop. |
+| [FamilyFeed](GraphCounts/FamilyFeed.lean) | Substitute a computed word at a chosen input port without copying unrelated inputs. |
+| [FamilyIndex](GraphCounts/FamilyIndex.lean) | Introduce a bounded loop index and split subprogram inputs into fixed and varying parameters. |
+| [FamilyConcat](GraphCounts/FamilyConcat.lean) | Concatenate a bounded dependent family of words in polynomial time with the same outer parameters. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
