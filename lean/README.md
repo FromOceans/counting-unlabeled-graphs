@@ -379,6 +379,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [StackArithmetic](GraphCounts/StackArithmetic.lean) | Implement the five arithmetic gates on nine Boolean stacks with at most twelve dispatches per unit of arithmetic charge. |
 | [TapeArithmetic](GraphCounts/TapeArithmetic.lean) | Compile each operation to a single-tape transducer and bound the runtime by 195 times the fourth power of the input width. |
 | [GateChecks](GraphCounts/GateChecks.lean) | Run arithmetic dispatches and inspect all nine stacks at the predicted final tick. |
+| [WhileBound](GraphCounts/WhileBound.lean) | Compose upper bounds on structured stack executions. |
+| [ReadVisit](GraphCounts/ReadVisit.lean) | Traverse a store entry while saving its exact encoded form. |
+| [ReadPath](GraphCounts/ReadPath.lean) | Bound the size of a saved prefix including out-of-range reads. |
+| [ReadSeek](GraphCounts/ReadSeek.lean) | Let the unary address bits drive the register lookup loop. |
+| [ReadOperand](GraphCounts/ReadOperand.lean) | Decode either argument form and prove that the original store is restored exactly. |
+| [WriteOperand](GraphCounts/WriteOperand.lean) | Write a self-delimiting result onto the serialized store with a linear dispatch count. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -296,3 +296,9 @@ import GraphCounts.RowWide
 import GraphCounts.StackArithmetic
 import GraphCounts.TapeArithmetic
 import GraphCounts.GateChecks
+import GraphCounts.WhileBound
+import GraphCounts.ReadVisit
+import GraphCounts.ReadPath
+import GraphCounts.ReadSeek
+import GraphCounts.ReadOperand
+import GraphCounts.WriteOperand
