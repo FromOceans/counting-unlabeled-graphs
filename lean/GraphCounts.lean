@@ -334,3 +334,13 @@ import GraphCounts.FamilyLoop
 import GraphCounts.FamilyFeed
 import GraphCounts.FamilyIndex
 import GraphCounts.FamilyConcat
+import GraphCounts.FoldProgram
+import GraphCounts.FamilyProgram
+import GraphCounts.FamilyFold
+import GraphCounts.FamilyArithmetic
+import GraphCounts.FamilySelect
+import GraphCounts.EmitTrace
+import GraphCounts.EmitRows
+import GraphCounts.EmitLinear
+import GraphCounts.NewtonLayout
+import GraphCounts.NewtonTrace

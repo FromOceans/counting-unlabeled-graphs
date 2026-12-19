@@ -435,6 +435,16 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [FamilyFeed](GraphCounts/FamilyFeed.lean) | Substitute a computed word at a chosen input port without copying unrelated inputs. |
 | [FamilyIndex](GraphCounts/FamilyIndex.lean) | Introduce a bounded loop index and split subprogram inputs into fixed and varying parameters. |
 | [FamilyConcat](GraphCounts/FamilyConcat.lean) | Concatenate a bounded dependent family of words in polynomial time with the same outer parameters. |
+| [FoldProgram](GraphCounts/FoldProgram.lean) | Compile a left fold using one accumulator register and bound its serialized evaluation cost. |
+| [FamilyProgram](GraphCounts/FamilyProgram.lean) | Encode immediate arguments and run generated programs in a parameter context. |
+| [FamilyFold](GraphCounts/FamilyFold.lean) | Compile and evaluate polynomial-length sequences of binary terms. |
+| [FamilyArithmetic](GraphCounts/FamilyArithmetic.lean) | Generate arithmetic literals including factorials and powers with unary exponents. |
+| [FamilySelect](GraphCounts/FamilySelect.lean) | Use threshold masks to expand a polynomially bounded binary value as a unary index. |
+| [EmitTrace](GraphCounts/EmitTrace.lean) | Describe the exact bits emitted by composing register fragments. |
+| [EmitRows](GraphCounts/EmitRows.lean) | Locate each forward difference in a contiguous range of registers. |
+| [EmitLinear](GraphCounts/EmitLinear.lean) | Emit two instructions per linear term and locate the final subtraction. |
+| [NewtonLayout](GraphCounts/NewtonLayout.lean) | Give closed register positions for both triangular passes of Newton interpolation. |
+| [NewtonTrace](GraphCounts/NewtonTrace.lean) | Prove exact equality between the two triangular instruction streams and the recursive Newton compiler. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
