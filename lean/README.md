@@ -2,6 +2,16 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Direct single-tape reduction for cycle counts
+
+[LayerMachine](GraphCounts/LayerMachine.lean) proves `cycles_tape`. If exact unlabeled graph counts are polynomial-time computable on a single tape, then so is the sum of $2^{E(\pi)}$ over permutations of $n$ with exactly $c$ cycles, for polynomial parameters $n,c$ of the unary input. The proof includes the zero-defect case and returns zero when $c>n$. The stronger family statement `A_large` applies inside indexed loops. It uses [LayerSamples](GraphCounts/LayerSamples.lean) and uniform interpolation directly and has no program-generation hypothesis.
+
+## Uniform interpolation
+
+[UniformNewton](GraphCounts/UniformNewton.lean) proves that a single tape can generate the complete serialized Newton program, including a variable output index. [NewtonTrace](GraphCounts/NewtonTrace.lean) identifies two triangular instruction streams with the existing recursive compiler. [NewtonMachine](GraphCounts/NewtonMachine.lean) combines generation, sample serialization and evaluation. In a parameter family, a unary degree and origin and a uniformly computable row of binary samples suffice to compute a selected coefficient. This also covers degree zero.
+
+[FamilyConcat](GraphCounts/FamilyConcat.lean) implements polynomially bounded dependent concatenation. [FamilyFold](GraphCounts/FamilyFold.lean) and [FamilyArithmetic](GraphCounts/FamilyArithmetic.lean) implement binary arithmetic folds, factorials and powers with unary exponents.
+
 ## Remaining uniformity question
 
 [TapeHardness](GraphCounts/TapeHardness.lean) states the conditional reduction using the same single-tape model for the generator, individual graph count and final output. The precise missing premise is `D.Generable`, polynomial-time generation of `(D.program n).pack` from unary n for the decoder produced by the reduction. A polynomial bound on the length alone would leave this premise open.
@@ -445,6 +455,16 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [EmitLinear](GraphCounts/EmitLinear.lean) | Emit two instructions per linear term and locate the final subtraction. |
 | [NewtonLayout](GraphCounts/NewtonLayout.lean) | Give closed register positions for both triangular passes of Newton interpolation. |
 | [NewtonTrace](GraphCounts/NewtonTrace.lean) | Prove exact equality between the two triangular instruction streams and the recursive Newton compiler. |
+| [FamilyRef](GraphCounts/FamilyRef.lean) | Generate depth-dependent register references in nested loops. |
+| [FamilyLinear](GraphCounts/FamilyLinear.lean) | Generate linear terms, forward difference rows and back substitutions. |
+| [FamilyNewton](GraphCounts/FamilyNewton.lean) | Generate the exact forward and backward triangular streams in polynomial time. |
+| [UniformNewton](GraphCounts/UniformNewton.lean) | Construct the complete packed Newton program on a single tape for varying origin, degree and coefficient. |
+| [FamilyTable](GraphCounts/FamilyTable.lean) | Serialize sample rows and evaluate compiled programs given polynomial work bounds. |
+| [NewtonMachine](GraphCounts/NewtonMachine.lean) | Compute a selected coefficient end to end from uniformly generated binary samples. |
+| [FamilySum](GraphCounts/FamilySum.lean) | Compute indexed sums, products and subroutine calls at variable unary arguments. |
+| [LayerSamples](GraphCounts/LayerSamples.lean) | Extract a binomial coefficient of the normalized permutation sum from graph counts. |
+| [LayerMachine](GraphCounts/LayerMachine.lean) | Compute prescribed cycle-count weights in uniform polynomial time given graph counting. |
+| [MarkParameters](GraphCounts/MarkParameters.lean) | Construct a marked sampling plan and compute its scaling factors. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

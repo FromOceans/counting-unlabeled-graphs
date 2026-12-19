@@ -344,3 +344,13 @@ import GraphCounts.EmitRows
 import GraphCounts.EmitLinear
 import GraphCounts.NewtonLayout
 import GraphCounts.NewtonTrace
+import GraphCounts.FamilyRef
+import GraphCounts.FamilyLinear
+import GraphCounts.FamilyNewton
+import GraphCounts.UniformNewton
+import GraphCounts.FamilyTable
+import GraphCounts.NewtonMachine
+import GraphCounts.FamilySum
+import GraphCounts.LayerSamples
+import GraphCounts.LayerMachine
+import GraphCounts.MarkParameters
