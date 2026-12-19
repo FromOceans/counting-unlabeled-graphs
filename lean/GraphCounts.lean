@@ -285,3 +285,14 @@ import GraphCounts.WhileTrim
 import GraphCounts.WhileMinus
 import GraphCounts.RowRipple
 import GraphCounts.RowReturn
+import GraphCounts.RowRound
+import GraphCounts.RowBody
+import GraphCounts.RowLoop
+import GraphCounts.WhileWiring
+import GraphCounts.WhileMove
+import GraphCounts.RowInput
+import GraphCounts.RowOutput
+import GraphCounts.RowWide
+import GraphCounts.StackArithmetic
+import GraphCounts.TapeArithmetic
+import GraphCounts.GateChecks

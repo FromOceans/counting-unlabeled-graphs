@@ -2,6 +2,12 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Machine implementations
+
+[StackArithmetic](GraphCounts/StackArithmetic.lean) implements the five arithmetic gates on nine Boolean stacks. For arbitrary bit strings of lengths $a,b$, each gate takes at most $12(1+a+b)^2$ dispatches, including normalization and cleanup. For canonical inputs this is at most twelve times the arithmetic event charge. [TapeArithmetic](GraphCounts/TapeArithmetic.lean) proves correctness on parallel input tracks of a single tape with a bound of $195(1+a+b)^4$ steps. [GateChecks](GraphCounts/GateChecks.lean) runs the dispatcher on examples including underflow and noncanonical zero.
+
+[WhileTape](GraphCounts/WhileTape.lean) compiles structured finite-stack programs on unary input to a single tape. [WhileWiring](GraphCounts/WhileWiring.lean) allows a program to be inlined into a larger stack bank while preserving its dispatch count and every unrelated stack. The gate bounds alone do not cover the decoder and the oracle.
+
 ## Current counter theorem
 
 [SerialProfile](GraphCounts/SerialProfile.lean) proves `serial_counting` and `serial_language`. Each verifier has one finite decoder for all lengths. For each polynomial bound on the cost of a correct graph oracle, there are constants $C,d$ such that the decoder returns the correct answer with counter at most $C(n+1)^d$. The interpreter reads two bit strings, the program and the serialized answer prefix. It charges a round trip across every skipped word when accessing a stack operand. [SerialChecks](GraphCounts/SerialChecks.lean) exercises the direct compiler, arithmetic, interpolation and the packed store.
@@ -362,6 +368,17 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [WhileMinus](GraphCounts/WhileMinus.lean) | Implement truncated subtraction with equal running times for both borrow outcomes. |
 | [RowRipple](GraphCounts/RowRipple.lean) | Save unequal operands during a single ripple scan. |
 | [RowReturn](GraphCounts/RowReturn.lean) | Restore the saved operand and commit or discard a trial result. |
+| [RowRound](GraphCounts/RowRound.lean) | Execute one addition or trial subtraction with exact latency. |
+| [RowBody](GraphCounts/RowBody.lean) | Link individual stack rows to the binary multiplication and division recurrences. |
+| [RowLoop](GraphCounts/RowLoop.lean) | Bound the time for all multiplication or division rows by eight times the squared input width. |
+| [WhileWiring](GraphCounts/WhileWiring.lean) | Inline a subprogram without changing its latency or touching unrelated stacks. |
+| [WhileMove](GraphCounts/WhileMove.lean) | Move or normalize a binary word between two distinct stacks. |
+| [RowInput](GraphCounts/RowInput.lean) | Normalize the divisor and handle zero before the main loop. |
+| [RowOutput](GraphCounts/RowOutput.lean) | Select a result and clear every scratch stack in linear time. |
+| [RowWide](GraphCounts/RowWide.lean) | Bound complete multiplication, quotient and remainder routines by twelve times squared width. |
+| [StackArithmetic](GraphCounts/StackArithmetic.lean) | Implement the five arithmetic gates on nine Boolean stacks with at most twelve dispatches per unit of arithmetic charge. |
+| [TapeArithmetic](GraphCounts/TapeArithmetic.lean) | Compile each operation to a single-tape transducer and bound the runtime by 195 times the fourth power of the input width. |
+| [GateChecks](GraphCounts/GateChecks.lean) | Run arithmetic dispatches and inspect all nine stacks at the predicted final tick. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
