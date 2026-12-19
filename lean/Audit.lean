@@ -1332,3 +1332,17 @@ import GraphCounts
 #print axioms GraphCounts.Many.language_unary
 #print axioms GraphCounts.Many.counting_reduction
 #print axioms GraphCounts.Many.decision_reduction
+#print axioms GraphCounts.While.Exec.steps
+#print axioms GraphCounts.While.entry
+#print axioms GraphCounts.While.positions_closed
+#print axioms GraphCounts.While.forget_step
+#print axioms GraphCounts.While.forget_run
+#print axioms GraphCounts.While.record
+#print axioms GraphCounts.While.compile
+#print axioms GraphCounts.While.compile_le
+#print axioms GraphCounts.Multi.simulate_store
+#print axioms GraphCounts.Multi.run_store
+#print axioms GraphCounts.While.input_eq
+#print axioms GraphCounts.While.unary_fits
+#print axioms GraphCounts.While.to_tape
+#print axioms GraphCounts.While.polynomial

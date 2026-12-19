@@ -351,6 +351,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [TapePhases](GraphCounts/TapePhases.lean) | Simulate a multitape run using finite control and two stacks per tape. |
 | [ManyVerifier](GraphCounts/ManyVerifier.lean) | Preserve witnesses and compute the exact padded single-tape time bound. |
 | [ManyReduction](GraphCounts/ManyReduction.lean) | Transfer the counting and decision reductions to fixed multitape verifiers. |
+| [StackWhile](GraphCounts/StackWhile.lean) | Give structured stack programs an exact transition semantics. |
+| [FinitePC](GraphCounts/FinitePC.lean) | Prove the continuation set is finite and closed under dispatch. |
+| [WhileMachine](GraphCounts/WhileMachine.lean) | Compile structured stack programs to finite control with one final transition. |
+| [SweepOutput](GraphCounts/SweepOutput.lean) | Preserve every output stack and restore the head to the origin. |
+| [WhileTape](GraphCounts/WhileTape.lean) | Compile polynomial-time structured stack programs to fixed unary tape transducers. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -417,6 +422,10 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 [UnifiedBuilder](GraphCounts/UnifiedBuilder.lean) constructs the tree and its static arithmetic charge together, then compiles the tree directly. [WordReduction](GraphCounts/WordReduction.lean) gives one decoder for each unary counting function or language in the verifier model. The decoder is fixed before the oracle and its cost bound. It collects the prefix, executes the emitted bit string and returns a counter. For correct binary answers with polynomial declared cost, this counter has a polynomial bound. The counter includes the prefix, builder and metered interpreter. Screening and setup are still separate estimates. The oracle cost is supplied by the caller.
 
 [IntegratedWords](GraphCounts/IntegratedWords.lean) incorporates the charged scans into the same computation. `integrated_counting` and `integrated_language` give bounds of the form $C(n+1)^d$ for the returned counters. The proof covers rejected cells, nonsymmetric boxes, failed target tests and the empty target list. The setup counter describes one setup per retained family. It does not certify sharing in the Lean runtime.
+
+## Machine simulation for structured programs
+
+[WhileTape](GraphCounts/WhileTape.lean) proves `While.to_tape` and `While.polynomial`. A structured program with finitely many Boolean stacks, input length $n$ and dispatch bound $T$ yields a fixed single-tape transducer with time $(T+1)(2n+T+3)$. Every output bit is preserved. [FinitePC](GraphCounts/FinitePC.lean) proves the control set finite even for nested loops. This is a generic simulation theorem. Applying it to the graph decoder requires a structured program and a bound on its dispatch count.
 
 ## Outstanding work
 

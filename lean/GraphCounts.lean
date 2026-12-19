@@ -274,3 +274,8 @@ import GraphCounts.TapeActions
 import GraphCounts.TapePhases
 import GraphCounts.ManyVerifier
 import GraphCounts.ManyReduction
+import GraphCounts.StackWhile
+import GraphCounts.FinitePC
+import GraphCounts.WhileMachine
+import GraphCounts.SweepOutput
+import GraphCounts.WhileTape
