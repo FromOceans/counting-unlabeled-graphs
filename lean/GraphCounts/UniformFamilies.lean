@@ -20,7 +20,8 @@ theorem merged_tally (n : Fin k → ℕ) (u : Target k) :
     by_cases h : d ∈ (marks n).toFinset <;> simp [getF,sums,Cube.total,Cube.read,h]
   rw [m,f]
 
-theorem merged_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+theorem merged_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ z, ∀ j ∈ tupleQueries (n z), o z j = GraphCounts.a j) (a : ∀ j, C.Small (fun z => n z j))
     (b : C.TargetData u) :
     C.Large (fun z => directMerged GraphCounts.a (n z) (u z)) := by
   have eq (z : X) : (marks (n z)).toFinset = (row (candidates n) z).toFinset := by
@@ -31,14 +32,25 @@ theorem merged_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
   refine Cube.enumerate (candidates n) (candidates_small (n := n) a)
     (Preserves.refl C) (merged_small (n := n) a) (fun z => sweep (n z) (u z)) ?_
   intro Y E t w m f r s
-  exact sweep_large (n := fun y => n (t y)) g (fun j => w.small (a j)) (b.pull w) r s
+  exact sweep_with (n := fun y => n (t y)) (g.pull w) (fun y => ag (t y)) (fun j => w.small (a j)) (b.pull w) r s
 
-theorem families_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+theorem merged_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+    (b : C.TargetData u) :
+    C.Large (fun z => directMerged GraphCounts.a (n z) (u z)) :=
+  merged_with (n := n) (graph_reads C g) (fun _ _ _ => rfl) a b
+
+theorem families_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ z, ∀ j ∈ tupleQueries (n z), o z j = GraphCounts.a j) (a : ∀ j, C.Small (fun z => n z j))
     (b : C.TargetData u) (w : C.Large Z) :
     C.Large (fun z => directFamilies GraphCounts.a (n z) (u z) (Z z)) := by
   have norm := normalize_large (n := n) (p := fun z => tagsFor (n z))
     (c := fun z => (u z).cycles) a b.cycles (tags_small (n := n) a) (indices k)
-  have tuples := ((merged_large (n := n) g a b).mul norm).div (merged_small (n := n) a).fact
+  have tuples := ((merged_with (n := n) g ag a b).mul norm).div (merged_small (n := n) a).fact
   exact (tuples.mul w).div (vertex_large (n := n) a)
+
+theorem families_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+    (b : C.TargetData u) (w : C.Large Z) :
+    C.Large (fun z => directFamilies GraphCounts.a (n z) (u z) (Z z)) :=
+  families_with (n := n) (graph_reads C g) (fun _ _ _ => rfl) a b w
 
 end GraphCounts.While.Params

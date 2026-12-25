@@ -21,15 +21,21 @@ noncomputable def sweep (n : Fin k → ℕ) (u : Target k) (m f : ℕ → ℕ) :
   ∑ i ∈ range ((planSize n).choose 2 + 1), column n u i m f
 
 set_option maxHeartbeats 1000000 in
-theorem sweep_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+theorem sweep_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ z, ∀ j ∈ tupleQueries (n z), o z j = GraphCounts.a j) (a : ∀ j, C.Small (fun z => n z j))
     (b : C.TargetData u) (r : C.Table m) (s : C.Table f) :
     C.Large (fun z => sweep (n z) (u z) (m z) (f z)) := by
   have d := (merged_small (n := n) a).pairs.succ
   have w : Preserves C (extend d) Sigma.fst := projection d
   refine sum d (fun z i => column (n z) (u z) i (m z) (f z)) ?_
-  exact column_large (C := extend d) (n := fun y => n y.1) (u := fun y => u y.1)
+  exact column_with (C := extend d) (n := fun y => n y.1) (u := fun y => u y.1)
     (i := fun y => y.2.val) (m := fun y => m y.1) (f := fun y => f y.1)
-    g (fun j => (a j).weaken d) (b.pull w) (index_small d) (r w) (s w)
+    (g.pull w) (fun y => ag y.1) (fun j => (a j).weaken d) (b.pull w) (index_small d) (r w) (s w)
+
+theorem sweep_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+    (b : C.TargetData u) (r : C.Table m) (s : C.Table f) :
+    C.Large (fun z => sweep (n z) (u z) (m z) (f z)) :=
+  sweep_with (n := n) (graph_reads C g) (fun _ _ _ => rfl) a b r s
 
 abbrev Coordinates (n : Fin k → ℕ) :=
   (d : ↥(marks n).toFinset) → Fin (planSize n+1) × Fin (d.val*planSize n+1)

@@ -12,7 +12,7 @@ abbrev Index (n : X → ℕ) := (x : X) × Fin (n x)
 noncomputable def extend (a : C.Small n) : Params (Index n) where
   Var := Option C.Var
   arg z i := match i with
-    | none => z.2.val
+    | none => unary z.2.val
     | some j => C.arg z.1 j
   size z := C.size z.1
   cap m := C.cap m + a.bound.choose m
@@ -20,7 +20,9 @@ noncomputable def extend (a : C.Small n) : Params (Index n) where
   bounded z i := by
     have := a.bound.choose_spec.2 z.1
     cases i with
-    | none => exact (z.2.isLt.le.trans this).trans (Nat.le_add_left _ _)
+    | none =>
+      simp only [unary,List.length_replicate]
+      exact (z.2.isLt.le.trans this).trans (Nat.le_add_left _ _)
     | some j => exact (C.bounded z.1 j).trans (Nat.le_add_right _ _)
 
 theorem index_small (a : C.Small n) : (extend a).Small (fun z => z.2.val) :=

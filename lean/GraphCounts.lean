@@ -384,3 +384,5 @@ import GraphCounts.RowMachine
 import GraphCounts.SchemeMachine
 import GraphCounts.UniformReduction
 import GraphCounts.CountingHardness
+import GraphCounts.OracleLayer
+import GraphCounts.AnswerLookup

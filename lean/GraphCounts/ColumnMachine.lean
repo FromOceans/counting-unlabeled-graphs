@@ -41,7 +41,8 @@ variable {i c : X → ℕ} {m f : X → ℕ → ℕ}
 def Lookup (C : Params X) (m : X → ℕ → ℕ) :=
   ∀ {d : X → ℕ}, C.Small d → C.Small (fun z => m z (d z))
 
-theorem entry_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+theorem entry_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ z, ∀ j ∈ tupleQueries (n z), o z j = GraphCounts.a j) (a : ∀ j, C.Small (fun z => n z j))
     (b : C.TargetData u) (h : C.Small c) (e : C.Small i) (r : C.Lookup m) (s : C.Lookup f)
     (hc : ∀ z, c z ≤ planSize (n z)) :
     C.Large (fun z => entry (n z) (u z) (c z) (i z) (m z) (f z)) := by
@@ -56,7 +57,10 @@ theorem entry_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
     apply marks_pos (n z)
     rw [marks,← candidates_eq]
     exact List.mem_dedup.mpr (List.mem_map.mpr ⟨j,hj,rfl⟩)
-  have t := cell_total g (merged_small (n := n) a) h e cells (s (Small.const C 2))
+  have t := cell_with g (by
+    intro z j hj
+    rw [candidates_eq] at hj
+    exact ag z j hj) (merged_small (n := n) a) h e cells (s (Small.const C 2))
     (s (Small.const C 1)) hc (fun _ => by simp [row,candidates])
     (fun _ => by simp [row,candidates])
   have eq (z : X) : cell (planSize (n z)) (c z) (marks (n z)) (m z) (f z) (i z) =
@@ -65,17 +69,29 @@ theorem entry_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
   simp only [entry,eq]
   exact chk.choose t (Large.const C 0)
 
-theorem column_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+theorem entry_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+    (b : C.TargetData u) (h : C.Small c) (e : C.Small i) (r : C.Lookup m) (s : C.Lookup f)
+    (hc : ∀ z, c z ≤ planSize (n z)) :
+    C.Large (fun z => entry (n z) (u z) (c z) (i z) (m z) (f z)) :=
+  entry_with (n := n) (graph_reads C g) (fun _ _ _ => rfl) a b h e r s hc
+
+theorem column_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ z, ∀ j ∈ tupleQueries (n z), o z j = GraphCounts.a j) (a : ∀ j, C.Small (fun z => n z j))
     (b : C.TargetData u) (e : C.Small i) (r : C.Lookup m) (s : C.Lookup f) :
     C.Large (fun z => column (n z) (u z) (i z) (m z) (f z)) := by
   have q := s (Small.const C 1)
   have N := merged_small (n := n) a
-  have t := entry_large (n := n) g a b (N.sub (N.sub q)) e r s (fun _ => Nat.sub_le _ _)
+  have t := entry_with (n := n) g ag a b (N.sub (N.sub q)) e r s (fun _ => Nat.sub_le _ _)
   convert (q.le N).choose t (Large.const C 0) using 1
   funext z
   dsimp only [column]
   split
   · next h => rw [Nat.sub_sub_self h]
   · rfl
+
+theorem column_large (g : GraphTapePoly) (a : ∀ j, C.Small (fun z => n z j))
+    (b : C.TargetData u) (e : C.Small i) (r : C.Lookup m) (s : C.Lookup f) :
+    C.Large (fun z => column (n z) (u z) (i z) (m z) (f z)) :=
+  column_with (n := n) (graph_reads C g) (fun _ _ _ => rfl) a b e r s
 
 end GraphCounts.While.Params

@@ -26,12 +26,12 @@ theorem Cells.dilate (u : C.Cells L m f) (w : C.Small t) (ht : ∀ z, 0 < t z) :
     simp only [sumAt,Nat.mul_div_cancel_left _ (ht _)]
     exact w.mul (u.total l hl)
 
-theorem digit_large (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
+theorem digit_with {o : X → ℕ → ℕ} (g : C.Reads o) (a₀ : C.Small n) (v : C.Small c)
     (w : C.Small t) (b : C.Small i) (u : C.Cells L m f) (s : C.Small (fun z => f z 2))
     (hc : ∀ z, c z ≤ n z) (ht : ∀ z, 0 < t z) :
-    C.Large (fun z => directDigit a (n z) (c z) (t z) (row L z) (m z) (f z) (i z)) := by
+    C.Large (fun z => directDigit (o z) (n z) (c z) (t z) (row L z) (m z) (f z) (i z)) := by
   have q := w.mul a₀
-  have e := solve_large g _ rfl q v (fun z => (hc z).trans (Nat.le_mul_of_pos_left _ (ht z)))
+  have e := solve_with _ g rfl q v (fun z => (hc z).trans (Nat.le_mul_of_pos_left _ (ht z)))
     (u.dilate w ht)
   have num := e.mul (a₀.fact.mul (w.large.pow v))
   have den := q.fact.mul (Large.shift ((w.div (Small.const C 2)).mul
@@ -39,6 +39,12 @@ theorem digit_large (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
   have r := Large.shift w
   simpa only [directDigit,measured_eq,row,dilate,List.map_map,Function.comp_def] using
     ((num.div den).div (r.pow b)).mod r
+
+theorem digit_large (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
+    (w : C.Small t) (b : C.Small i) (u : C.Cells L m f) (s : C.Small (fun z => f z 2))
+    (hc : ∀ z, c z ≤ n z) (ht : ∀ z, 0 < t z) :
+    C.Large (fun z => directDigit a (n z) (c z) (t z) (row L z) (m z) (f z) (i z)) :=
+  digit_with (graph_reads C g) a₀ v w b u s hc ht
 
 noncomputable def cell (n c : ℕ) (L : List ℕ) (m f : ℕ → ℕ) (i : ℕ) :=
   ((univ : Finset (PermN n)).filter (fun p => cycles p = c ∧

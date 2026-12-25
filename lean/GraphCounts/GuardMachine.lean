@@ -47,13 +47,15 @@ theorem Cells.check (u : C.Cells L m f) (v : C.Small c) (s : C.Small (fun z => f
     (fun e he => ((u.mult e he).le v).and ((u.total e he).le ((u.len e he).mul v)))
   simpa only [feasible,row,List.forall_mem_map] using (s.eq v).and b
 
-theorem cell_total (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
+theorem cell_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ z, ∀ j ∈ allQueries (row L z).dedup (n z) (stretchFactor (n z)),
+      o z j = GraphCounts.a j) (a₀ : C.Small n) (v : C.Small c)
     (b : C.Small i) (u : C.Cells L m f) (s : C.Small (fun z => f z 2))
     (r : C.Small (fun z => f z 1)) (hc : ∀ z, c z ≤ n z)
     (h1 : ∀ z, 1 ∈ row L z) (h2 : ∀ z, 2 ∈ row L z) :
     C.Large (fun z => cell (n z) (c z) (row L z) (m z) (f z) (i z)) := by
   classical
-  have e := (u.check v r).choose (dedup_digit g a₀ v b u s hc) (Large.const C 0)
+  have e := (u.check v r).choose (dedup_with g a₀ v b u s hc) (Large.const C 0)
   convert e using 1
   funext z
   dsimp only
@@ -63,12 +65,20 @@ theorem cell_total (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
       symm
       refine unweighted_correct _ _ (concrete_radix _).1 (concrete_radix _).2 (hc z)
         (List.nodup_dedup _) (List.mem_dedup.mpr (h1 z)) (List.mem_dedup.mpr (h2 z))
-        ok.1 ?_ _ (fun _ => rfl) (i z)
+        ok.1 ?_ _ (fun j => ag z j.val (Finset.mem_biUnion.mpr
+          ⟨⟨c z,Nat.lt_succ_of_le (hc z)⟩,Finset.mem_univ _,j.property⟩)) (i z)
       intro d hd
       have h := List.mem_dedup.mp hd
       exact ⟨u.positive z d h,ok.2 d h⟩
   · next bad =>
       by_contra he
       exact bad (cell_feasible (h1 z) (u.positive z) he)
+
+theorem cell_total (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
+    (b : C.Small i) (u : C.Cells L m f) (s : C.Small (fun z => f z 2))
+    (r : C.Small (fun z => f z 1)) (hc : ∀ z, c z ≤ n z)
+    (h1 : ∀ z, 1 ∈ row L z) (h2 : ∀ z, 2 ∈ row L z) :
+    C.Large (fun z => cell (n z) (c z) (row L z) (m z) (f z) (i z)) :=
+  cell_with (graph_reads C g) (fun _ _ _ => rfl) a₀ v b u s r hc h1 h2
 
 end GraphCounts.While.Params

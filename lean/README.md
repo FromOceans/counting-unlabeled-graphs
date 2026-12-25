@@ -531,6 +531,8 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [SchemeMachine](GraphCounts/SchemeMachine.lean) | Compile all relation filters and the fixed verifier program. |
 | [UniformReduction](GraphCounts/UniformReduction.lean) | Reduce witness counting for every verifier without a generator hypothesis. |
 | [CountingHardness](GraphCounts/CountingHardness.lean) | Prove the single-tape implications and conditional lower bounds for unary source problems. |
+| [OracleLayer](GraphCounts/OracleLayer.lean) | Uniform first-layer evaluation with a supplied table, including arbitrary answer values. |
+| [AnswerLookup](GraphCounts/AnswerLookup.lean) | Implement sequential access to a self-delimiting graph-answer prefix with zero on overflow. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

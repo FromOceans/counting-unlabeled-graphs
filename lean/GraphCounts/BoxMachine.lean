@@ -37,7 +37,8 @@ def FilterData (C : Params X) (P : X → (Fin k → ℕ) → Target k → Bool) 
     (∀ j, D.Small (fun y => n y j)) → D.TargetData u →
     D.Checks (fun y => P (t y) (n y) (u y) = true)
 
-theorem accepted_large (g : GraphTapePoly) (a : C.Small r) (z : C.Large Z)
+theorem accepted_with {o : X → ℕ → ℕ} (g : C.Reads o)
+    (ag : ∀ x, ∀ j ≤ tupleBound k (k*r x), o x j = GraphCounts.a j) (a : C.Small r) (z : C.Large Z)
     (P : X → (Fin k → ℕ) → Target k → Bool) (chk : C.FilterData P) :
     C.Large (fun x => ∑ b : Accepted (P x) (r x),
       directFamilies GraphCounts.a (sizes b.val) (target b.val) (Z x)) := by
@@ -48,6 +49,16 @@ theorem accepted_large (g : GraphTapePoly) (a : C.Small r) (z : C.Large Z)
     directFamilies GraphCounts.a (sizes b) (target b) (Z x) else 0) ?_
   intro Y D t p b hn hu
   exact (chk p (n := fun y => sizes (b y)) hn hu).choose
-    (families_large (n := fun y => sizes (b y)) g hn hu (p.large z)) (Large.const D 0)
+    (families_with (n := fun y => sizes (b y)) (g.pull p) (by
+      intro y j hj
+      exact ag (t y) j ((tupleQuery_le _ hj).trans
+        (Row.poly_mono (tupleBound_poly k) (Layout.box_size (b y)))))
+      hn hu (p.large z)) (Large.const D 0)
+
+theorem accepted_large (g : GraphTapePoly) (a : C.Small r) (z : C.Large Z)
+    (P : X → (Fin k → ℕ) → Target k → Bool) (chk : C.FilterData P) :
+    C.Large (fun x => ∑ b : Accepted (P x) (r x),
+      directFamilies GraphCounts.a (sizes b.val) (target b.val) (Z x)) :=
+  accepted_with (graph_reads C g) (fun _ _ _ => rfl) a z P chk
 
 end GraphCounts.While.Params

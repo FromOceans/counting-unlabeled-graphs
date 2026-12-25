@@ -42,14 +42,21 @@ theorem Cells.subset (u : C.Cells L m f) {T : List (X → ℕ)}
   ⟨fun e he => u.pos e (b e he),fun e he => u.len e (b e he),
    fun e he => u.mult e (b e he),fun e he => u.total e (b e he)⟩
 
+theorem dedup_with {o : X → ℕ → ℕ} (g : C.Reads o) (a₀ : C.Small n) (v : C.Small c)
+    (b : C.Small i) (u : C.Cells L m f) (s : C.Small (fun z => f z 2))
+    (hc : ∀ z, c z ≤ n z) :
+    C.Large (fun z => directDigit (o z) (n z) (c z) (stretchFactor (n z))
+      (row L z).dedup (m z) (f z) (i z)) := by
+  have w := ((Small.const C 2).mul (a₀.mul a₀)).succ
+  exact dedup_large L u.len
+    (fun z T => directDigit (o z) (n z) (c z) (stretchFactor (n z)) T (m z) (f z) (i z))
+    (fun _ sub => digit_with g a₀ v w b (u.subset sub) s hc (fun _ => Nat.succ_pos _))
+
 theorem dedup_digit (g : GraphTapePoly) (a₀ : C.Small n) (v : C.Small c)
     (b : C.Small i) (u : C.Cells L m f) (s : C.Small (fun z => f z 2))
     (hc : ∀ z, c z ≤ n z) :
     C.Large (fun z => directDigit a (n z) (c z) (stretchFactor (n z))
-      (row L z).dedup (m z) (f z) (i z)) := by
-  have w := ((Small.const C 2).mul (a₀.mul a₀)).succ
-  exact dedup_large L u.len
-    (fun z T => directDigit a (n z) (c z) (stretchFactor (n z)) T (m z) (f z) (i z))
-    (fun _ sub => digit_large g a₀ v w b (u.subset sub) s hc (fun _ => Nat.succ_pos _))
+      (row L z).dedup (m z) (f z) (i z)) :=
+  dedup_with (graph_reads C g) a₀ v b u s hc
 
 end GraphCounts.While.Params

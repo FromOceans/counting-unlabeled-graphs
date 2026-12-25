@@ -49,6 +49,6 @@ theorem Small.poly {f : X → ℕ} (h : C.Small f) {p : ℕ → ℕ} (hp : NatPo
   | mul _ _ a b => exact a.mul b
 
 theorem root_poly {p : ℕ → ℕ} (hp : NatPolynomial p) : root.Small p :=
-  (argument root ()).poly hp
+  Small.poly (f := id) (argument root ()) hp
 
 end GraphCounts.While.Params
