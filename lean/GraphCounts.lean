@@ -380,3 +380,7 @@ import GraphCounts.BoxMachine
 import GraphCounts.BandArithmetic
 import GraphCounts.BandMachine
 import GraphCounts.CorrectionMachine
+import GraphCounts.RowMachine
+import GraphCounts.SchemeMachine
+import GraphCounts.UniformReduction
+import GraphCounts.CountingHardness

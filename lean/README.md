@@ -1,6 +1,12 @@
 # Lean proofs for the counting reduction
 
-This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
+This repository formalizes the polynomial-time implication in [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The direct proof uses uniform single-tape machines. It has no decoder-generation, enumeration, or arithmetic-cost hypothesis.
+
+## Main result
+
+[CountingHardness](GraphCounts/CountingHardness.lean) proves `graph_implies_counting` and `graph_implies_language`. A polynomial-time exact graph counter on unary inputs gives polynomial-time witness counting and decision for every verifier in the formal unary classes. The contrapositives `counting_hardness` and `language_hardness` require a source problem outside the corresponding polynomial-time class. The variants `multitape_counting_hardness` and `multitape_language_hardness` allow verifiers on a fixed finite family of two-way infinite tapes.
+
+[UniformReduction](GraphCounts/UniformReduction.lean) gives the proof for a single verifier. [SchemeMachine](GraphCounts/SchemeMachine.lean) compiles the filter, and the modules below perform the correction, enumeration and reconstruction. Input length is the graph order. Output is the exact binary count. This proves a conditional lower bound, without claiming an unconditional separation or a formalization of the padding argument for E versus NE.
 
 ## Direct histogram enumeration
 
@@ -14,11 +20,11 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [BandMachine](GraphCounts/BandMachine.lean) matches the precise pair chosen by the ordered prime-band search, including the fallback on a failed search. [CorrectionMachine](GraphCounts/CorrectionMachine.lean) proves `correction_large`. Auxiliary groups use products of prime prefixes. For a relation with schema $S$ and domain size $m$, the product of all row codes is the product of the coordinate bands raised to $m^{|S|-1}$, with natural subtraction. This includes the empty schema.
 
-## Direct conditional reduction
+## Earlier conditional interface
 
 [EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
 
-The remaining construction on this route is explicit in the fields of `Enumeration`. It must enumerate the accepted targets without repetition, compute their sizes and target statistics, enumerate coordinate tables with uniform access, and compute the correction factor. The alternative packed-program route below has a different premise. Neither route yet establishes the general hardness implication from the complexity assumption alone.
+The direct proof bypasses this interface by summing over all symmetric targets and assigning zero to rejected targets. The packed-program compiler discussed below is an independent approach.
 
 ## Direct single-tape reduction for cycle counts
 
@@ -34,7 +40,7 @@ The remaining construction on this route is explicit in the fields of `Enumerati
 
 [ColumnMachine](GraphCounts/ColumnMachine.lean) proves `column_large` under the graph counting hypothesis for uniformly supplied group sizes, target data and coordinate lookups. For a fixed histogram index, $F(1)$ counts the cycles. Only the term $c=F(1)$ can contribute, and the whole column vanishes if that index exceeds the merged size. [MergedColumns](GraphCounts/MergedColumns.lean) proves `merged_columns`, an exact identity replacing the original sum over cycle counts and histogram indices by one column per histogram index. This removes a factor of $N+1$ in the number of candidate pairs scanned for merged size $N$. It does not assert the same improvement in total running time.
 
-[OrbitSweep](GraphCounts/OrbitSweep.lean) sums the remaining orbit coordinate for a fixed table of multiplicities and gcd sums. [CoordinateScan](GraphCounts/CoordinateScan.lean) proves `Scan.families`. Given a uniform enumeration of those tables, the entire tuple-family computation, including both normalizations, is polynomial time under the graph counting hypothesis. The enumeration premise requires a bijection and polynomial-time coordinate access, even inside parameter loops. This direct approach still needs a construction of the scan, the outer target enumeration and verifier-specific parameter generation, including prime-band searches.
+[OrbitSweep](GraphCounts/OrbitSweep.lean) sums the remaining orbit coordinate for a fixed table of multiplicities and gcd sums. [CoordinateScan](GraphCounts/CoordinateScan.lean) proves `Scan.families`. Given a uniform enumeration of those tables, the entire tuple-family computation, including both normalizations, is polynomial time under the graph counting hypothesis. The enumeration premise requires a bijection and polynomial-time coordinate access, even inside parameter loops. The newer direct proof uses `Cube.enumerate` instead of this interface.
 
 ## Uniform interpolation
 
@@ -42,7 +48,7 @@ The remaining construction on this route is explicit in the fields of `Enumerati
 
 [FamilyConcat](GraphCounts/FamilyConcat.lean) implements polynomially bounded dependent concatenation. [FamilyFold](GraphCounts/FamilyFold.lean) and [FamilyArithmetic](GraphCounts/FamilyArithmetic.lean) implement binary arithmetic folds, factorials and powers with unary exponents.
 
-## Remaining uniformity question
+## Alternative packed-program route
 
 [TapeHardness](GraphCounts/TapeHardness.lean) states the conditional reduction using the same single-tape model for the generator, individual graph count and final output. The precise missing premise is `D.Generable`, polynomial-time generation of `(D.program n).pack` from unary n for the decoder produced by the reduction. A polynomial bound on the length alone would leave this premise open.
 
@@ -96,7 +102,7 @@ The theorem bounds the generated computation. A polynomial-time uniformity proof
 
 ## Unary verifier theorem
 
-[UnaryReduction.lean](GraphCounts/UnaryReduction.lean) gives the main oracle identity. A `UnaryVerifier` has finite states and alphabet, polynomial certificate length and time, a semi-infinite single tape and absorbing halting states. The theorem `UnaryVerifier.decode_correct` proves that the concrete decoder on correct graph answers returns the number of accepting certificates. The theorem `UnaryVerifier.graph_prefix` bundles the identity with polynomial bounds for the number of graph queries and their total answer length. This is a mathematical definition of the decoder. Its bit running time remains to be proved.
+[UnaryReduction.lean](GraphCounts/UnaryReduction.lean) gives the main oracle identity. A `UnaryVerifier` has finite states and alphabet, polynomial certificate length and time, a semi-infinite single tape and absorbing halting states. The theorem `UnaryVerifier.decode_correct` proves that the concrete decoder on correct graph answers returns the number of accepting certificates. The theorem `UnaryVerifier.graph_prefix` bundles the identity with polynomial bounds for the number of graph queries and their total answer length. The direct implementation and its running time are treated in the main result above.
 
 [DirectOracle](GraphCounts/DirectOracle.lean) gives an equivalent decoder with direct prefix lookups. [DirectWork](GraphCounts/DirectWork.lean) proves `UnaryVerifier.direct_profile`. The polynomial bound covers query count, correct answer length, raw target count, trial divisions for precomputed prime tables and the joint solver counters for selected cells. These counters exclude the bit cost of the integer primitives, data movement and the computation of the filters.
 
@@ -521,6 +527,10 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [BandArithmetic](GraphCounts/BandArithmetic.lean) | Bound unary dyadic parameters and check a pair of endpoints. |
 | [BandMachine](GraphCounts/BandMachine.lean) | Implement the ordered search over prime interval endpoints. |
 | [CorrectionMachine](GraphCounts/CorrectionMachine.lean) | Evaluate the full verifier correction from products over bounded prime intervals. |
+| [RowMachine](GraphCounts/RowMachine.lean) | Compute prefix statistics, row constraints and matrix scores. |
+| [SchemeMachine](GraphCounts/SchemeMachine.lean) | Compile all relation filters and the fixed verifier program. |
+| [UniformReduction](GraphCounts/UniformReduction.lean) | Reduce witness counting for every verifier without a generator hypothesis. |
+| [CountingHardness](GraphCounts/CountingHardness.lean) | Prove the single-tape implications and conditional lower bounds for unary source problems. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
@@ -591,7 +601,3 @@ In [TapeOracle](GraphCounts/TapeOracle.lean), `count_tapes` evaluates the graph-
 ## Machine simulation for structured programs
 
 [WhileTape](GraphCounts/WhileTape.lean) proves `While.to_tape` and `While.polynomial`. A structured program with finitely many Boolean stacks, input length $n$ and dispatch bound $T$ yields a fixed single-tape transducer with time $(T+1)(2n+T+3)$. Every output bit is preserved. [FinitePC](GraphCounts/FinitePC.lean) proves the control set finite even for nested loops. This is a generic simulation theorem. Applying it to the graph decoder requires a structured program and a bound on its dispatch count.
-
-## Outstanding work
-
-The compiler still needs a uniform running-time bound. In particular the separate estimates do not cover all parameter computations, data movement and control flow. A full complexity proof still needs bounds on the remaining predicates and data movement, a machine-level analysis of the decoder and a formal connection to the desired complexity classes. No theorem asserts the full complexity separation.
