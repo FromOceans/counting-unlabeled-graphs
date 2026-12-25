@@ -374,3 +374,6 @@ import GraphCounts.PaddedScan
 import GraphCounts.CoordinateCube
 import GraphCounts.CubeMachine
 import GraphCounts.UniformFamilies
+import GraphCounts.FixedVectors
+import GraphCounts.TriangleBox
+import GraphCounts.BoxMachine

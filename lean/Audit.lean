@@ -1679,3 +1679,10 @@ import GraphCounts
 #print axioms GraphCounts.While.Params.merged_tally
 #print axioms GraphCounts.While.Params.merged_large
 #print axioms GraphCounts.While.Params.families_large
+#print axioms GraphCounts.While.Params.sum_vector
+#print axioms GraphCounts.While.Params.sum_fixed
+#print axioms GraphCounts.While.Params.upper_swap
+#print axioms GraphCounts.While.Params.boxEquiv
+#print axioms GraphCounts.While.Params.box_sum
+#print axioms GraphCounts.While.Params.sum_box
+#print axioms GraphCounts.While.Params.accepted_large
