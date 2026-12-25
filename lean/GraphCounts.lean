@@ -371,3 +371,6 @@ import GraphCounts.OrbitSweep
 import GraphCounts.CoordinateScan
 import GraphCounts.EnumerationReduction
 import GraphCounts.PaddedScan
+import GraphCounts.CoordinateCube
+import GraphCounts.CubeMachine
+import GraphCounts.UniformFamilies

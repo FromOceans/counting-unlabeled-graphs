@@ -1668,3 +1668,14 @@ import GraphCounts
 #print axioms GraphCounts.UnaryVerifier.enumeration_hardness
 #print axioms GraphCounts.While.Params.padded_sum
 #print axioms GraphCounts.While.Params.filtered_scan
+#print axioms GraphCounts.While.Params.Cube.split
+#print axioms GraphCounts.While.Params.Cube.put_eq
+#print axioms GraphCounts.While.Params.Cube.empty
+#print axioms GraphCounts.While.Params.Cube.fresh
+#print axioms GraphCounts.While.Params.Checks.select
+#print axioms GraphCounts.While.Params.Table.put
+#print axioms GraphCounts.While.Params.Cube.step
+#print axioms GraphCounts.While.Params.Cube.enumerate
+#print axioms GraphCounts.While.Params.merged_tally
+#print axioms GraphCounts.While.Params.merged_large
+#print axioms GraphCounts.While.Params.families_large

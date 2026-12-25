@@ -2,6 +2,10 @@
 
 This is a partial formalization of [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The main hardness theorem is still open **in this formalization**. The current modules verify parts of the reduction, with the outstanding premises listed below.
 
+## Direct histogram enumeration
+
+[UniformFamilies](GraphCounts/UniformFamilies.lean) proves `families_large` from the graph counting hypothesis and uniform access to the group sizes, target statistics and correction factor. It removes the coordinate scan hypothesis of `Scan.families`. [CoordinateCube](GraphCounts/CoordinateCube.lean) splits off a fresh key by a bijection. [CubeMachine](GraphCounts/CubeMachine.lean) compiles the resulting two loops and skips keys that occur later. The candidate list has fixed length, while the number of distinct keys may vary with the input.
+
 ## Direct conditional reduction
 
 [EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
@@ -500,6 +504,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [CoordinateScan](GraphCounts/CoordinateScan.lean) | Reduce the tuple family computation to uniform enumeration of coordinate tables. |
 | [EnumerationReduction](GraphCounts/EnumerationReduction.lean) | Derive a single-tape reduction from uniform enumeration and verifier data. |
 | [PaddedScan](GraphCounts/PaddedScan.lean) | Replace enumeration of passing indices by a bounded scan with zero on rejection. |
+| [CoordinateCube](GraphCounts/CoordinateCube.lean) | Split a histogram table at a fresh key and prove exactness of the two loops. |
+| [CubeMachine](GraphCounts/CubeMachine.lean) | Compile bounded coordinate sums, skipping duplicate keys at run time. |
+| [UniformFamilies](GraphCounts/UniformFamilies.lean) | Compute the entire tuple contribution without an assumed histogram scan. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
