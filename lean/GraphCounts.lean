@@ -377,3 +377,6 @@ import GraphCounts.UniformFamilies
 import GraphCounts.FixedVectors
 import GraphCounts.TriangleBox
 import GraphCounts.BoxMachine
+import GraphCounts.BandArithmetic
+import GraphCounts.BandMachine
+import GraphCounts.CorrectionMachine

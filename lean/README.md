@@ -10,6 +10,10 @@ This is a partial formalization of [The Complexity of Counting Unlabeled Graphs]
 
 [BoxMachine](GraphCounts/BoxMachine.lean) proves `accepted_large`. The target sum needs only a uniform test, the correction factor, the box bound and the graph counting hypothesis. [TriangleBox](GraphCounts/TriangleBox.lean) uses a bijection with three vectors and the upper triangle including the diagonal. For $k$ groups and bound $r$, only $k(k+1)/2$ independent matrix entries range over $0,\ldots,r^2$. Rejected targets contribute zero, so the computation never ranks accepted targets.
 
+## Prime bands and correction
+
+[BandMachine](GraphCounts/BandMachine.lean) matches the precise pair chosen by the ordered prime-band search, including the fallback on a failed search. [CorrectionMachine](GraphCounts/CorrectionMachine.lean) proves `correction_large`. Auxiliary groups use products of prime prefixes. For a relation with schema $S$ and domain size $m$, the product of all row codes is the product of the coordinate bands raised to $m^{|S|-1}$, with natural subtraction. This includes the empty schema.
+
 ## Direct conditional reduction
 
 [EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
@@ -514,6 +518,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [FixedVectors](GraphCounts/FixedVectors.lean) | Uniform sums over fixed-length vectors with input-dependent entry bounds. |
 | [TriangleBox](GraphCounts/TriangleBox.lean) | Use independent upper triangular entries for the symmetric target box. |
 | [BoxMachine](GraphCounts/BoxMachine.lean) | Compile the entire target sum from the verifier filter and correction factor. |
+| [BandArithmetic](GraphCounts/BandArithmetic.lean) | Bound unary dyadic parameters and check a pair of endpoints. |
+| [BandMachine](GraphCounts/BandMachine.lean) | Implement the ordered search over prime interval endpoints. |
+| [CorrectionMachine](GraphCounts/CorrectionMachine.lean) | Evaluate the full verifier correction from products over bounded prime intervals. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
