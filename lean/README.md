@@ -120,7 +120,9 @@ $$
 64(m+1)^2 + \frac{m^4+(4+6\,\mathrm{size}(2m))m^3}{4},
 $$
 
-where size is binary length. [ShortBudget](GraphCounts/ShortBudget.lean) proves the finite bounds. The leading term in the number of samples falls from $2n^4$ to $n^4/4$. For $n=12$ the two schedules use 51,440 and 21,705 positions respectively, excluding gaps. This is a bound on queries. The older single-tape decoder below uses the original schedule.
+where size is binary length. [ShortBudget](GraphCounts/ShortBudget.lean) proves the finite bounds. The leading term in the number of samples falls from $2n^4$ to $n^4/4$. For $n=12$ the two schedules use 51,440 and 21,705 positions respectively, excluding gaps. This is a bound on queries. [ShortCompleteness](GraphCounts/ShortCompleteness.lean) proves `Short.graph_table`, `Short.counting_table` and `Short.complete` for the shorter schedule on a single tape. The machine lists the prefix through the last block, including gaps. The reply-length bound above includes those gaps.
+
+[ModularBacksolve](GraphCounts/ModularBacksolve.lean) takes finite differences modulo $2^h$ at the new origin. In descending degree order, each difference gives the desired binomial coefficient after subtracting the known contributions of higher degrees. [LiftMachine](GraphCounts/LiftMachine.lean) stores one row of residues, evaluates it at the next block and appends the observed bit to each evaluation. This works even if the final evaluations exceed the modulus. Only the quotient coefficients must fit. The machine needs no exceptional layers tabulated in advance.
 
 For deficit $d$, [LayerValuation](GraphCounts/LayerValuation.lean) bounds each normalized orbit exponent between $d(d+1)/2$ and $d^2+2d$. For a group element moving $u$ vertices, first bound its fixed edges between the number of pairs of fixed vertices and that number plus $u$. Average over the cyclic group, using the mean $d$ of $u$, the inequality $(u-d)^2\ge0$ and the support bound $u\le 2d$. Thus every coefficient has a known zero suffix. [ShortLayer](GraphCounts/ShortLayer.lean) divides it out before interpolation and [ShortSchedule](GraphCounts/ShortSchedule.lean) assigns disjoint blocks to the remaining bits.
 
@@ -706,6 +708,13 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [ShortSchedule](GraphCounts/ShortSchedule.lean) | Place the shorter blocks at distinct, uniformly specified orders. |
 | [ShortDecode](GraphCounts/ShortDecode.lean) | Recover all graph counts from the significant-bit schedule. |
 | [ShortBudget](GraphCounts/ShortBudget.lean) | Compare the two sample counts by explicit polynomial and logarithmic bounds. |
+| [ModularBacksolve](GraphCounts/ModularBacksolve.lean) | Use finite differences and descending substitution modulo the current modulus. |
+| [BacksolveStore](GraphCounts/BacksolveStore.lean) | Serialize a partial row and bound the length at every stage. |
+| [BacksolveMachine](GraphCounts/BacksolveMachine.lean) | Compile modular interpolation for any supplied row of samples. |
+| [LiftMachine](GraphCounts/LiftMachine.lean) | Append the observed bit and reconstruct the next row of coefficient residues. |
+| [ShortParameters](GraphCounts/ShortParameters.lean) | Compute the shorter block boundaries and the selector in polynomial time. |
+| [ShortMachine](GraphCounts/ShortMachine.lean) | Recover the graph count from the shorter schedule with no small-layer table. |
+| [ShortCompleteness](GraphCounts/ShortCompleteness.lean) | Generate the shorter prefix and prove unary MP completeness with the new selector. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
