@@ -112,6 +112,32 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Extremal coefficient windows
+
+[CertifiedRecovery](GraphCounts/CertifiedRecovery.lean) gives a smaller set of queries for the same bit selector as [TriangleGraph](GraphCounts/TriangleGraph.lean). Its executable decoder skips digits supplied in advance. The proof allows gaps anywhere in a column and requires no monotonicity of the endpoints.
+
+For cycle lengths $a_i+1$ let $n_j$ count the indices with $a_i=j$. Put $d=\sum a_i$ and $k=\sum n_j$. Twice the exponent of one summand in the reduced coefficient is
+
+$$
+\sum_{u,v}(\gcd(u+1,v+1)-1)n_u n_v + \sum_{j\text{ odd}}n_j .
+$$
+
+* [PrimeDual](GraphCounts/PrimeDual.lean) certifies trailing zeros by projecting lengths to prime divisors and testing a scaled sum of squares using integers.
+* [PairCeiling](GraphCounts/PairCeiling.lean) proves that one or two lengths suffice to bound the exponent over all lists. The proof uses a Gram representation and a single moment constraint. The certificate includes the linear parity correction.
+* The theorem `Extremal.factorial_recovery` needs both numerical certificates. The sharper `Extremal.certified` also takes an upper bound involving the size of the family of fixed-point-free permutations. These are conditional statements about finite inequalities. The formulas generating the certificates, the family size recurrence, and the asymptotic analysis are outside the Lean proof.
+
+Run `python3 tests/check_extremal.py --verify 44 --decode 24` after building. The script checks all 451,500 nonempty integer partitions through deficit 44, supplies isolated polynomial samples to the Lean decoder, and compares every result through order 24 with direct Burnside enumeration. Unused sample positions are set to one. The interval calculation for the leading constant uses rational arithmetic.
+
+| Target order | Original triangular queries | With the two extrema and family count |
+| ---: | ---: | ---: |
+| 12 | 4,648 | 2,510 |
+| 20 | 25,953 | 14,986 |
+| 24 | 47,754 | 28,376 |
+| 100 | 7,018,849 | 4,586,763 |
+| 200 | 88,387,135 | 59,109,702 |
+
+The last two rows count positions only. The smaller schedule uses the original separated triangular orders. The consecutive layout below was proved for the original windows.
+
 ## Packing the remaining gaps
 
 [DenseRecovery](GraphCounts/DenseRecovery.lean) proves `Compact.Dense.optimum` and `last_used`. There is a single selector on graph orders. With $T(n)$ as defined below, exactly $T(n)$ bits suffice to recover $a(n)$, and the largest queried order is $T(n)+O(1)$. For a fixed cutoff $D\ge 2^{24}$, write $B$ for `Compact.base D` and $C=B-T(D-1)$. For every $n\ge D$ the largest order is exactly $T(n)+C-1$. Every order from $B$ through that last order occurs exactly once.
@@ -941,6 +967,14 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [DenseOrders](GraphCounts/DenseOrders.lean) | Combine all layers into one placement with a fixed finite set of unused orders. |
 | [DenseSelector](GraphCounts/DenseSelector.lean) | Prove bijectivity for independent tables and extract the graph word using a single selector. |
 | [DenseRecovery](GraphCounts/DenseRecovery.lean) | Recover exact graph counts and identify the last queried order beyond the cutoff. |
+| [PrimeProjection](GraphCounts/PrimeProjection.lean) | Project each cycle onto its least prime divisor and keep the forced parity term. |
+| [PrimeDual](GraphCounts/PrimeDual.lean) | Derive divisibility of actual coefficients from integer dual witnesses. |
+| [GcdGram](GraphCounts/GcdGram.lean) | Expand the gcd matrix into totient-weighted squares and support it at a cycle list. |
+| [TwoPoint](GraphCounts/TwoPoint.lean) | Reduce a linear functional under one moment constraint to one or two points. |
+| [PairCeiling](GraphCounts/PairCeiling.lean) | Certify a strict bound on twice the orbit count by finitely many pairs, including parity. |
+| [ExtremalWindow](GraphCounts/ExtremalWindow.lean) | Transfer both certificates to a window for the reduced Burnside coefficient. |
+| [MaskedDecode](GraphCounts/MaskedDecode.lean) | Skip arbitrary known digits in an executable triangular decoder. |
+| [CertifiedRecovery](GraphCounts/CertifiedRecovery.lean) | Recover the exact graph count from the remaining orders with certified windows. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

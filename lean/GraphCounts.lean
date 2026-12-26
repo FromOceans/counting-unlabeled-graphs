@@ -525,3 +525,11 @@ import GraphCounts.DenseStart
 import GraphCounts.DenseOrders
 import GraphCounts.DenseSelector
 import GraphCounts.DenseRecovery
+import GraphCounts.PrimeProjection
+import GraphCounts.PrimeDual
+import GraphCounts.GcdGram
+import GraphCounts.TwoPoint
+import GraphCounts.PairCeiling
+import GraphCounts.ExtremalWindow
+import GraphCounts.MaskedDecode
+import GraphCounts.CertifiedRecovery
