@@ -36,7 +36,13 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
-## Earlier conditional interface
+## One prescribed bit per scaled order
+
+[QuarticDecode](GraphCounts/QuarticDecode.lean) proves `BitLayer.quartic_recovery`. To recover $a(n)$ it suffices to read one prescribed bit of $N!a(N)$ at each required order $N<64(n+2)^2+2(n+1)^4$. [OrderBit](GraphCounts/OrderBit.lean) computes the position from $N$ alone. All unused bits in the Boolean input vector are arbitrary.
+
+At deficit $d>0$ the block begins at $64(d+1)^2+2d^4$. Each of $4d^2+1$ rounds uses $2d+1$ fresh consecutive orders. Evaluate the previous coefficient residues at those orders, append the new bit to each evaluation, and interpolate modulo the next power of two. The proof uses natural-number arithmetic and no field inversion. The decoder is executable. This extension proves correctness and the query bound. The single-tape time theorems above concern full answers.
+
+## Direct conditional reduction
 
 [EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
 
@@ -559,6 +565,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [PairMachine](GraphCounts/PairMachine.lean) | Verify a graph and a preserving permutation uniformly in polynomial time. |
 | [CountingEquivalence](GraphCounts/CountingEquivalence.lean) | Prove both directions of the polynomial-time counting equivalence. |
 | [ScaledComplete](GraphCounts/ScaledComplete.lean) | Prove truth-table completeness of the graph–automorphism pair count. |
+| [Extract](GraphCounts/Extract.lean) |  |
+| [ModularNewton](GraphCounts/ModularNewton.lean) | Interpolate in the binomial basis modulo any positive integer. |
+| [OneBitLift](GraphCounts/OneBitLift.lean) | Lift coefficient residues using fresh orders for each bit. |
+| [QuarticSchedule](GraphCounts/QuarticSchedule.lean) | Assign disjoint sample blocks and bound the coefficients. |
+| [OrderBit](GraphCounts/OrderBit.lean) | Compute the probe position from the order and verify its bit. |
+| [QuarticDecode](GraphCounts/QuarticDecode.lean) | Recover the graph count from one prescribed bit per scaled order. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

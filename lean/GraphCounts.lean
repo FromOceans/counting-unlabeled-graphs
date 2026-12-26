@@ -396,3 +396,8 @@ import GraphCounts.CertificateRead
 import GraphCounts.PairMachine
 import GraphCounts.CountingEquivalence
 import GraphCounts.ScaledComplete
+import GraphCounts.ModularNewton
+import GraphCounts.OneBitLift
+import GraphCounts.QuarticSchedule
+import GraphCounts.OrderBit
+import GraphCounts.QuarticDecode

@@ -7,11 +7,11 @@ open Finset
 
 variable {n d : ℕ}
 
-theorem small_tail (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
-    (hu : n ≤ 64*(d+1)^2 + 2*d) :
+theorem small_tail_wide (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+    (hu : n+1 ≤ 2^(5*(d+1))) :
     (∑ j ∈ range (n-d), weight n (d+1+j)) < 2 ^ cut n d := by
   let b := 5*(d+1)
-  have hb : n+1 ≤ 2^b := width_bound hd hu
+  have hb : n+1 ≤ 2^b := hu
   have hcount : n-d < 2^b := by omega
   have bound (j : ℕ) : weight n (d+1+j) ≤ 2^(cut n d - b) := by
     apply exp_budget (b := b) h (by omega)
@@ -40,9 +40,8 @@ theorem small_tail (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
       Nat.mul_lt_mul_of_pos_right hcount (by positivity)
     _ = _ := by rw [← Nat.pow_add, Nat.add_sub_of_le hm]
 
-theorem digit_fits (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
-    (hu : n ≤ 64*(d+1)^2 + 2*d) : digit n d < 2^n := by
-  have hb := width_bound hd hu
+theorem digit_fits_wide (h : Estimates n) (_hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+    (hu : n+1 ≤ 2^(5*(d+1))) : digit n d < 2^n := by
   have hpos : 0 < n := by nlinarith
   apply lt_of_le_of_lt _ (Nat.pow_lt_pow_right (a := 2) (by decide)
     (show n-1 < n by omega))
@@ -54,8 +53,8 @@ theorem digit_fits (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
   have hbudget : 2*d^2 + 2*d + 5*(d+1)*(2*d) < n := by nlinarith
   omega
 
-theorem read_layer_of_estimates (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
-    (hu : n ≤ 64*(d+1)^2 + 2*d) :
+theorem read_layer_wide (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+    (hu : n+1 ≤ 2^(5*(d+1))) :
     (n.factorial * a n / 2 ^ cut n d) % 2^n = digit n d := by
   have hd' : d ≤ n := by nlinarith
   have hk : n*d ≤ n.choose 2 := by
@@ -77,14 +76,28 @@ theorem read_layer_of_estimates (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^
     unfold cut
     omega
   obtain ⟨z,hz⟩ := hmul
-  have ht := small_tail h hd hn hu
+  have ht := small_tail_wide h hd hn hu
   have hs : n.factorial * a n =
       2^cut n d * (2^n*z + digit n d) +
         ∑ j ∈ range (n-d), weight n (d+1+j) := by
     rw [grouped, show n+1 = (d+1)+(n-d) by omega, sum_range_add, sum_range_succ,
       hz, layer_eq h d, Nat.pow_add, Nat.mul_add (2^cut n d), Nat.mul_assoc]
   rw [hs, Nat.mul_add_div (Nat.two_pow_pos _), Nat.div_eq_of_lt ht, add_zero,
-    Nat.mul_add_mod, Nat.mod_eq_of_lt (digit_fits h hd hn hu)]
+    Nat.mul_add_mod, Nat.mod_eq_of_lt (digit_fits_wide h hd hn hu)]
+
+theorem small_tail (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+    (hu : n ≤ 64*(d+1)^2 + 2*d) :
+    (∑ j ∈ range (n-d), weight n (d+1+j)) < 2 ^ cut n d :=
+  small_tail_wide h hd hn (width_bound hd hu)
+
+theorem digit_fits (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+    (hu : n ≤ 64*(d+1)^2 + 2*d) : digit n d < 2^n :=
+  digit_fits_wide h hd hn (width_bound hd hu)
+
+theorem read_layer_of_estimates (h : Estimates n) (hd : 1 ≤ d) (hn : 64*(d+1)^2 ≤ n)
+    (hu : n ≤ 64*(d+1)^2 + 2*d) :
+    (n.factorial * a n / 2 ^ cut n d) % 2^n = digit n d :=
+  read_layer_wide h hd hn (width_bound hd hu)
 
 end
 end GraphCounts
