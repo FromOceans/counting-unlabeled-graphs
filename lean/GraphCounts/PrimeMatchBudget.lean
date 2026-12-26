@@ -42,13 +42,13 @@ theorem match_budget {n u r W H L : ℕ} (p : 0 < r) (v : 0 < W) (l : 0 < L)
   · change 2*r+4*e+1 ≤ _
     nlinarith
 
-theorem match_dyadic {n u k B j a w : ℕ} {t : Contraction w} {out : Wire w →ₗ[ℚ] ℚ}
+theorem match_dyadic_cuts {n u k B j a w W : ℕ} {t : Contraction w}
     (l : 8 ≤ B) (c : 0 < k) (s : j + k + 13 ≤ a)
     (v : 2^(1+a+gridBits k B) ≤ u) (z : u ≤ n)
     (g : gridLoss k B + a ≤ gridBits k B)
-    (all : ∀ x, 0 < x → x ≤ n → x ∈ leaves t) (nd : (leaves t).Nodup)
-    (rep : ApproxPartitions (n^2/u) n t out) :
-    2^(2^j) ≤ w * (8*2^j*2^gridBits k B+1) := by
+    (all : ∀ x, 0 < x → x ≤ u → x ∈ leaves t)
+    (rep : CutBudget (n^2/u) n u W t) :
+    2^(2^j) ≤ W * (8*2^j*2^gridBits k B+1) := by
   let W := 2^gridBits k B
   have cap : W ≤ u := (Nat.pow_le_pow_right (by decide : 0 < 2) (by omega :
     gridBits k B ≤ 1+a+gridBits k B)).trans v
@@ -73,8 +73,17 @@ theorem match_dyadic {n u k B j a w : ℕ} {t : Contraction w} {out : Wire w →
       (single_le_sum (f := fun j => (dyadicAxes k B j).card)
         (fun _ _ => Nat.zero_le _) (mem_univ i))
   have d : 0 < 9*2^a*axisSum (dyadicAxes k B) := by positivity
-  exact match_tree l (cap.trans z) f (by omega) r (by omega)
-    (lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ m)) h) all nd rep
+  exact match_tree_cuts l cap f (by omega) r (by omega)
+    (lt_of_le_of_lt (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ m)) h) all rep
+
+theorem match_dyadic {n u k B j a w : ℕ} {t : Contraction w} {out : Wire w →ₗ[ℚ] ℚ}
+    (l : 8 ≤ B) (c : 0 < k) (s : j + k + 13 ≤ a)
+    (v : 2^(1+a+gridBits k B) ≤ u) (z : u ≤ n)
+    (g : gridLoss k B + a ≤ gridBits k B)
+    (all : ∀ x, 0 < x → x ≤ n → x ∈ leaves t) (nd : (leaves t).Nodup)
+    (rep : ApproxPartitions (n^2/u) n t out) :
+    2^(2^j) ≤ w * (8*2^j*2^gridBits k B+1) := by
+  exact match_dyadic_cuts l c s v z g (fun i a b => all i a (b.trans z)) (slice_budget nd rep)
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

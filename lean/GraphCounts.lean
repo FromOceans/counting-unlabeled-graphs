@@ -786,3 +786,12 @@ import GraphCounts.PrimeWireScalar
 import GraphCounts.PrimeWireUpper
 import GraphCounts.PrimeWireBudget
 import GraphCounts.PrimeWireSharp
+import GraphCounts.PrimeDirectSum
+import GraphCounts.PrimeShiftScale
+import GraphCounts.PrimeShiftBlock
+import GraphCounts.PrimeShiftSlice
+import GraphCounts.PrimeMaskedCut
+import GraphCounts.PrimeMaskedLower
+import GraphCounts.PrimeTagGate
+import GraphCounts.PrimeTagTree
+import GraphCounts.PrimeMaskedSharp

@@ -287,6 +287,14 @@ $$
 $$
 [PrimeWireTree](GraphCounts/PrimeWireTree.lean) encodes a message by a basis vector, with its rational coefficient carrying the local weight. A bilinear gate reads the two children, evaluates the current cross term and rounds the remaining coordinates for the parent. [PrimeWireUpper](GraphCounts/PrimeWireUpper.lean) adds the scalar leaves and verifies the output using the same `ApproxPartitions` predicate as the lower bound. [PrimeWireBudget](GraphCounts/PrimeWireBudget.lean) bounds the displayed width using the exact algorithm at dyadic parameter $D+4\lambda(D)$.
 
+**Requiring zeros at other weights.** Write $w_0$ for the least width with this additional requirement. [PrimeMaskedSharp](GraphCounts/PrimeMaskedSharp.lean) proves `masked_scale`. For $2^{D+2}\le u\le\min(n,2^{D+3})$ and $\lambda(D)\ge64$, there are $a,b$ such that
+$$
+n\,2^{2^a}\le w_0\le n\,2^{2^b},\qquad
+D\le 2a+\lfloor\sqrt{Dt}\rfloor+44k,\qquad
+2b+\lfloor\sqrt{Dt}\rfloor\le D+102k.
+$$
+[PrimeTagTree](GraphCounts/PrimeTagTree.lean) turns any width $w$ tree into one of width $(n+1)w$ using a truncated convolution of partial weights. Conversely [PrimeShiftSlice](GraphCounts/PrimeShiftSlice.lean) translates a fixed-weight rectangle by padding one side with a short length and the other side with ones. Cross-block weights miss $n$, forcing exact zeros. Each block changes by row and column scalings only. Their ranks add, and the complementary weight classes can reuse the same coordinates after taking the smallest block. This bounds $w_0/n$ on the double logarithm scale. It leaves the precise ratio $w_0/w$ open.
+
 The independent test in [check_width.py](tests/check_width.py) checks rounding and truncation separately on 1,346 inputs including 240 large-multiplicity stress tests.
 
 [PrimeRobust](GraphCounts/PrimeRobust.lean) proves `robust_sharp`. Suppose $2^D\le n$ and $\lambda(D)\ge32$, with $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. There is an integer $a$ with
@@ -1566,6 +1574,15 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeWireUpper](GraphCounts/PrimeWireUpper.lean) | Proves existence of a rational tree at each precision for all graph orders. |
 | [PrimeWireBudget](GraphCounts/PrimeWireBudget.lean) | Absorbs the cost of extra vectors and mass indices into a dyadic shift. |
 | [PrimeWireSharp](GraphCounts/PrimeWireSharp.lean) | Bounds the least attained width from both sides uniformly in graph order. |
+| [PrimeDirectSum](GraphCounts/PrimeDirectSum.lean) | Adds ranks of independent rectangular blocks and factors a matrix through a padded basis. |
+| [PrimeShiftScale](GraphCounts/PrimeShiftScale.lean) | Separates the exact change in the tensor under fixed additions on each side. |
+| [PrimeShiftBlock](GraphCounts/PrimeShiftBlock.lean) | Finds a translated rectangle with a small share of the total rank. |
+| [PrimeShiftSlice](GraphCounts/PrimeShiftSlice.lean) | Reuses coordinates of translated blocks on complementary weights. |
+| [PrimeMaskedCut](GraphCounts/PrimeMaskedCut.lean) | Transfers a cut with exact support to a slice at smaller order. |
+| [PrimeMaskedLower](GraphCounts/PrimeMaskedLower.lean) | Extracts a linear factor in the graph order using disjoint weight translations. |
+| [PrimeTagGate](GraphCounts/PrimeTagGate.lean) | Lifts a bilinear gate to truncated weight convolution. |
+| [PrimeTagTree](GraphCounts/PrimeTagTree.lean) | Imposes the exact support on an arbitrary read-once tree. |
+| [PrimeMaskedSharp](GraphCounts/PrimeMaskedSharp.lean) | Bounds the minimum width after normalization by the graph order. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

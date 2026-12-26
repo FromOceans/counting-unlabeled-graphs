@@ -29,11 +29,11 @@ theorem match_gain {D a : ℕ} (h : 32 ≤ D.size)
   rw [add_mul,one_mul] at c
   omega
 
-theorem tree_precision {D u n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ u) (z : u ≤ n) :
-    ∃ j, D ≤ 2*j+(D*gridScale D).sqrt+43*gridDim D ∧
-      ∀ {w : ℕ} (t : Contraction w) (out : Wire w →ₗ[ℚ] ℚ),
-        (leaves t).Nodup → (∀ x, 0 < x → x ≤ n → x ∈ leaves t) →
-        ApproxPartitions (n^2/u) n t out → 2^(2^j) ≤ w := by
+theorem tree_precision_cuts {D u n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ u) (z : u ≤ n) :
+    ∃ j, D ≤ 2*j+(D*gridScale D).sqrt+43*gridDim D ∧ gridDim D ≤ j ∧
+      ∀ {W w : ℕ} (t : Contraction W),
+        (∀ x, 0 < x → x ≤ u → x ∈ leaves t) →
+        CutBudget (n^2/u) n u w t → 2^(2^j) ≤ w := by
   obtain ⟨a,p,l⟩ := grid_plan_total D h
   have big := match_gain h l
   obtain ⟨f,g⟩ := grid_threshold h
@@ -44,8 +44,8 @@ theorem tree_precision {D u n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ u) (z : u 
     apply (Nat.lt_size_self D).le.trans
     apply Nat.pow_le_pow_right (by decide)
     exact le_trans (show D.size ≤ gridScale D by unfold gridScale; omega) (g.trans c)
-  refine ⟨j,by unfold j k; omega,?_⟩
-  intro w t out nd all rep
+  refine ⟨j,by unfold j k; omega,c,?_⟩
+  intro W w t all rep
   unfold gridPlan at p
   dsimp only at p
   split at p
@@ -56,8 +56,8 @@ theorem tree_precision {D u n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ u) (z : u 
       let B := gridStart D k (gridScale D)
       change 1+a+gridBits k B ≤ D at cap
       have s : j+1+k+13 ≤ a := by unfold j k; omega
-      have e := match_dyadic lo r s ((Nat.pow_le_pow_right (by decide) cap).trans v)
-        z loss all nd rep
+      have e := match_dyadic_cuts lo r s ((Nat.pow_le_pow_right (by decide) cap).trans v)
+        z loss all rep
       have m : 8*2^(j+1)*2^gridBits k B+1 ≤ 2^(2^j) := by
         rw [show (8:ℕ) = 2^3 by decide,← pow_add,← pow_add]
         apply Nat.succ_le_of_lt
@@ -66,6 +66,14 @@ theorem tree_precision {D u n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ u) (z : u 
       rw [pow_succ,mul_two,pow_add] at q
       exact Nat.le_of_mul_le_mul_right q (by positivity)
   · contradiction
+
+theorem tree_precision {D u n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ u) (z : u ≤ n) :
+    ∃ j, D ≤ 2*j+(D*gridScale D).sqrt+43*gridDim D ∧
+      ∀ {w : ℕ} (t : Contraction w) (out : Wire w →ₗ[ℚ] ℚ),
+        (leaves t).Nodup → (∀ x, 0 < x → x ≤ n → x ∈ leaves t) →
+        ApproxPartitions (n^2/u) n t out → 2^(2^j) ≤ w := by
+  obtain ⟨j,a,_,b⟩ := tree_precision_cuts h v z
+  exact ⟨j,a,fun t out nd all rep => b t (fun i y r => all i y (r.trans z)) (slice_budget nd rep)⟩
 
 theorem tree_exponential_error {D n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ n) :
     ∃ j, D ≤ 2*j+(D*gridScale D).sqrt+43*gridDim D ∧
