@@ -57,7 +57,7 @@ def test(S,t,start,rng):
     active = 0
     for block in range(t):
         A = [[comb(N+i,s) for s in S] for i in range(w)]
-        B = (2*runs+1)*(D+1).bit_length()+(N+w).bit_length()
+        B = (runs+1)*D.bit_length()+(N+w).bit_length()
         actual = depths(A,B+1)[-1]
         assert actual <= B
         before = beta
@@ -102,7 +102,7 @@ def run(trials):
     for _ in range(trials):
         D = rng.randrange(1,31)
         S = sorted(rng.sample(range(D+1),rng.randrange(1,min(10,D+2))))
-        blocks += test(S,rng.randrange(1,24),rng.randrange(D,2000),rng)
+        blocks += test(S,rng.randrange(1,24),rng.randrange(D+1,2000),rng)
         cases += 1
     print(f"Verified {cases} rectangles and {blocks} consecutive blocks.")
 

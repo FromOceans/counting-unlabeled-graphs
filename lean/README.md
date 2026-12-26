@@ -1057,6 +1057,17 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [SparseSlow](GraphCounts/SparseSlow.lean) | Bound the potential below using any direction still missing a specified precision. |
 | [SparseDecay](GraphCounts/SparseDecay.lean) | Iterate the contraction and turn it into a finite stopping criterion. |
 | [SparseRectangle](GraphCounts/SparseRectangle.lean) | Apply the criterion to a rectangle and prove its exact number of observations. |
+| [SparseNewton](GraphCounts/SparseNewton.lean) | Prove integral Newton interpolation with a common factor on the first samples. |
+| [SparseRun](GraphCounts/SparseRun.lean) | Evaluate the polynomial of a consecutive run of roots by a falling or rising factorial. |
+| [SparseLoss](GraphCounts/SparseLoss.lean) | Bound the precision loss of each binomial factor in a product. |
+| [SparseIsolate](GraphCounts/SparseIsolate.lean) | Use a product of consecutive root runs to isolate a single coefficient. |
+| [SparseMoments](GraphCounts/SparseMoments.lean) | Invert the weighted binomial moments with a given cover of the other degrees. |
+| [SparseRuns](GraphCounts/SparseRuns.lean) | Decompose finite sets of degrees into consecutive intervals and bound the effect of deletion. |
+| [SparseInverse](GraphCounts/SparseInverse.lean) | Prove the precision bound and rectangle stopping test for arbitrary nonempty degree sets. |
+| [SparseLog](GraphCounts/SparseLog.lean) | Lower-bound the logarithm of the contraction factor by a quadratic. |
+| [SparseCutoff](GraphCounts/SparseCutoff.lean) | Select the exponential weight and eliminate it from the stopping criterion. |
+| [SparseBound](GraphCounts/SparseBound.lean) | Prove the explicit square-root bound for the final position and decode all coefficients. |
+| [SparseGraph](GraphCounts/SparseGraph.lean) | Count selected positions, rule out all later reads and recover a rectangle from graph bits. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

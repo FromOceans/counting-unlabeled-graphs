@@ -575,3 +575,14 @@ import GraphCounts.SparseRecurrence
 import GraphCounts.SparseSlow
 import GraphCounts.SparseDecay
 import GraphCounts.SparseRectangle
+import GraphCounts.SparseNewton
+import GraphCounts.SparseRun
+import GraphCounts.SparseLoss
+import GraphCounts.SparseIsolate
+import GraphCounts.SparseMoments
+import GraphCounts.SparseRuns
+import GraphCounts.SparseInverse
+import GraphCounts.SparseLog
+import GraphCounts.SparseCutoff
+import GraphCounts.SparseBound
+import GraphCounts.SparseGraph
