@@ -427,3 +427,11 @@ import GraphCounts.SplitWitness
 import GraphCounts.MiddleBit
 import GraphCounts.TaggedWitness
 import GraphCounts.ThresholdDecision
+import GraphCounts.WordTracks
+import GraphCounts.TrackLoad
+import GraphCounts.TrackRun
+import GraphCounts.WordTapeEquiv
+import GraphCounts.ExpTapeClock
+import GraphCounts.ExactWitnessLength
+import GraphCounts.TapeDecisionClasses
+import GraphCounts.TapeCollapse

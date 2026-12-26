@@ -14,9 +14,34 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [UniformReduction](GraphCounts/UniformReduction.lean) gives the proof for a single verifier. [SchemeMachine](GraphCounts/SchemeMachine.lean) compiles the filter, and the modules below perform the correction, enumeration and reconstruction. Input length is the graph order. Output is the exact binary count. The lower bound is conditional.
 
-## Exponential time on binary inputs
+## Single-tape exponential-time consequences
 
-[BinaryPadding](GraphCounts/BinaryPadding.lean) defines the deterministic and witness-based classes on binary words in the finite-stack model. The time parameter is $s=2^{|x|}$. Programs receive the word itself and, for verification, a second word of length $q(s)$ for a fixed natural polynomial $q$. The resource bound is polynomial in $s$. The binary classes use this model throughout. An identification with other machine definitions of E and NE would require a separate simulation theorem.
+[TapeCollapse](GraphCounts/TapeCollapse.lean) states the final results in the `WordTape` namespace. The proof uses one semi-infinite tape with one head. Its two input tracks hold a binary string $x$ and, for verification, a binary witness. Blank and zero are distinct. The machine halts with the head at cell zero and the complete answer on the output track. [ExpTapeClock](GraphCounts/ExpTapeClock.lean) gives an explicit clock $2^{d(|x|+1)}$ for a machine-dependent constant $d$. The clock depends only on the first word.
+
+Write $K=2^{c(|x|+1)}$ for a separate fixed constant $c$. Each row specifies a class of functions or languages on binary strings.
+
+| Lean definition | Output or acceptance condition |
+| --- | --- |
+| `FunctionE`, `DecisionE` | Deterministic exact binary output or a single decision bit, with an empty second input |
+| [`CountingE`, `ExistsE`](GraphCounts/ExactWitnessLength.lean) | Count the accepting $K$-bit witnesses or test whether any exists |
+| [`VoteE`](GraphCounts/TapeDecisionClasses.lean) | At least $2^K$ of the $2^{K+1}$ witnesses accept |
+| [`HalfE`](GraphCounts/TapeDecisionClasses.lean) | Bit $K$ of the accepting count for $2K$-bit witnesses is one |
+
+`WordTape.separation_chain` gives the implication chain below. `WordTape.exact_hardness` supplies an explicit hard language in the forward direction, the selected bit of $n!a(n)$ at the order represented by $x$.
+
+$$
+\mathrm{DecisionE}\ne\mathrm{ExistsE}
+\implies \mathrm{DecisionE}\ne\mathrm{VoteE}
+\implies \mathrm{DecisionE}\ne\mathrm{HalfE}
+\iff a\notin\mathrm{FP}_1
+\iff \mathrm{FunctionE}\ne\mathrm{CountingE}.
+$$
+
+[WordTapeEquiv](GraphCounts/WordTapeEquiv.lean) proves both simulations with time bounds. The nondeterministic classes here use deterministic verification with a witness. The proof does not identify witnesses with accepting paths of a separately defined branching machine.
+
+## Padding proof
+
+[BinaryPadding](GraphCounts/BinaryPadding.lean) defines the deterministic and witness-based classes on binary words in the finite-stack model. The time parameter is $s=2^{|x|}$. Programs receive the word itself and, for verification, a second word of length $q(s)$ for a fixed natural polynomial $q$. The resource bound is polynomial in $s$. The simulations above transfer these results to single-tape machines.
 
 [ExponentialCollapse](GraphCounts/ExponentialCollapse.lean) proves `Padding.graph_implies_sharpE` and `Padding.graph_implies_E_eq_NE`. A polynomial-time graph counter gives exact exponential-time counting of all accepting witnesses and implies equality of the deterministic and nondeterministic decision classes. The proof encodes $x$ by the unary length $n$ whose little-endian bits are $x$ followed by a high one. This preserves every bit of $x$, including zeros at the high end. [PaddedCertificate](GraphCounts/PaddedCertificate.lean) uses $q(n+1)$ slots and forces the unused suffix to zero. Each accepting witness has exactly one extension.
 
@@ -636,6 +661,14 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [MiddleBit](GraphCounts/MiddleBit.lean) | Shift a specified bit to exactly half the certificate length. |
 | [TaggedWitness](GraphCounts/TaggedWitness.lean) | Use a final tag to add counts on a common witness space. |
 | [ThresholdDecision](GraphCounts/ThresholdDecision.lean) | Place existential and majority acceptance inside the middle-bit class. |
+| [WordTracks](GraphCounts/WordTracks.lean) | Compile stack programs to a single head with an injective two-track input encoding. |
+| [TrackLoad](GraphCounts/TrackLoad.lean) | Read unequal binary tracks and restore tape order. |
+| [TrackRun](GraphCounts/TrackRun.lean) | Run the head simulation, return to the origin and extract the output. |
+| [WordTapeEquiv](GraphCounts/WordTapeEquiv.lean) | Prove the converse simulation for words, decisions and certificate predicates. |
+| [ExpTapeClock](GraphCounts/ExpTapeClock.lean) | Replace polynomial bounds in the exponential scale by explicit exponential clocks. |
+| [ExactWitnessLength](GraphCounts/ExactWitnessLength.lean) | Normalize the witness length without changing the count. |
+| [TapeDecisionClasses](GraphCounts/TapeDecisionClasses.lean) | Put the majority and middle-bit tests on one tape with fixed witness lengths. |
+| [TapeCollapse](GraphCounts/TapeCollapse.lean) | State the hardness equivalences and implications entirely on single-tape machines. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
