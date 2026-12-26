@@ -293,6 +293,14 @@ D\le 2r+\lfloor\sqrt{Dt}\rfloor+41k,\qquad
 $$
 A pointwise factor $2^{2^b}$ still forces $(n+1)w\ge 2^{2^r}$. In the code argument the separation can use the actual lower endpoints of the prime intervals. The product loses only one bit per remaining coordinate compared to the product of upper endpoints. Counting the primes would lose the density factor on every axis.
 
+### Approximating the terms by sums of products
+
+For all sufficiently large integers $u$ and every $n\ge u$, [PrimeProductScale](GraphCounts/PrimeProductScale.lean) gives an explicit nonnegative rational sum of at most $2^{C\lfloor\sqrt u\rfloor}$ products of single-variable functions. On every partition of $n$ it is within a factor $2^{\lfloor n^2/u\rfloor}$ of the Burnside term. There is no requirement off this slice.
+
+Write $x_d$ for the count of multiples of $d$. Then $\sum_d\varphi(d)x_d=n$ and twice the orbit exponent is $\sum_d\varphi(d)x_d^2$ minus the number of odd cycles. Put $q=\lfloor n/u\rfloor$. Use the tangent at $qz_d$ for each square, with one product for each nonnegative vector $z$ of totient weight at most $n/q$. The choice $z_d=\lfloor x_d/q\rfloor$ loses at most $qn/2$ bits. [PrimeAffineProduct](GraphCounts/PrimeAffineProduct.lean) gives the integer slopes and rational coefficients.
+
+For the number of terms, [PrimePhiAverage](GraphCounts/PrimePhiAverage.lean) bounds the mean of $(d/\varphi(d))^2$ by $\exp(6)$. With partial summation this reduces the logarithm of the generating function to bounding a sum of $\log(1+2(k/d)^2)$. Majorize each summand by twice the difference between $\log(1+4k/d)$ and its shift by $4k$. The remaining sum is bounded by twice the logarithm of a central binomial coefficient. The finite test covers 1,106 partition and step-size pairs through order 10 with integer arithmetic.
+
 ### Crossing paths with varying prime factors
 
 [PrimeTraffic](GraphCounts/PrimeTraffic.lean) proves `rank_from_paths`. At a cut $P,J$, take weighted paths from $P$ to $J$ of $L$ steps. Each left-to-right crossing replaces $at$ by $bt$, with both lengths at most $W$ and coprime to six. The multipliers are primes not dividing $t$ and $t$ has at most $q/4$ distinct prime factors. Let $B$ bound the mass at any one length at any one time. For $q\ge2$, $n\ge24$, $8mW\le n$ and a menu containing $1,2,3$, rank is at least $2^m$ if
@@ -1480,6 +1488,17 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeCodeMinor](GraphCounts/PrimeCodeMinor.lean) | Use a separated code to withstand larger errors in a paired minor. |
 | [PrimeLargeError](GraphCounts/PrimeLargeError.lean) | Use the actual lower endpoints of prime intervals in the separation bound. |
 | [PrimeErrorScale](GraphCounts/PrimeErrorScale.lean) | A simultaneous bound on pointwise approximation error and required tree width. |
+| [PrimeQuantize](GraphCounts/PrimeQuantize.lean) | An exact totient budget and the rounded vector of divisor counts. |
+| [PrimeAffine](GraphCounts/PrimeAffine.lean) | Integer tangent slopes for the orbit exponent. |
+| [PrimeAffineSum](GraphCounts/PrimeAffineSum.lean) | Bound the multiplicative error of the full sum of tangents. |
+| [PrimeAffineProduct](GraphCounts/PrimeAffineProduct.lean) | A nonnegative rational product formula with an explicit error certificate. |
+| [PrimePhiMass](GraphCounts/PrimePhiMass.lean) | Euler product estimate for the squared inverse totient ratio. |
+| [PrimePhiAverage](GraphCounts/PrimePhiAverage.lean) | A uniform mean square bound for the inverse totient ratio. |
+| [PrimeLogSlide](GraphCounts/PrimeLogSlide.lean) | A shifted logarithmic sum telescopes to a binomial coefficient. |
+| [PrimeLogWeight](GraphCounts/PrimeLogWeight.lean) | Apply partial summation to a decreasing weight. |
+| [PrimeLogPhi](GraphCounts/PrimeLogPhi.lean) | Replace part sizes by totients in the entropy estimate. |
+| [PrimePhiEntropy](GraphCounts/PrimePhiEntropy.lean) | Bound the number of admissible tangent vectors. |
+| [PrimeProductScale](GraphCounts/PrimeProductScale.lean) | The uniform square-root exponent for the product upper bound. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

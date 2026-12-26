@@ -737,3 +737,14 @@ import GraphCounts.PrimeCodeGap
 import GraphCounts.PrimeCodeMinor
 import GraphCounts.PrimeLargeError
 import GraphCounts.PrimeErrorScale
+import GraphCounts.PrimeQuantize
+import GraphCounts.PrimeAffine
+import GraphCounts.PrimeAffineSum
+import GraphCounts.PrimeAffineProduct
+import GraphCounts.PrimePhiMass
+import GraphCounts.PrimePhiAverage
+import GraphCounts.PrimeLogSlide
+import GraphCounts.PrimeLogWeight
+import GraphCounts.PrimeLogPhi
+import GraphCounts.PrimePhiEntropy
+import GraphCounts.PrimeProductScale

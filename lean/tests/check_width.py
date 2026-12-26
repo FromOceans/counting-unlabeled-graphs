@@ -244,6 +244,39 @@ def parity_code():
     return len(cube),len(code)
 
 
+def test_products(top):
+    checks = terms = 0
+    for n in range(1,top+1):
+        axis = range(1,n+1)
+        phi = {d:sum(gcd(i,d)==1 for i in range(1,d+1)) for d in axis}
+
+        def vectors(d,cap):
+            if d>n:
+                yield ()
+                return
+            for z in range(cap//phi[d]+1):
+                for tail in vectors(d+1,cap-phi[d]*z):
+                    yield (z,)+tail
+
+        for q in range(1,n+1):
+            table = []
+            for z in vectors(1,n//q):
+                cost = sum(phi[d]*(q*z[d-1])**2 for d in axis)//2
+                slopes = [sum(phi[d]*q*z[d-1] for d in axis if i%d==0) for i in axis]
+                table.append((cost,slopes))
+            terms += len(table)
+            shift = max(c for c,_ in table)
+            error = max(n*q//2,(len(table)-1).bit_length()+(n+1)//2)
+            for cycles in partitions(n):
+                checks += 1
+                central = prod(i**r*factorial(r) for i,r in Counter(cycles).items())
+                exact = (weight(cycles)*central//factorial(n))<<shift
+                estimate = sum(1<<(shift-c+sum(s[i-1] for i in cycles)) for c,s in table)
+                assert exact <= estimate<<error
+                assert estimate <= exact<<error
+    return checks,terms
+
+
 def check(n):
     blocks = rows = pairs = 0
     for p in range(5,n+1):
@@ -294,3 +327,4 @@ if __name__ == "__main__":
     print("Variable multiplier minors with short padding:",check_variable_pairs())
     print("Distorted minor dimension and nonzero off-diagonals:",*check_distortion())
     print("Parity words and separated subfamily:",*parity_code())
+    print("Partitions with step sizes and tangent terms:",*test_products(10))
