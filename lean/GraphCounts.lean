@@ -829,3 +829,11 @@ import GraphCounts.PrimeMomentTrace
 import GraphCounts.PrimePowerForm
 import GraphCounts.PrimePowerMatrix
 import GraphCounts.PrimePowerSharp
+import GraphCounts.PrimeFlipAverage
+import GraphCounts.PrimeFlipMass
+import GraphCounts.PrimeFlipCube
+import GraphCounts.PrimeConstantError
+import GraphCounts.PrimeNeighborWeights
+import GraphCounts.PrimeNeighborSum
+import GraphCounts.PrimeNeighborPeak
+import GraphCounts.PrimeLinearStability
