@@ -112,32 +112,67 @@ def tapered_samples(n):
     return data.decode("ascii"), used
 
 
+def triangle_samples(n, packed):
+    """One distinct order for each free bit in the column windows."""
+    def base(d):
+        return 64*(d+1)**2 + 3*d**4
+    data = bytearray() if packed else bytearray(b"1") * base(n+1)
+    seen = set()
+    for d in range(1, n+1):
+        row = coefficients(d)
+        step = 1 << (2*d).bit_length()
+        first = (base(d)//step + 1)*step
+        for k in range(1, d+1):
+            low = k + comb(max(2*k-d, 0), 2)
+            high = d+1 + d.bit_length()*(d+k) + ((d+4)//2)*k
+            for h in range(low, high):
+                order = first + h*step + d+k
+                if order in seen or not base(d) <= order < base(d+1):
+                    raise ArithmeticError("Invalid triangular schedule")
+                seen.add(order)
+                value = sum(c * comb(order, i) for i, c in enumerate(row) if c)
+                digit = 48 + ((value >> (comb(d+1, 2)+h)) & 1)
+                if packed:
+                    data.append(digit)
+                else:
+                    data[order] = digit
+    return data.decode("ascii"), len(seen)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, nargs="?", default=6, help="largest order to check")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--packed", action="store_true", help="send only the required triangular replies")
+    mode.add_argument("--triangle", action="store_true", help="match the independent-column lower bound")
     mode.add_argument("--taper", action="store_true", help="retire columns at their precision bound")
     mode.add_argument("--factored", action="store_true", help="use the degree-reduced schedule")
     mode.add_argument("--short", action="store_true", help="use the shorter significant-bit schedule")
     args = parser.parse_args()
     if args.n < 0:
         parser.error("The order must be nonnegative")
-    bits, used = (tapered_samples(args.n) if args.taper
-                  else samples(args.n, args.short, args.factored))
     module = "ShortDecode" if args.short else "QuarticDecode"
     namespace = "GraphCounts.BitLayer.Short" if args.short else "GraphCounts.BitLayer"
-    if args.taper:
+    if args.triangle or args.packed:
+        bits, used = triangle_samples(args.n, args.packed)
+        module = "TrianglePacking" if args.packed else "TriangleGraph"
+        namespace = "GraphCounts.BitLayer.Triangle"
+    elif args.taper:
+        bits, used = tapered_samples(args.n)
         module = "TaperDecode"
         namespace = "GraphCounts.BitLayer.Taper"
-    elif args.factored:
-        module = "FactoredDecode"
-        namespace = "GraphCounts.BitLayer.Factored"
+    else:
+        bits, used = samples(args.n, args.short, args.factored)
+        if args.factored:
+            module = "FactoredDecode"
+            namespace = "GraphCounts.BitLayer.Factored"
+    decoder = "fromAnswers" if args.packed else "fromPrefix"
     expected = [count(i) for i in range(args.n + 1)]
     source = f"""import GraphCounts.{module}
 
-def sampleBits := ("{bits}".toList.map (fun c => c == '1')).toArray
-def trial (n : Nat) := {namespace}.fromPrefix n (fun i => sampleBits[i.val]?.getD false)
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
+  let samples ← IO.FS.readBinFile args.head!
+  let trial := fun (n : Nat) => {namespace}.{decoder} n (fun i => samples[i.val]? == some 49)
   let actual := (List.range {args.n + 1}).map trial
   let expected : List Nat := {expected}
   if actual != expected then
@@ -147,7 +182,9 @@ def main : IO Unit := do
     with TemporaryDirectory() as directory:
         path = Path(directory) / "RunDecoder.lean"
         path.write_text(source, encoding="utf-8")
-        run(["lake", "env", "lean", "--run", str(path)], check=True, cwd=ROOT)
+        replies = Path(directory) / "samples.txt"
+        replies.write_bytes(bits.encode("ascii"))
+        run(["lake", "env", "lean", "--run", str(path), str(replies)], check=True, cwd=ROOT)
 
 
 if __name__ == "__main__":

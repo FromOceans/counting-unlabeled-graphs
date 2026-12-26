@@ -112,6 +112,32 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Exactly one query per free coefficient bit
+
+[TriangleCompleteness](GraphCounts/TriangleCompleteness.lean) proves `Triangle.graph_table`, `Triangle.counting_table` and `Triangle.complete`. The machine lists distinct graph orders in a prescribed order and receives one bit of $N!a(N)$ per listed order. It makes no queries in the gaps. The selected bit depends only on $N$. The oracle language is complete for the formal unary MP class under these truth-table reductions.
+
+For $1\le d\le n$, divide the normalized layer $P_d$ by $2^{\binom{d+1}{2}}$. Let $c_k$ be its coefficient at support $d+k$, for $1\le k\le d$. Write $\lambda(d)$ for binary length. The following two constraints define the **independent-column model**.
+
+$$
+ 2^{Z_k}\mid c_k,\quad 0\le c_k<2^{H_k},\qquad
+ Z_k=k+\binom{\max(2k-d,0)}2,\quad
+ H_k=d+1+(d+k)\lambda(d)+k\lfloor(d+4)/2\rfloor .
+$$
+
+Here $Z_k,H_k$ depend on $d$. [WindowInformation](GraphCounts/WindowInformation.lean) proves that the graph coefficients meet both constraints. If the columns may vary independently, the number of possible tables is $2^{T(n)}$, where
+
+$$
+ T(n)=\sum_{d=1}^n\sum_{k=1}^d(H_k-Z_k)=n^4/24+O(n^3\log(n+2)).
+$$
+
+Consequently any exact protocol that recovers every allowed table must use at least $T(n)$ binary replies in the worst case. [TriangleOptimal](GraphCounts/TriangleOptimal.lean) proves injectivity of the observation map at equality. The lower bound applies to full reconstruction in this enlarged model. It does not prove a query or running-time lower bound for computing $a(n)$ alone.
+
+**The triangular construction.** Take the least power of two $L>2d$. To recover digit $h$ of $c_k$, choose a fresh order $N\equiv d+k\pmod L$. By [PascalParity](GraphCounts/PascalParity.lean), $\binom N{d+k}$ is odd and $\binom N{d+j}$ is even for $k<j\le d$. At plane $h$, process the columns in increasing order. Subtracting the contribution of all known digits leaves only $2^h$ times the desired digit modulo $2^{h+1}$. The bit at position $\binom N2-Nd+\binom{d+1}2+h$ of the scaled count, XOR the predicted bit, gives this digit. The [decoding proof](GraphCounts/TriangleDecode.lean) covers arbitrary allowed columns.
+
+[TriangleRanks](GraphCounts/TriangleRanks.lean) proves that ordinals $0,\ldots,T(n)-1$ enumerate the probes without repetitions. [TrianglePacking](GraphCounts/TrianglePacking.lean) decodes this dense word. [TriangleBudget](GraphCounts/TriangleBudget.lean) bounds the query count. Compared with the consecutive schedule below, the triangular schedule uses fewer answers at the expense of larger orders. At $n=12$ it uses 5,920 bits and at $n=20$ it uses 31,870. Each order is less than $64(n+2)^2+3(n+1)^4$.
+
+After building, run `python3 tests/check_decoder.py --packed 20` for the dense decoder or `python3 tests/check_decoder.py --triangle 12` for the version indexed by physical order. Both tests generate the observed bits from the isolated layer formula and compare with independent Burnside sums at the target orders.
+
 ## Retiring coefficients at their individual precision bounds
 
 The [shrinking schedule](GraphCounts/TaperCompleteness.lean) gives a uniform polynomial-time reduction from $a(n)$ to one prescribed bit of $N!a(N)$ at each order $N$. The position depends only on $N$. Its bit language is complete for the formal unary MP class under single-tape truth-table reductions. These are scaled counts. A bit of the unscaled integer $a(N)$ would be a different oracle.
@@ -828,6 +854,20 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [SwapWindow](GraphCounts/SwapWindow.lean) | Prove that all columns beyond the active interval have zero next bit. |
 | [SwapSavings](GraphCounts/SwapSavings.lean) | Sum the saved passes by columns and bound their total. |
 | [SwapBudget](GraphCounts/SwapBudget.lean) | Prove the leading sample term n⁴/24 and a finite two-sided error bound. |
+| [PascalParity](GraphCounts/PascalParity.lean) | Prove a triangular Pascal matrix identity modulo two at regularly spaced orders. |
+| [WindowInformation](GraphCounts/WindowInformation.lean) | Count the possible coefficient tables under independent magnitude and divisibility constraints. |
+| [TriangleSchedule](GraphCounts/TriangleSchedule.lean) | Choose distinct polynomially bounded orders by residue class. |
+| [TriangleDecode](GraphCounts/TriangleDecode.lean) | Recover all admissible coefficients one bit at a time in increasing support order. |
+| [TriangleOptimal](GraphCounts/TriangleOptimal.lean) | Match the exact information bound for the independent-column model. |
+| [TriangleGraph](GraphCounts/TriangleGraph.lean) | Read the triangular observations from scaled graph counts and decode the graph sequence. |
+| [TriangleBudget](GraphCounts/TriangleBudget.lean) | Compare the number of free bits with the count for consecutive samples. |
+| [TriangleParameters](GraphCounts/TriangleParameters.lean) | Generate each triangular order and its prescribed bit position uniformly. |
+| [TriangleRanks](GraphCounts/TriangleRanks.lean) | Prove that ticket numbers and physical probes correspond bijectively. |
+| [TrianglePacking](GraphCounts/TrianglePacking.lean) | Compute both directions of the numbering and decode the dense answer word. |
+| [TriangleState](GraphCounts/TriangleState.lean) | Store partial rows with one extra bit in columns already processed. |
+| [TriangleLoops](GraphCounts/TriangleLoops.lean) | Verify the cost of both triangular reconstruction loops. |
+| [TriangleMachine](GraphCounts/TriangleMachine.lean) | Recover the original graph count from the densely packed observations. |
+| [TriangleCompleteness](GraphCounts/TriangleCompleteness.lean) | List only the required queries and prove unary MP completeness on a single tape. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
