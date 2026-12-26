@@ -389,3 +389,9 @@ import GraphCounts.AnswerLookup
 import GraphCounts.PrefixContext
 import GraphCounts.AnswerTape
 import GraphCounts.TruthTable
+import GraphCounts.CheckWitness
+import GraphCounts.WitnessMatrix
+import GraphCounts.WitnessValidity
+import GraphCounts.CertificateRead
+import GraphCounts.PairMachine
+import GraphCounts.CountingEquivalence

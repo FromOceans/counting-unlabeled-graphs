@@ -26,7 +26,13 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [BandMachine](GraphCounts/BandMachine.lean) matches the precise pair chosen by the ordered prime-band search, including the fallback on a failed search. [CorrectionMachine](GraphCounts/CorrectionMachine.lean) proves `correction_large`. Auxiliary groups use products of prime prefixes. For a relation with schema $S$ and domain size $m$, the product of all row codes is the product of the coordinate bands raised to $m^{|S|-1}$, with natural subtraction. This includes the empty schema.
 
-## Earlier conditional interface
+## Converse and equivalence
+
+[CountingEquivalence](GraphCounts/CountingEquivalence.lean) proves `graph_iff_unary_counting`. Exact graph counting is polynomial time if and only if every function in `UnaryCounting` is polynomial time. Equivalently, `graph_hard_iff` states that superpolynomial hardness of graph counting is equivalent to the existence of a hard unary counting function.
+
+[PairMachine](GraphCounts/PairMachine.lean) proves `PairCert.scaled_counting` for $n!a(n)$. The witness has exactly $2n^2$ bits. They encode a permutation matrix and a symmetric adjacency matrix with zero diagonal. The check requires a total relation preserving equality in both directions, which makes it a permutation. It must also preserve the adjacency relation. [WitnessValidity](GraphCounts/WitnessValidity.lean) gives the bijection, including the empty graph. The final transducer divides by $n!$. This argument leaves membership of $a(n)$ itself in the unary counting class undecided.
+
+## Direct conditional reduction
 
 [EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
 
@@ -542,6 +548,12 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [PrefixContext](GraphCounts/PrefixContext.lean) | Supply precisely the prefix of answers required by the verifier. |
 | [AnswerTape](GraphCounts/AnswerTape.lean) | Implement the postprocessor on two tracks of one tape with a fixed cell encoding. |
 | [TruthTable](GraphCounts/TruthTable.lean) | Prove the uniform polynomial-time nonadaptive counting reduction. |
+| [CheckWitness](GraphCounts/CheckWitness.lean) | Compile a bounded certificate test to a verifier preserving each witness. |
+| [WitnessMatrix](GraphCounts/WitnessMatrix.lean) | Encode a graph and a preserving permutation by two Boolean matrices. |
+| [WitnessValidity](GraphCounts/WitnessValidity.lean) | Characterize the valid matrices and count their encodings. |
+| [CertificateRead](GraphCounts/CertificateRead.lean) | Read a certificate by sequential scans and quantify over vertices. |
+| [PairMachine](GraphCounts/PairMachine.lean) | Verify a graph and a preserving permutation uniformly in polynomial time. |
+| [CountingEquivalence](GraphCounts/CountingEquivalence.lean) | Prove both directions of the polynomial-time counting equivalence. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
