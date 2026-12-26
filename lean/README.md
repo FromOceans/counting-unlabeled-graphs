@@ -278,7 +278,9 @@ Any read-once rational binary contraction tree that approximates each valid part
 
 If $at$ and $bt$ are separated, the shorter length $t$ is opposite at least one of them. Choose a common orientation and replace the other length by copies of $t$ of the same total weight. This restores the missing prime in the distance estimate. Work inside a single original weight class so that every matrix entry is a legal partition, even when $n$ is arbitrarily large compared with $u$.
 
-The independent tree test in [check_width.py](tests/check_width.py) also exercises a proposed upper bound at variable precision. It groups words by prime prefixes and rounds counts of multiples at different resolutions on opposite sides of a split. It checks the separate rounding and truncation errors on 1,346 inputs including 240 large-multiplicity stress tests. The test alone does not prove an upper bound.
+[PrimeRoundPlan](GraphCounts/PrimeRoundPlan.lean) proves `approximation_exists` for every $1\le u\le n$. One binary hierarchy works simultaneously for every partition of $n$. For $S=2u$ the retained lengths have height at most $\lambda(S)(\lambda(S)+1)$, counting vertices. Larger lengths retain their within-length factors. The exponent loss from rounding plus omitted cross terms is at most $3n^2/(8u)$ by [PrimeRoundTotal](GraphCounts/PrimeRoundTotal.lean). This proves the accuracy of the recursion. A width bound also needs a bound on all messages and an implementation by bilinear gates.
+
+The independent test in [check_width.py](tests/check_width.py) checks rounding and truncation separately on 1,346 inputs including 240 large-multiplicity stress tests.
 
 [PrimeRobust](GraphCounts/PrimeRobust.lean) proves `robust_sharp`. Suppose $2^D\le n$ and $\lambda(D)\ge32$, with $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. There is an integer $a$ with
 $$
@@ -1536,6 +1538,16 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeMatchTree](GraphCounts/PrimeMatchTree.lean) | Apply the unequal repetition argument at a balanced subtree. |
 | [PrimeMatchBudget](GraphCounts/PrimeMatchBudget.lean) | Choose the two replication counts as functions of n and precision u. |
 | [PrimeMatchSharp](GraphCounts/PrimeMatchSharp.lean) | Tree width at every precision through exponential distortion at order n. |
+| [PrimeRoundTree](GraphCounts/PrimeRoundTree.lean) | Bounds the loss from recursively rounding counts of divisible lengths. |
+| [PrimeRoundSplit](GraphCounts/PrimeRoundSplit.lean) | Projects both sides of a prime split onto their common smooth divisors. |
+| [PrimeRoundCharge](GraphCounts/PrimeRoundCharge.lean) | Proves the mass inequalities and exact cross exponent for the two projections. |
+| [PrimeRoundCross](GraphCounts/PrimeRoundCross.lean) | Bounds the error at one binary split with asymmetric rounding steps. |
+| [PrimeRoundEnergy](GraphCounts/PrimeRoundEnergy.lean) | Sums errors once per pair of leaves by induction on the hierarchy. |
+| [PrimeRoundTotal](GraphCounts/PrimeRoundTotal.lean) | Combines omission of large cross terms with the rounding bound. |
+| [PrimeRoundValue](GraphCounts/PrimeRoundValue.lean) | Converts the integer error bound to a pointwise multiplicative guarantee. |
+| [PrimeSplitBuild](GraphCounts/PrimeSplitBuild.lean) | Splices two nonempty sets of lengths at a prime threshold. |
+| [PrimeSplitHeight](GraphCounts/PrimeSplitHeight.lean) | Bounds the height by binary search on each successive prime. |
+| [PrimeRoundPlan](GraphCounts/PrimeRoundPlan.lean) | Constructs one hierarchy for all partitions and proves approximation_exists. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
