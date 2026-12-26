@@ -813,3 +813,10 @@ import GraphCounts.PrimeBorderUpper
 import GraphCounts.PrimeBorderRank
 import GraphCounts.PrimeSwapValue
 import GraphCounts.PrimeBorderPositive
+import GraphCounts.PrimePencil
+import GraphCounts.PrimePencilError
+import GraphCounts.PrimePencilTrace
+import GraphCounts.PrimePencilIterate
+import GraphCounts.PrimePencilCost
+import GraphCounts.PrimeFourSlices
+import GraphCounts.PrimeCancellation

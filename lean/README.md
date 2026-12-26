@@ -348,6 +348,10 @@ Reserve length one. A group of lengths with $b$ distinct attainable positive wei
 
 [PrimeBorderPositive](GraphCounts/PrimeBorderPositive.lean) proves `positive_stable`. If $0\le\varepsilon<1/p(n)$, nonnegative products still require $p(n)$ terms. Exchanging one differing multiplicity between two partitions creates two illegal weights and preserves the product of the two evaluations of each summand. No single nonnegative summand can exceed $\varepsilon$ on both partitions.
 
+**Cancellation at the minimum.** [PrimeCancellation](GraphCounts/PrimeCancellation.lean) proves that for $n\ge8$, $0<16n^3\varepsilon\le1$, any such expansion with $n$ signed terms has an input consisting of $n\bmod 8$ ones where the absolute output is at most $\varepsilon$, yet the sum of absolute contributions is at least
+$$\frac{1}{2(6n^3\varepsilon)^{\lfloor n/8\rfloor}}.$$
+Varying the multiplicity of four produces two matrices close to the identity and a shift. Their ratio diagonalizes in the given product basis. Its squared trace moment controls the eigenvalues, while its iterates still move the first column almost intact. The conclusion concerns cancellation inside this representation. It gives no running-time bound for scalar counting.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1621,6 +1625,13 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeBorderRank](GraphCounts/PrimeBorderRank.lean) | Proves that exactly n signed products suffice at each sufficiently small positive tolerance. |
 | [PrimeSwapValue](GraphCounts/PrimeSwapValue.lean) | Exchanges a single coordinate to make two illegal assignments without changing the product of their local values. |
 | [PrimeBorderPositive](GraphCounts/PrimeBorderPositive.lean) | Shows that near-zero errors preserve the nonnegative partition lower bound. |
+| [PrimePencil](GraphCounts/PrimePencil.lean) | Uses two slices of a minimal product expansion to produce a diagonalizable ratio. |
+| [PrimePencilError](GraphCounts/PrimePencilError.lean) | Controls the ratio of a perturbed shift and a perturbed identity entrywise. |
+| [PrimePencilTrace](GraphCounts/PrimePencilTrace.lean) | Bounds every real diagonal parameter via the trace of the square. |
+| [PrimePencilIterate](GraphCounts/PrimePencilIterate.lean) | Tracks a column under successive approximate shifts. |
+| [PrimePencilCost](GraphCounts/PrimePencilCost.lean) | Bounds absolute term contributions at a specified entry of the first slice. |
+| [PrimeFourSlices](GraphCounts/PrimeFourSlices.lean) | Reserves lengths one and four and constructs the identity and shift slices. |
+| [PrimeCancellation](GraphCounts/PrimeCancellation.lean) | Proves unavoidable cancellation for any minimal signed weight approximation. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
