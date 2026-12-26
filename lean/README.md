@@ -180,6 +180,15 @@ where $h_t$ is the multiplicity of $t$. At the cut just after the $p$ block, use
 
 Run `python3 -B tests/check_width.py 90` to check distinct clipped rows, a projection identity for each pair of lengths, and the corresponding square submatrices of the cycle tensor. For each total weight $b$, pair rows $pt$ with columns $t$ padded by $n-(p+1)b$ fixed points. Different weights give zero off-block entries. Full rank modulo 1000000007 certifies rational nonsingularity of the tested blocks. The test through order 90 checks 3,764 blocks and 16,564 rows.
 
+### A partition bound for the upper estimate
+
+Write $A_p^+(n)$ for the number of multisets of positive integers with prime factors at most $p$ and total sum at most $n/p$. Let $A^+(n)$ be the maximum over integers $1\le p\le n+4$. [PrimeUpper](GraphCounts/PrimeUpper.lean) proves the cache and call bounds above with
+$$
+W''=A^+(n) (n+2)^{\lfloor n/(X+1)\rfloor}
+(n+1)^{(1+2\,\mathrm{bitlength}(n+4))D_2(X)+5}.
+$$
+[PrimeProject](GraphCounts/PrimeProject.lean) replaces the first histogram by a partition. At a cut starting with prime $p$, delete the first factor of each short processed length and then every factor above $p$. The deletions after the first do not change gcds with future lengths above four. Each remaining product $t$ has consumed at least $pt$ points. The smaller tables still handle ties. This bound leaves $X$ free and uses it only in the error factor.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -1225,6 +1234,9 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeThreshold](GraphCounts/PrimeThreshold.lean) | At a prime boundary the smaller prime factors remain available for queries. |
 | [PrimeWitness](GraphCounts/PrimeWitness.lean) | The reserved weight prevents clipping from identifying two smooth partitions. |
 | [PrimeLower](GraphCounts/PrimeLower.lean) | A lower bound for the actual cache size and call count at every prime at least five. |
+| [PrimeProject](GraphCounts/PrimeProject.lean) | Discarding primes above the cut preserves the interaction and respects the weight budget. |
+| [PrimeProfile](GraphCounts/PrimeProfile.lean) | A single smooth partition and the smaller tables determine the suffix answers. |
+| [PrimeUpper](GraphCounts/PrimeUpper.lean) | Finite upper bounds for the executable cache and calls in terms of smooth partitions. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -647,3 +647,6 @@ import GraphCounts.PrimeSeparate
 import GraphCounts.PrimeThreshold
 import GraphCounts.PrimeWitness
 import GraphCounts.PrimeLower
+import GraphCounts.PrimeProject
+import GraphCounts.PrimeProfile
+import GraphCounts.PrimeUpper

@@ -66,8 +66,8 @@ theorem tie_heads (h : left (p::q) H) :
     | nil => exact Nat.zero_le _
     | cons y u => exact (List.pairwise_cons.mp z.2).1 y (by simp)
 
-theorem root_tie (a : left (p::q) H) (b : left (p::q) J) (g : Valid (p::v))
-    (f : tails H = tails J)
+theorem root_tie_read (a : left (p::q) H) (b : left (p::q) J) (g : Valid (p::v))
+    (f : read (p::v) (tails H) = read (p::v) (tails J))
     (y : tails (starts p (ties p H)) = tails (starts p (ties p J)))
     (t : query v (ties p H) = query v (ties p J)) :
     query (p::v) H = query (p::v) J := by
@@ -78,5 +78,12 @@ theorem root_tie (a : left (p::q) H) (b : left (p::q) J) (g : Valid (p::v))
   rw [f,read_split p (p::v) J] at r
   rw [tie_query a g,tie_query b g,t]
   omega
+
+theorem root_tie (a : left (p::q) H) (b : left (p::q) J) (g : Valid (p::v))
+    (f : tails H = tails J)
+    (y : tails (starts p (ties p H)) = tails (starts p (ties p J)))
+    (t : query v (ties p H) = query v (ties p J)) :
+    query (p::v) H = query (p::v) J := by
+  exact root_tie_read a b g (congrArg (read (p::v)) f) y t
 
 end GraphCounts.BitLayer.OnePass.Cut
