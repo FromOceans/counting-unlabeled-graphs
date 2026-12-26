@@ -9,7 +9,7 @@ def restored (o : ℕ → ℕ) (d : ℕ) :=
   liftRows (2*d) (origin d) (fun h j => o (order d h j)) (height d)
 
 def rowValue (o : ℕ → ℕ) (n d : ℕ) :=
-  if d = 0 then 1 else fastEval (cacheRow (2*d+1) (restored o d)) (2*d) n
+  if d = 0 then 1 else shortEval (atIdx (restored o d)) (2*d) n
 
 def decode (o : ℕ → ℕ) (n : ℕ) :=
   (∑ d ∈ range (n+1), rowValue o n d * 2^(n.choose 2) / 2^(n*d)) / n.factorial
@@ -22,7 +22,7 @@ theorem required_lt {n N : ℕ} (a : required n N) : N < base (n+1) := by
 
 theorem restored_ok {o : ℕ → ℕ} {n d : ℕ} (h : ∀ N, required n N → o N = probe N)
     (hd : 1 ≤ d) (a : d ≤ n) (i : ℕ) (b : i ≤ 2*d) :
-    restored o d i = coeff d i := by
+    atIdx (restored o d) i = coeff d i := by
   refine lift_exact ?_ (coeff_bound hd) _ b
   intro r u j v
   exact (h _ ⟨d,r,j,hd,a,u,v,rfl⟩).trans (probe_eq hd u v)
@@ -36,10 +36,10 @@ theorem row_ok {o : ℕ → ℕ} {n d : ℕ} (h : ∀ N, required n N → o N = 
     have hi := count_upper 0
     simp at lo hi
     omega
-  rw [rowValue,if_neg u,fastEval_eq,expansion]
+  rw [rowValue,if_neg u,shortEval_eq,expansion]
   apply sum_congr rfl
   intro i hi
-  rw [cacheRow_eq _ (mem_range.mp hi),restored_ok h (by omega) a i
+  rw [restored_ok h (by omega) a i
     (Nat.le_of_lt_succ (mem_range.mp hi))]
 
 theorem decode_ok {o : ℕ → ℕ} {n : ℕ} (h : ∀ N, required n N → o N = probe N) :

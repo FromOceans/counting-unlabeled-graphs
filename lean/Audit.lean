@@ -1878,3 +1878,5 @@ import GraphCounts
 #print axioms GraphCounts.BitLayer.probe_answers
 #print axioms GraphCounts.BitLayer.unary_mp_reduction
 #print axioms GraphCounts.BitLayer.probe_complete
+#print axioms GraphCounts.BitLayer.read_row
+#print axioms GraphCounts.BitLayer.shortEval_eq

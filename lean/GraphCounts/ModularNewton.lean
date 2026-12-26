@@ -23,47 +23,53 @@ theorem sum_cong {m D : ℕ} {f g : ℕ → ℕ} (h : ∀ j < D, f j ≡ g j [MO
     rw [sum_range_succ,sum_range_succ]
     exact (ih (fun j hj => h j (by omega))).add (h D (by omega))
 
-def recover (m x : ℕ) : ℕ → (ℕ → ℕ) → ℕ → ℕ
-  | 0, f => fun _ => f 0 % m
+def rowOf (m : ℕ) (f : ℕ → ℕ) := Array.ofFn (fun i : Fin m => f i.val)
+def atIdx (r : Array ℕ) (i : ℕ) := r[i]?.getD 0
+
+theorem read_row {m j : ℕ} (f : ℕ → ℕ) (hj : j < m) : atIdx (rowOf m f) j = f j :=
+  cacheRow_eq f hj
+
+def recover (m x : ℕ) : ℕ → (ℕ → ℕ) → Array ℕ
+  | 0, f => rowOf 1 (fun _ => f 0 % m)
   | D+1, f =>
-    let row := cacheRow (D+1) (fun j => minus m (f (j+1)) (f j))
-    let g := cacheRow (D+1) (recover m x D row)
-    fun i => match i with
-    | 0 => minus m (f 0) (∑ j ∈ range (D+1), fastChoose x (j+1) * g j)
-    | j+1 => g j
+    let row := rowOf (D+1) (fun j => minus m (f (j+1)) (f j))
+    let g := recover m x D (atIdx row)
+    rowOf (D+2) fun i => match i with
+    | 0 => minus m (f 0) (∑ j ∈ range (D+1), Nat.fast_choose x (j+1) * atIdx g j)
+    | j+1 => atIdx g j
 
 theorem recover_ok {m x D : ℕ} {f c : ℕ → ℕ} (hm : 0 < m)
     (h : ∀ j ≤ D, f j ≡ binEval c D (x+j) [MOD m]) :
-    ∀ i ≤ D, recover m x D f i = c i % m := by
+    ∀ i ≤ D, atIdx (recover m x D f) i = c i % m := by
   induction D generalizing f c with
   | zero =>
     intro i hi
     have e := h 0 le_rfl
-    simpa [recover,binEval,Nat.ModEq,show i = 0 by omega] using e
+    rw [recover,read_row _ (by omega)]
+    simpa [binEval,Nat.ModEq,show i = 0 by omega] using e
   | succ D ih =>
-    let row := cacheRow (D+1) (fun j => minus m (f (j+1)) (f j))
+    let row := atIdx (rowOf (D+1) (fun j => minus m (f (j+1)) (f j)))
     have s (j : ℕ) (hj : j ≤ D) : row j ≡ binEval (fun i => c (i+1)) D (x+j) [MOD m] := by
       have e := h (j+1) (by omega)
       rw [← Nat.add_assoc,bin_step] at e
       have t := e.trans ((h j (by omega)).symm.add (Nat.ModEq.refl _))
-      rw [show row j = _ from cacheRow_eq _ (show j < D+1 by omega),minus_ok hm t]
+      rw [show row j = _ from read_row _ (show j < D+1 by omega),minus_ok hm t]
       exact Nat.mod_modEq _ _
     have g (j : ℕ) (hj : j ≤ D) :
-        cacheRow (D+1) (recover m x D row) j = c (j+1)%m := by
-      rw [cacheRow_eq _ (by omega)]
+        atIdx (recover m x D row) j = c (j+1)%m := by
       exact ih s j hj
     intro i hi
+    rw [recover,read_row _ (by omega)]
     cases i with
     | succ j => exact g j (by omega)
     | zero =>
       have e := h 0 (by omega)
       rw [Nat.add_zero,bin_split] at e
-      rw [recover]
       apply minus_ok hm
       refine e.trans (Nat.ModEq.add ?_ (Nat.ModEq.refl _))
       apply sum_cong
       intro j hj
-      rw [fastChoose_eq]
+      rw [← Nat.choose_eq_fast_choose]
       apply Nat.ModEq.mul_left
       rw [g j (by omega)]
       exact (Nat.mod_modEq _ _).symm
