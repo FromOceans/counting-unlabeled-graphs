@@ -2666,7 +2666,9 @@ import GraphCounts
 #print axioms GraphCounts.BitLayer.Extremal.match_row
 #print axioms GraphCounts.BitLayer.Extremal.observe_inj
 #print axioms GraphCounts.BitLayer.Extremal.optimal
-#print axioms GraphCounts.BitLayer.Excess.pair_loss
+#print axioms GraphCounts.BitLayer.Excess.long_cons
+#print axioms GraphCounts.BitLayer.Excess.waste_eq
+#print axioms GraphCounts.BitLayer.Excess.threes_odd
 #print axioms GraphCounts.BitLayer.Excess.min_sum
 #print axioms GraphCounts.BitLayer.Excess.extra_cons
 #print axioms GraphCounts.BitLayer.Excess.row_loss
