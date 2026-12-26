@@ -533,3 +533,13 @@ import GraphCounts.PairCeiling
 import GraphCounts.ExtremalWindow
 import GraphCounts.MaskedDecode
 import GraphCounts.CertifiedRecovery
+import GraphCounts.FamilyShapes
+import GraphCounts.MarkedPart
+import GraphCounts.FamilyRecurrence
+import GraphCounts.DerangementRows
+import GraphCounts.PairAlgorithm
+import GraphCounts.DualAlgorithm
+import GraphCounts.PrimeSearch
+import GraphCounts.ExtremalAlgorithm
+import GraphCounts.ExtremalTickets
+import GraphCounts.ExtremalOptimal

@@ -131,7 +131,7 @@ def parity_top(d, k):
 @lru_cache(None)
 def tight(d,k):
     # Intersect with the original triangular window via the decoder's active test.
-    z = check_dual(d,k)
+    check_dual(d,k)
     top = parity_top(d,k)
     assert top <= (upper(d,k)+k)//2
     h = family(d+k,k).bit_length()+top
@@ -266,17 +266,27 @@ def decode_trial(n):
     print(f"Generated {used} samples through {n}.",flush=True)
     expected = [count(i) for i in range(n+1)]
     limits = "#["+",\n".join("#["+",".join(f"({z},{h})" for z,h in row)+"]" for row in rows)+"]"
-    source = f"""import GraphCounts.CertifiedRecovery
+    source = f"""import GraphCounts.ExtremalAlgorithm
 open GraphCounts.BitLayer.Extremal
 
 def bounds : Array (Array (Nat × Nat)) := {limits}
 
 def main (args : List String) : IO Unit := do
   let samples ← IO.FS.readBinFile args.head!
-  let z := fun d k : Nat => ((bounds[d]!)[k]!).1
-  let h := fun d k : Nat => ((bounds[d]!)[k]!).2
+  for d in [1:{n+1}] do
+    for k in [1:d+1] do
+      let got := (minExponent d k, cap d k)
+      let want := (bounds[d]!)[k]!
+      if got != want then
+        throw (IO.userError s!"At {{d}},{{k}} expected {{want}}, got {{got}}")
+  IO.println "All Lean endpoints agree with the independent rational calculation."
+  (← IO.getStdout).flush
   let o := fun i : Nat => if samples[i]? == some 49 then 1 else 0
-  let actual := (List.range {n+1}).map (decode (trim z h) o)
+  let actual ← (List.range {n+1}).mapM fun m => do
+    let got := GraphCounts.BitLayer.Extremal.run m o
+    IO.println s!"Order {{m}} gives {{got}}"
+    (← IO.getStdout).flush
+    pure got
   let expected : List Nat := {expected}
   if actual != expected then
     throw (IO.userError s!"Expected {{expected}}, got {{actual}}")

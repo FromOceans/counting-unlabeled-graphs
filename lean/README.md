@@ -114,7 +114,7 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 ## Extremal coefficient windows
 
-[CertifiedRecovery](GraphCounts/CertifiedRecovery.lean) gives a smaller set of queries for the same bit selector as [TriangleGraph](GraphCounts/TriangleGraph.lean). Its executable decoder skips digits supplied in advance. The proof allows gaps anywhere in a column and requires no monotonicity of the endpoints.
+[ExtremalAlgorithm](GraphCounts/ExtremalAlgorithm.lean) gives a smaller set of queries for the same bit selector as [TriangleGraph](GraphCounts/TriangleGraph.lean). Its executable decoder skips digits supplied in advance. The proof allows gaps anywhere in a column and requires no monotonicity of the endpoints.
 
 For cycle lengths $a_i+1$ let $n_j$ count the indices with $a_i=j$. Put $d=\sum a_i$ and $k=\sum n_j$. Twice the exponent of one summand in the reduced coefficient is
 
@@ -124,9 +124,10 @@ $$
 
 * [PrimeDual](GraphCounts/PrimeDual.lean) certifies trailing zeros by projecting lengths to prime divisors and testing a scaled sum of squares using integers.
 * [PairCeiling](GraphCounts/PairCeiling.lean) proves that one or two lengths suffice to bound the exponent over all lists. The proof uses a Gram representation and a single moment constraint. The certificate includes the linear parity correction.
-* The theorem `Extremal.factorial_recovery` needs both numerical certificates. The sharper `Extremal.certified` also takes an upper bound involving the size of the family of fixed-point-free permutations. These are conditional statements about finite inequalities. The formulas generating the certificates, the family size recurrence, and the asymptotic analysis are outside the Lean proof.
+* [FamilyRecurrence](GraphCounts/FamilyRecurrence.lean) marks one vertex, removes its cycle and derives the two-term recurrence for fixed-point-free permutations with a given number of cycles. [DerangementRows](GraphCounts/DerangementRows.lean) evaluates it with two arrays.
+* `Extremal.exact_recovery` computes both endpoints internally. It tries every prime prefix and maximizes the resulting certified lower bounds. It only needs the true bits at selected orders. [ExtremalTickets](GraphCounts/ExtremalTickets.lean) proves their exact cardinality and [ExtremalOptimal](GraphCounts/ExtremalOptimal.lean) gives the matching lower bound for independent columns in these windows. This says nothing about a lower bound for direct computation of the graph count. The analytic formulas for the envelopes, their asymptotics and the runtime of this variant remain outside the formalization.
 
-Run `python3 tests/check_extremal.py --verify 44 --decode 24` after building. The script checks all 451,500 nonempty integer partitions through deficit 44, supplies isolated polynomial samples to the Lean decoder, and compares every result through order 24 with direct Burnside enumeration. Unused sample positions are set to one. The interval calculation for the leading constant uses rational arithmetic.
+Run `python3 tests/check_extremal.py --verify 44 --decode 24` after building. The script checks all 451,500 nonempty integer partitions through deficit 44, compares the Lean endpoints against rational calculations for all 300 columns, supplies isolated polynomial samples to the Lean decoder, and compares every result through order 24 with direct Burnside enumeration. Unused sample positions are set to one. The interval calculation for the leading constant uses rational arithmetic.
 
 | Target order | Original triangular queries | With the two extrema and family count |
 | ---: | ---: | ---: |
@@ -975,6 +976,16 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [ExtremalWindow](GraphCounts/ExtremalWindow.lean) | Transfer both certificates to a window for the reduced Burnside coefficient. |
 | [MaskedDecode](GraphCounts/MaskedDecode.lean) | Skip arbitrary known digits in an executable triangular decoder. |
 | [CertifiedRecovery](GraphCounts/CertifiedRecovery.lean) | Recover the exact graph count from the remaining orders with certified windows. |
+| [FamilyShapes](GraphCounts/FamilyShapes.lean) | Express family cardinalities through cycle partitions and sum vertex marks. |
+| [MarkedPart](GraphCounts/MarkedPart.lean) | Remove the marked part and transport the centralizer factors. |
+| [FamilyRecurrence](GraphCounts/FamilyRecurrence.lean) | Derive the associated Stirling recurrence including empty cases. |
+| [DerangementRows](GraphCounts/DerangementRows.lean) | Compute family cardinalities with two arrays. |
+| [PairAlgorithm](GraphCounts/PairAlgorithm.lean) | Compute a parity-corrected upper bound by enumerating straddling pairs. |
+| [DualAlgorithm](GraphCounts/DualAlgorithm.lean) | Round dual candidates to integer weights and extract certified trailing zeros. |
+| [PrimeSearch](GraphCounts/PrimeSearch.lean) | Maximize the certified lower bound over prime prefixes. |
+| [ExtremalAlgorithm](GraphCounts/ExtremalAlgorithm.lean) | Generate and cache both endpoints and recover the exact graph count. |
+| [ExtremalTickets](GraphCounts/ExtremalTickets.lean) | Prove the exact query count, distinct orders and comparison with the original triangular budget. |
+| [ExtremalOptimal](GraphCounts/ExtremalOptimal.lean) | Prove matching upper and lower bounds for arbitrary independent columns inside the computed windows. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
