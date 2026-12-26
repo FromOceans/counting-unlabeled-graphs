@@ -368,6 +368,18 @@ Varying the multiplicity of four produces two matrices close to the identity and
 
 The [independent check](tests/check_projections.py) exhausts 1,318,354 locally bounded inputs of orders 2 through 12. It counts projected assignments by filling the missing weight with parts of size $q$. At $n=200000$, $k=4$ and the eight primes from 11 through 37, the ratio of terms to $p(n)$ is about $0.0000139065$ at error $1/3$. This compares representation sizes only.
 
+**Common shifts.** [PrimeCoinMixture](GraphCounts/PrimeCoinMixture.lean)
+proves a finite comparison between the probabilities of weights $n$ and
+$n-\Delta$. Select indices independently with probabilities $p_i$.
+Given the selected set of size $M$, draw an arbitrary nonnegative integer
+offset $c$ independently of $X\sim\mathrm{Bin}(M,1/2)$. For $Y=c+hX$,
+$h>0$ dividing $\Delta$, $0<a\le1/4$ and $2\Delta\le am$, the bound is
+
+$$\Pr(Y=n)\le e^{8a\Delta}\Pr(Y=n-\Delta)+e^{-a^2m/8}+2^m e^{-\sum_i p_i/2}.$$
+
+The offset law may depend on the selected set. This is one step in the
+asymptotic argument for nonnegative products.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1690,6 +1702,11 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeResidueSaving](GraphCounts/PrimeResidueSaving.lean) | Combines the nonnegative approximation with an Euler product cost bound. |
 | [PrimeResidueCover](GraphCounts/PrimeResidueCover.lean) | Uses simultaneous coverage to sharpen the false-acceptance cutoff to kn. |
 | [PrimeResidueScaled](GraphCounts/PrimeResidueScaled.lean) | Balances the acceptance weights and gives an improved finite error certificate. |
+| [PrimeCoinTail](GraphCounts/PrimeCoinTail.lean) | Bounds individual binomial atoms in the lower tail by exponential tilting. |
+| [PrimeCoinShift](GraphCounts/PrimeCoinShift.lean) | Proves an explicit comparison with a translated binomial atom. |
+| [PrimeCoinLayer](GraphCounts/PrimeCoinLayer.lean) | Transfers the comparison to weight levels with a common shift. |
+| [PrimeCoinSelect](GraphCounts/PrimeCoinSelect.lean) | Bounds the probability of selecting too few independent fair coins. |
+| [PrimeCoinMixture](GraphCounts/PrimeCoinMixture.lean) | Combines independent selections and arbitrary conditional offsets in a finite comparison. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -862,3 +862,8 @@ import GraphCounts.PrimeResidueSize
 import GraphCounts.PrimeResidueSaving
 import GraphCounts.PrimeResidueCover
 import GraphCounts.PrimeResidueScaled
+import GraphCounts.PrimeCoinTail
+import GraphCounts.PrimeCoinShift
+import GraphCounts.PrimeCoinLayer
+import GraphCounts.PrimeCoinSelect
+import GraphCounts.PrimeCoinMixture
