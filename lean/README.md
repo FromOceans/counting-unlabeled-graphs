@@ -249,6 +249,25 @@ The bound concerns the entire cycle tensor. A lower bound for evaluating its sum
 
 [PrimeTreeSharp](GraphCounts/PrimeTreeSharp.lean) proves the same lower estimate for $w$, using the $D,t,k,a$ above. In `tree_sharp` the network realizes the entire tensor and $2^{2^a}\le w$. In `promised_sharp` only the weights of valid partitions of $n$ are prescribed, and $2^{2^a}\le(n+1)w$. [PrimeTreePromise](GraphCounts/PrimeTreePromise.lean) adds a tag for the left weight so incompatible pairs contribute zero. [PrimeTreeCut](GraphCounts/PrimeTreeCut.lean) finds a balanced subtree and applies the same grid inequality. These statements do not assume that the network follows a fixed order, or that the tables can be constructed efficiently.
 
+### Matching finite estimates for the best order and the running algorithm
+
+[PrimeOptimal](GraphCounts/PrimeOptimal.lean) proves `optimal_scale`. Write $R_*$ for the minimum over permutations of the menu, $R$ for the rank width of the prime order, $M$ for the number of stored keys and $C$ for the number of calls, including hits. Use $t,k$ as above. If $2^D\le n\le 2^{D+1}$ and $\lambda(D)\ge64$, there exist $a,b$ such that, for every fixed choice of modulus,
+
+$$
+2^{2^a}\le R_*\le R\le M\le C\le 2^{2^b},
+\qquad
+D-40k\le 2a+\lfloor\sqrt{Dt}\rfloor,\qquad
+2b+\lfloor\sqrt{Dt}\rfloor\le D+90k.
+$$
+
+In particular, `calls_vs_optimum` gives $C\le R_*^{2^{65k}}$. These are counts of calls and keys. Costs of dictionary operations are separate.
+
+[PrimeWindowBound](GraphCounts/PrimeWindowBound.lean) proves a general upper certificate for $n\le 2^{2d}$ and $0\le b\le d$. Choose any $q\ge1$ and set
+$$
+F(d,q)=2\left(1+8\lambda(2d)+32(\lfloor 2^q/q\rfloor+1)\right).
+$$
+Then $b+4q+F(d,q)\le\lfloor\sqrt{qd}\rfloor$ implies $C\le 2^{14(2d+3)^3 2^{d-b}}$. [PrimeWindowSharp](GraphCounts/PrimeWindowSharp.lean) takes $d=\lfloor D/2\rfloor+1$ and $q=\lfloor t/2\rfloor-8$. To see the source of the division by $q$, give each distinct prime factor in $(2^{(j-1)e},2^{je}]$ weight $2^j$. On all windows after the first, the reciprocal prime sum is at most $4/(j-1)$. [PrimeWindows](GraphCounts/PrimeWindows.lean) controls the total weighted sum and [PrimeEuler](GraphCounts/PrimeEuler.lean) converts it into a moment estimate. The earlier factorial certificate below remains available.
+
 ### Upper bounds below the partition scale
 
 [PrimeAsymptotic](GraphCounts/PrimeAsymptotic.lean) proves `below_partitions` for the actual cache and number of calls. For every pair of natural numbers $c,k$ and all sufficiently large $n$, simultaneously for all moduli,
@@ -1390,6 +1409,15 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeTreePromise](GraphCounts/PrimeTreePromise.lean) | Recover zero entries by adding a left weight tag when only valid partitions are specified. |
 | [PrimeTreeCut](GraphCounts/PrimeTreeCut.lean) | Find a balanced subtree for any shape and apply the grid obstruction. |
 | [PrimeTreeSharp](GraphCounts/PrimeTreeSharp.lean) | Width lower bounds for all read-once binary contraction trees, including the promise version. |
+| [PrimeEuler](GraphCounts/PrimeEuler.lean) | Bound a multiplicative moment of distinct prime factors by a finite Euler product. |
+| [PrimeTilt](GraphCounts/PrimeTilt.lean) | Round each prime up to a power of two on a chosen scale. |
+| [PrimeWindows](GraphCounts/PrimeWindows.lean) | Sum the weighted prime reciprocals across equal bit intervals. |
+| [PrimeWindowCost](GraphCounts/PrimeWindowCost.lean) | Use the squarefree part and convert the weighted moment to an integer count. |
+| [PrimeWindowCover](GraphCounts/PrimeWindowCover.lean) | Cover every index by a small value, a large square divisor or a high moment. |
+| [PrimeWindowBound](GraphCounts/PrimeWindowBound.lean) | Derive a finite cache and call bound from a single square inequality. |
+| [PrimeWindowTune](GraphCounts/PrimeWindowTune.lean) | Choose the number of prime intervals from the scale of the lower bound. |
+| [PrimeWindowSharp](GraphCounts/PrimeWindowSharp.lean) | Recover the second correction in the double logarithm of the call bound. |
+| [PrimeOptimal](GraphCounts/PrimeOptimal.lean) | Bound the minimum rank over orders and actual recursive calls on the same finite scale. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

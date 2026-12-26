@@ -703,3 +703,12 @@ import GraphCounts.PrimeTreeRank
 import GraphCounts.PrimeTreePromise
 import GraphCounts.PrimeTreeCut
 import GraphCounts.PrimeTreeSharp
+import GraphCounts.PrimeEuler
+import GraphCounts.PrimeTilt
+import GraphCounts.PrimeWindows
+import GraphCounts.PrimeWindowCost
+import GraphCounts.PrimeWindowCover
+import GraphCounts.PrimeWindowBound
+import GraphCounts.PrimeWindowTune
+import GraphCounts.PrimeWindowSharp
+import GraphCounts.PrimeOptimal
