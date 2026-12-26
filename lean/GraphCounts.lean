@@ -543,3 +543,9 @@ import GraphCounts.PrimeSearch
 import GraphCounts.ExtremalAlgorithm
 import GraphCounts.ExtremalTickets
 import GraphCounts.ExtremalOptimal
+import GraphCounts.ExcessLoss
+import GraphCounts.ExcessTail
+import GraphCounts.ExcessMenu
+import GraphCounts.OffsetDecode
+import GraphCounts.HighTerms
+import GraphCounts.OffsetAlgorithm

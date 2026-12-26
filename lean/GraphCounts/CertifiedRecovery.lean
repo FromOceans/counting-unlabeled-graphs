@@ -10,7 +10,7 @@ open Taper (col)
 abbrev Table := ℕ → ℕ → ℕ
 
 def trim (z H : Table) : Mask :=
-  fun d i h => if z d (i+1) ≤ h ∧ h < H d (i+1) then none else some 0
+  fun d i h => if z d (i+1) ≤ h ∧ h < H d (i+1) then none else some (fun _ => 0)
 
 def Needed (z H : Table) (n N : ℕ) :=
   ∃ d ≤ n, ∃ i < d, ∃ h, active d i h ∧ z d (i+1) ≤ h ∧ h < H d (i+1) ∧ N = sample d i h

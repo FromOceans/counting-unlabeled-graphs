@@ -112,6 +112,20 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Removing known high terms
+
+[OffsetAlgorithm](GraphCounts/OffsetAlgorithm.lean) improves the number of observations by computing selected contributions before decoding. For a list of $k$ nontrivial cycle lengths $l_i$ with $d=\sum(l_i-1)$ put $r=d-k$, $W=\sum_i\max(0,l_i-4)$ and $P=\max(r,6r-4k-2)$. [ExcessLoss](GraphCounts/ExcessLoss.lean) proves the stability bound
+
+$$
+4e+PW\le 2k(k+1)+Pr,
+$$
+
+where $e$ is the reduced exponent. A prescribed threshold therefore forces every term above it to have $W\le B$. [HighTerms](GraphCounts/HighTerms.lean) computes their exact sum $K$ by sorting cycle types and applying the centralizer formula. Once the unknown remainder is smaller than $2^h$, the residue of the whole coefficient modulo $2^h$ determines it by subtracting $K$ modulo $2^h$. This accounts for carries without asking for another bit. The optional digit rule in `MaskedDecode` now takes the already known low residue as input.
+
+`Excess.recovery` proves the executable decoder correct for every budget. `Excess.fewer` proves inclusion in the previous query set. With $B=(1+\lfloor\log_2 d\rfloor)^2$, the positive excesses form a partition of an integer at most $B$, with polynomially many choices for the counts of lengths two, three and four. The enumeration runs in polynomial time by the elementary partition bound. The runtime and the asymptotic saving of $\frac5{432}n^3(\log_2 n)^2+O(n^3\log n)$ are analytic claims outside Lean.
+
+Run `python3 tests/check_extremal.py --offset --decode 24 --verify 44` to compare every offset and endpoint with unrestricted enumeration. The decoder recovers orders 0 through 24 from 19,166 bits. Four columns in this test carry across the cutoff. The original independent-column lower bound permits arbitrary table entries, whereas this decoder exploits a known part of each actual graph coefficient.
+
 ## Extremal coefficient windows
 
 [ExtremalAlgorithm](GraphCounts/ExtremalAlgorithm.lean) gives a smaller set of queries for the same bit selector as [TriangleGraph](GraphCounts/TriangleGraph.lean). Its executable decoder skips digits supplied in advance. The proof allows gaps anywhere in a column and requires no monotonicity of the endpoints.
@@ -986,6 +1000,12 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [ExtremalAlgorithm](GraphCounts/ExtremalAlgorithm.lean) | Generate and cache both endpoints and recover the exact graph count. |
 | [ExtremalTickets](GraphCounts/ExtremalTickets.lean) | Prove the exact query count, distinct orders and comparison with the original triangular budget. |
 | [ExtremalOptimal](GraphCounts/ExtremalOptimal.lean) | Prove matching upper and lower bounds for arbitrary independent columns inside the computed windows. |
+| [ExcessLoss](GraphCounts/ExcessLoss.lean) | Quantify the exponent loss away from cycle lengths two and four. |
+| [ExcessTail](GraphCounts/ExcessTail.lean) | Bound the residual coefficient and the size of high-exponent descriptions. |
+| [ExcessMenu](GraphCounts/ExcessMenu.lean) | Generate exactly the sorted lists within the prescribed excess budget. |
+| [OffsetDecode](GraphCounts/OffsetDecode.lean) | Infer high digits with their carries from a known offset and a low residue. |
+| [HighTerms](GraphCounts/HighTerms.lean) | Sum the short descriptions with the correct permutation multiplicities. |
+| [OffsetAlgorithm](GraphCounts/OffsetAlgorithm.lean) | Precompute the offsets and decode from the smaller prescribed set of graph observations. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

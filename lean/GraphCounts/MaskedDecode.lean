@@ -2,24 +2,24 @@ import GraphCounts.TriangleGraph
 import GraphCounts.ExtremalWindow
 
 /-! Skip any subset of triangular observations whose coefficient
-digits are supplied in advance. The decoder remains executable. -/
+digits are determined by their known low bits. The decoder remains executable. -/
 namespace GraphCounts.BitLayer.Extremal
 open Finset Triangle
 open Taper (col evaluate)
 
-abbrev Mask := ℕ → ℕ → ℕ → Option ℕ
+abbrev Mask := ℕ → ℕ → ℕ → Option (ℕ → ℕ)
 variable (M : Mask)
 
 def Matches (d : ℕ) (v o : ℕ → ℕ) :=
   ∀ i < d, ∀ h, active d i h →
     match M d i h with
-    | some y => y = bit (v i) h
+    | some y => y (v i % 2^h) = bit (v i) h
     | none => o (sample d i h) = bit (evaluate d (sample d i h) v) h
 
 def digit (d i h : ℕ) (x o : ℕ → ℕ) :=
   if active d i h then
     match M d i h with
-    | some y => y
+    | some y => y (x i)
     | none => readDigit d i h x o
   else 0
 
@@ -31,7 +31,11 @@ theorem digit_ok {d i : ℕ} {v o x : ℕ → ℕ} (b : i < d) (h : ℕ)
   · have u := g i b h a
     rw [digit,if_pos a]
     cases e : M d i h with
-    | some y => rw [e] at u; exact u
+    | some y =>
+      rw [e] at u
+      change y (x i) = _
+      rw [w i b,known,if_neg (lt_irrefl i)]
+      exact u
     | none =>
       rw [e] at u
       change o _ = _ at u
