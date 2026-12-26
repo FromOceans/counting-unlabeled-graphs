@@ -42,13 +42,12 @@ theorem mult_support (i : ℕ) (U : Finset ℕ) (h : L.toFinset ⊆ U) :
   intro x _ hx
   simp [List.count_eq_zero_of_not_mem (show x ∉ L by simpa using hx)]
 
-theorem gcd_separates (l : ∀ x ∈ L, 0 < x ∧ x ≤ b) (r : ∀ x ∈ R, 0 < x ∧ x ≤ b)
-    (h : ∀ x, x ∈ L ∨ x ∈ R → F x L = F x R) : L.Perm R := by
+theorem mult_discrepancy (l : ∀ x ∈ L, 0 < x ∧ x ≤ b) (r : ∀ x ∈ R, 0 < x ∧ x ≤ b)
+    (v : ¬ L.Perm R) : ∃ i, (i ∈ L ∨ i ∈ R) ∧ mult i L ≠ mult i R := by
   let U := L.toFinset ∪ R.toFinset
   have mem (x : ℕ) : x ∈ U ↔ x ∈ L ∨ x ∈ R := by simp [U]
   have pos (x : ℕ) (hx : x ∈ U) : 0 < x ∧ x ≤ b :=
     (mem x |>.mp hx).elim (l x) (r x)
-  by_contra v
   have t : (U.filter (fun i => L.count i ≠ R.count i)).Nonempty := by
     rw [List.perm_iff_count] at v
     push_neg at v
@@ -59,7 +58,8 @@ theorem gcd_separates (l : ∀ x ∈ L, 0 < x ∧ x ≤ b) (r : ∀ x ∈ R, 0 <
     exact hi (by simp [List.count_eq_zero_of_not_mem s.1,List.count_eq_zero_of_not_mem s.2])
   obtain ⟨i,hi,top⟩ := exists_max_image _ id t
   obtain ⟨u,d⟩ := mem_filter.mp hi
-  have e := gram_separates l r h i (pos i u).1 (pos i u).2
+  refine ⟨i,(mem i).mp u,?_⟩
+  intro e
   rw [mult_support i U subset_union_left,mult_support i U subset_union_right,
     ← add_sum_erase _ _ u,← add_sum_erase _ (fun x => R.count x * mark i x) u] at e
   have a : (∑ x ∈ U.erase i, L.count x * mark i x) =
@@ -76,5 +76,12 @@ theorem gcd_separates (l : ∀ x ∈ L, 0 < x ∧ x ≤ b) (r : ∀ x ∈ R, 0 <
     · simp [mark,k]
   rw [a] at e
   exact d (by simpa [mark] using e)
+
+theorem gcd_separates (l : ∀ x ∈ L, 0 < x ∧ x ≤ b) (r : ∀ x ∈ R, 0 < x ∧ x ≤ b)
+    (h : ∀ x, x ∈ L ∨ x ∈ R → F x L = F x R) : L.Perm R := by
+  by_contra v
+  obtain ⟨i,u,z⟩ := mult_discrepancy l r v
+  obtain ⟨a,c⟩ := u.elim (l i) (r i)
+  exact z (gram_separates l r h i a c)
 
 end GraphCounts.BitLayer.OnePass.Cut

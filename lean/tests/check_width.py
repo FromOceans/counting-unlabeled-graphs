@@ -185,6 +185,36 @@ def check_paths(k,top,total):
     return len(states),paths,steps,len(records),peak
 
 
+def check_distortion():
+    # Include comparable residuals (47 divides 235) and equal-weight
+    # subsets of different cardinalities and different gcd profiles.
+    parts = (47,53,59,61,73,173,235)
+    m = len(parts)
+    assert min(sum(gcd(i,t)==1 for i in range(t)) for t in parts) >= 6*m+1
+    subsets = [tuple(t for i,t in enumerate(parts) if mask>>i&1)
+               for mask in range(1<<m)]
+    def gram(x,y):
+        return sum(gcd(t,u) for t in x for u in y)
+    diag = {x:gram(x,x) for x in subsets}
+    shift = max(diag.values())
+    active = 0
+    for y in subsets:
+        total = 0
+        for x in subsets:
+            if x == y:
+                continue
+            v = gram(x,y)
+            assert diag[x]+diag[y]-2*v >= 6*m+1
+            if sum(x) == sum(y):
+                active += 1
+                # Divide out row and column factors. Scale diagonal down
+                # and every off-diagonal up. Clear all denominators.
+                total += 1 << (v + 2*m + diag[y]//2 + shift - diag[x]//2)
+        assert total < 1 << (diag[y] + shift)
+    assert active and any(len(x)!=len(y) and sum(x)==sum(y) for x in subsets for y in subsets)
+    return len(subsets),active
+
+
 def check(n):
     blocks = rows = pairs = 0
     for p in range(5,n+1):
@@ -233,3 +263,4 @@ if __name__ == "__main__":
         print("Grid cuts, oriented minors and largest dimension:",*grid_cuts(axes))
     print("States, paths, time slices, records, peak preimages:",*check_paths(5,2,5))
     print("Variable multiplier minors with short padding:",check_variable_pairs())
+    print("Distorted minor dimension and nonzero off-diagonals:",*check_distortion())

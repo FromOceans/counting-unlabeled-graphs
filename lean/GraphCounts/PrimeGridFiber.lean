@@ -27,8 +27,14 @@ theorem trace_inj (g : PrimeBox I W) (i : Fin k) {z w : Ends k}
   exact Prod.ext (by simpa only [hybrid_inv] using congrArg₂ (hybrid i.val) a f)
     (by simpa only [hybrid_inv] using congrArg₂ (hybrid i.val) f a)
 
-theorem trace_bound (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
-    (l : 2*m*W ≤ n) (r : (flat n P J).rank < 2^m) (i : Fin k) :
+def FiberLimit (I : Axes k) (W m : ℕ) (P J : List ℕ) (i : Fin k) :=
+  ∀ (a b : ℕ) (T : Finset ℕ), 0 < a → 0 < b → a.Coprime b →
+    (∀ t ∈ T, 0 < t ∧ a.Coprime t ∧ b.Coprime t ∧
+      a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W) →
+    (∀ t ∈ T, ∃ x ∈ vertices I, t = residualProd i x) → T.card ≤ m
+
+theorem trace_limit (g : PrimeBox I W) (d : P.Disjoint J) (i : Fin k)
+    (lim : FiberLimit I W m P J i) :
     (changes I P J i).card ≤ m * ((I i).card * (vertices I).card) := by
   rw [← card_product]
   apply card_le_mul_card_image_of_maps_to (f := tracePair i)
@@ -63,7 +69,12 @@ theorem trace_bound (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
   · obtain ⟨z,hz⟩ := ne
     have s := side z hz
     have diff : q.1 ≠ q.2 i := fun b => d (b ▸ s.1) s.2.1
-    apply pair_limit d o p.pos v.pos ((Nat.coprime_primes p v).mpr diff) l _ r
+    refine lim _ _ _ p.pos v.pos ((Nat.coprime_primes p v).mpr diff) ?_ ?_
+    rotate_left
+    · intro t ht
+      obtain ⟨w,hw,rfl⟩ := mem_image.mp ht
+      obtain ⟨u,j⟩ := mem_product.mp (mem_filter.mp (mem_filter.mp hw).1).1
+      exact ⟨_,hybrid_mem u j i.val,rfl⟩
     intro t ht
     obtain ⟨w,hw,rfl⟩ := mem_image.mp ht
     obtain ⟨u,j⟩ := mem_product.mp (mem_filter.mp (mem_filter.mp hw).1).1
@@ -74,5 +85,10 @@ theorem trace_bound (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     intro j _
     exact (g.prime j _ (Fintype.mem_piFinset.mp f j)).pos
   · simp [not_nonempty_iff_eq_empty.mp ne]
+
+theorem trace_bound (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
+    (l : 2*m*W ≤ n) (r : (flat n P J).rank < 2^m) (i : Fin k) :
+    (changes I P J i).card ≤ m * ((I i).card * (vertices I).card) := by
+  exact trace_limit g d i (fun _ _ _ u v h y _ => pair_limit d o u v h l y r)
 
 end GraphCounts.BitLayer.OnePass.Cut

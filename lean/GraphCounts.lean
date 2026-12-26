@@ -722,3 +722,11 @@ import GraphCounts.PrimePalette
 import GraphCounts.PrimePaint
 import GraphCounts.PrimeExtract
 import GraphCounts.PrimeTraffic
+import GraphCounts.PrimeGap
+import GraphCounts.PrimeDominance
+import GraphCounts.PrimeDistortion
+import GraphCounts.PrimeNearPair
+import GraphCounts.PrimeNearGrid
+import GraphCounts.PrimePhiVolume
+import GraphCounts.PrimeNearTree
+import GraphCounts.PrimeRobust

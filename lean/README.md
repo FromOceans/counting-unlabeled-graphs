@@ -268,6 +268,20 @@ F(d,q)=2\left(1+8\lambda(2d)+32(\lfloor 2^q/q\rfloor+1)\right).
 $$
 Then $b+4q+F(d,q)\le\lfloor\sqrt{qd}\rfloor$ implies $C\le 2^{14(2d+3)^3 2^{d-b}}$. [PrimeWindowSharp](GraphCounts/PrimeWindowSharp.lean) takes $d=\lfloor D/2\rfloor+1$ and $q=\lfloor t/2\rfloor-8$. To see the source of the division by $q$, give each distinct prime factor in $(2^{(j-1)e},2^{je}]$ weight $2^j$. On all windows after the first, the reciprocal prime sum is at most $4/(j-1)$. [PrimeWindows](GraphCounts/PrimeWindows.lean) controls the total weighted sum and [PrimeEuler](GraphCounts/PrimeEuler.lean) converts it into a moment estimate. The earlier factorial certificate below remains available.
 
+### Pointwise approximation on partitions
+
+[PrimeRobust](GraphCounts/PrimeRobust.lean) proves `robust_sharp`. Suppose $2^D\le n$ and $\lambda(D)\ge32$, with $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. There is an integer $a$ with
+$$
+D\le 2a+\lfloor\sqrt{Dt}\rfloor+40k.
+$$
+Set $m=2^a$ and $F=2^m$. Consider any rational binary contraction tree of width $w$ with one leaf per length and arbitrary bilinear gates. If its output $Y$ satisfies $T/F\le Y\le FT$ on **every** partition of $n$, then
+$$
+(n+1)w\ge F.
+$$
+The tree may output anything at other weights. The same $F$ works for all trees at this $n$. This is a pointwise requirement on the Burnside terms. A scalar approximation to their sum has no such requirement.
+
+For two distinct residual histograms, take the largest length where their multiplicities differ. Counts of multiples differ there too. The squared divisor distance therefore exceeds or equals the totient of that length. In the dyadic grid, each prime minus one bounds its axis size from above, so the residual totient is greater than $9m$. After scaling out the row and column factors, split each diagonal exponent into its floor and ceiling halves. Even with maximum off-diagonal entries and minimum diagonal entries the resulting matrix is strictly diagonally dominant. The finite test in [check_width.py](tests/check_width.py) exercises this comparison on 128 subsets with 48 nonzero off-diagonals, including equal-weight subsets of different sizes.
+
 ### Crossing paths with varying prime factors
 
 [PrimeTraffic](GraphCounts/PrimeTraffic.lean) proves `rank_from_paths`. At a cut $P,J$, take weighted paths from $P$ to $J$ of $L$ steps. Each left-to-right crossing replaces $at$ by $bt$, with both lengths at most $W$ and coprime to six. The multipliers are primes not dividing $t$ and $t$ has at most $q/4$ distinct prime factors. Let $B$ bound the mass at any one length at any one time. For $q\ge2$, $n\ge24$, $8mW\le n$ and a menu containing $1,2,3$, rank is at least $2^m$ if
@@ -1440,6 +1454,14 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimePaint](GraphCounts/PrimePaint.lean) | Extract a subfamily with compatible colors by averaging. |
 | [PrimeExtract](GraphCounts/PrimeExtract.lean) | Turn crossings with varying prime multipliers into a full-rank minor. |
 | [PrimeTraffic](GraphCounts/PrimeTraffic.lean) | Convert bounded weighted path occupancy into a lower bound on rational rank. |
+| [PrimeGap](GraphCounts/PrimeGap.lean) | Lower bound for the squared divisor distance between histograms. |
+| [PrimeDominance](GraphCounts/PrimeDominance.lean) | Rational row scaling and a strict diagonal dominance criterion. |
+| [PrimeDistortion](GraphCounts/PrimeDistortion.lean) | Full rank with independent multiplicative errors on entries. |
+| [PrimeNearPair](GraphCounts/PrimeNearPair.lean) | Apply the distance estimate to a minor with paired cycle lengths. |
+| [PrimeNearGrid](GraphCounts/PrimeNearGrid.lean) | Count prime grid crossings for approximate cut matrices. |
+| [PrimePhiVolume](GraphCounts/PrimePhiVolume.lean) | Bound each residual totient from below by the size of the residual grid. |
+| [PrimeNearTree](GraphCounts/PrimeNearTree.lean) | Recover the zeros outside weight n with an extra weight index. |
+| [PrimeRobust](GraphCounts/PrimeRobust.lean) | Exponential width even with exponential pointwise distortion on valid partitions. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

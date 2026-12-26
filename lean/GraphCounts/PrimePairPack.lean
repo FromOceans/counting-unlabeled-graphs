@@ -16,17 +16,11 @@ theorem flat_swap (n : ℕ) (P J : List ℕ) :
     List.perm_append_comm
   simp only [Matrix.transpose_apply,flat,Matrix.of_apply,tensor,h.sum_eq,energy_perm h,z_perm h]
 
-theorem pack_pairs (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
+theorem subset_paired (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
     (c : Nat.Coprime a b) (l : 2*T.card*W ≤ n)
     (h : ∀ t ∈ T, 0 < t ∧ a.Coprime t ∧ b.Coprime t ∧
       a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W) :
-    2^T.card ≤ (flat n P J).rank := by
-  let S := T.powerset.image Finset.val
-  have count : S.card = 2^T.card := by
-    rw [← card_powerset]
-    exact card_image_of_injOn fun _ _ _ _ e => Finset.val_inj.mp e
-  rw [← count]
-  apply paired_rank (a := a) (b := b)
+    Paired n a b P J (T.powerset.image Finset.val) := by
   refine ⟨u,v,c,o,d,?_,?_⟩
   · intro R r
     obtain ⟨D,y,rfl⟩ := mem_image.mp r
@@ -47,6 +41,19 @@ theorem pack_pairs (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
     intro t ht
     obtain ⟨x,z,g,i,j,_⟩ := h t (mem_powerset.mp y ht)
     exact ⟨x,z,g,i,j⟩
+
+theorem subset_count (T : Finset ℕ) :
+    (T.powerset.image Finset.val).card = 2^T.card := by
+  rw [← card_powerset]
+  exact card_image_of_injOn fun _ _ _ _ e => Finset.val_inj.mp e
+
+theorem pack_pairs (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
+    (c : Nat.Coprime a b) (l : 2*T.card*W ≤ n)
+    (h : ∀ t ∈ T, 0 < t ∧ a.Coprime t ∧ b.Coprime t ∧
+      a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W) :
+    2^T.card ≤ (flat n P J).rank := by
+  rw [← subset_count]
+  exact paired_rank (subset_paired d o u v c l h)
 
 theorem pair_limit (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     (u : 0 < a) (v : 0 < b) (c : Nat.Coprime a b) (l : 2*m*W ≤ n)
