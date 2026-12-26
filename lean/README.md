@@ -1679,6 +1679,13 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimePriorIdentity](GraphCounts/PrimePriorIdentity.lean) | Factors neighbor costs without dividing by a local value. |
 | [PrimePriorCover](GraphCounts/PrimePriorCover.lean) | Converts local costs to a covering inequality for the partition count. |
 | [PrimeVanishingError](GraphCounts/PrimeVanishingError.lean) | Proves a uniform logarithmic loss bound of order square root of n times error. |
+| [PrimeResidueKeys](GraphCounts/PrimeResidueKeys.lean) | Bounds false acceptances using the product of distinct accepting primes. |
+| [PrimeResidueProduct](GraphCounts/PrimeResidueProduct.lean) | Implements a projection by local zero-one factors with a rational scale. |
+| [PrimeResidueAverage](GraphCounts/PrimeResidueAverage.lean) | Computes the exact number of projected terms and the uniform error guarantee. |
+| [PrimeResidueSize](GraphCounts/PrimeResidueSize.lean) | Bounds distinct keys using a product of finite geometric series. |
+| [PrimeResidueSaving](GraphCounts/PrimeResidueSaving.lean) | Combines the nonnegative approximation with an Euler product cost bound. |
+| [PrimeResidueCover](GraphCounts/PrimeResidueCover.lean) | Uses simultaneous coverage to sharpen the false-acceptance cutoff to kn. |
+| [PrimeResidueScaled](GraphCounts/PrimeResidueScaled.lean) | Balances the acceptance weights and gives an improved finite error certificate. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

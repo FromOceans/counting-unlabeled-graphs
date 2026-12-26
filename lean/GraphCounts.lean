@@ -855,3 +855,10 @@ import GraphCounts.PrimePriorRow
 import GraphCounts.PrimePriorIdentity
 import GraphCounts.PrimePriorCover
 import GraphCounts.PrimeVanishingError
+import GraphCounts.PrimeResidueKeys
+import GraphCounts.PrimeResidueProduct
+import GraphCounts.PrimeResidueAverage
+import GraphCounts.PrimeResidueSize
+import GraphCounts.PrimeResidueSaving
+import GraphCounts.PrimeResidueCover
+import GraphCounts.PrimeResidueScaled
