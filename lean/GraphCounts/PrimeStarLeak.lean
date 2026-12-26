@@ -8,13 +8,13 @@ open scoped Classical
 noncomputable section
 
 
-variable {n i r : ℕ} {L : List ℕ}
+variable {n i : ℕ} {r : NNRat} {L : List ℕ}
 
-def starError (r : ℕ) : ℚ := 1/((r:ℚ)+1)
-def starMain (r : ℕ) : ℚ := r * starError r
-def starTilt (n r : ℕ) : ℚ := r/((n-1:ℕ):ℚ)
+def starError (r : NNRat) : ℚ := 1/((r:ℚ)+1)
+def starMain (r : NNRat) : ℚ := r * starError r
+def starTilt (n : ℕ) (r : NNRat) : ℚ := r/((n-1:ℕ):ℚ)
 
-def starLeak (L : List ℕ) (r : ℕ) (i : StarIndex n) :=
+def starLeak (L : List ℕ) (r : NNRat) (i : StarIndex n) :=
   starError r * corner L i n 1 +
     starMain r * starTilt n r * corner L i (n-i.val) 0
 
@@ -26,15 +26,15 @@ theorem leak_place (u : OnMenu n L) (i : StarIndex n) (y : starLeak L r i ≠ 0)
     right; simpa using corner_weight u i b
   · left; simpa using corner_weight u i a
 
-theorem star_small (g : 2 ≤ n) (b : r*r ≤ n-1) :
+theorem star_small (g : 2 ≤ n) (b : (r:ℚ)*r ≤ ((n-1:ℕ):ℚ)) :
     starMain r * starTilt n r ≤ starError r := by
   have t : 0 < ((n-1:ℕ):ℚ) := by exact_mod_cast (show 0 < n-1 by omega)
-  have z : (r:ℚ)*r ≤ ((n-1:ℕ):ℚ) := by exact_mod_cast b
+  have z : (r:ℚ)*r ≤ ((n-1:ℕ):ℚ) := b
   unfold starMain starTilt
   rw [← mul_div_assoc,div_le_iff₀ t,mul_comm (r:ℚ) (starError r),mul_assoc]
   exact mul_le_mul_of_nonneg_left z (by unfold starError; positivity)
 
-theorem star_leak_total (u : OnMenu n L) (g : 2 ≤ n) (b : r*r ≤ n-1) :
+theorem star_leak_total (u : OnMenu n L) (g : 2 ≤ n) (b : (r:ℚ)*r ≤ ((n-1:ℕ):ℚ)) :
     0 ≤ ∑ j : StarIndex n, starLeak L r j ∧
     (∑ j : StarIndex n, starLeak L r j) ≤ starError r := by
   have x : 0 ≤ starError r := by unfold starError; positivity

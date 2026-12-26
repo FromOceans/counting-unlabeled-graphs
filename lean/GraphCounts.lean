@@ -842,3 +842,7 @@ import GraphCounts.PrimeStarCorners
 import GraphCounts.PrimeStarLeak
 import GraphCounts.PrimeStarTerms
 import GraphCounts.PrimeStarDrop
+import GraphCounts.PrimeDownMenu
+import GraphCounts.PrimeDownCharge
+import GraphCounts.PrimeMissingOwner
+import GraphCounts.PrimeStarMatch

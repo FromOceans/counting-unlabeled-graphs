@@ -8,9 +8,9 @@ open scoped Classical
 noncomputable section
 
 
-variable {n i r : ℕ} {L : List ℕ}
+variable {n i : ℕ} {r : NNRat} {L : List ℕ}
 
-theorem star_hub_total (g : 2 ≤ n) (r : ℕ) :
+theorem star_hub_total (g : 2 ≤ n) (r : NNRat) :
     (Fintype.card (StarIndex n):ℚ) * (starError r * starTilt n r) = starMain r := by
   have y : Fintype.card (StarIndex n) = n-1 := by
     rw [Fintype.card_coe,Nat.card_Icc]; omega
@@ -18,7 +18,7 @@ theorem star_hub_total (g : 2 ≤ n) (r : ℕ) :
   rw [y,starTilt,starMain]
   field_simp
 
-theorem star_sum (g : 2 ≤ n) (u : OnMenu n L) (r : ℕ) :
+theorem star_sum (g : 2 ≤ n) (u : OnMenu n L) (r : NNRat) :
     (∑ t : StarTerms n, ∏ j ∈ Icc 1 n, starFactor n r t j (L.count j)) =
     starMain r * (if n = L.sum then 1 else 0) +
       ∑ i : StarIndex n, starLeak L r i := by
@@ -28,11 +28,10 @@ theorem star_sum (g : 2 ≤ n) (u : OnMenu n L) (r : ℕ) :
   rw [← mul_assoc (Fintype.card (StarIndex n):ℚ),star_hub_total g,← masses u]
   ring
 
-theorem star_drop (g : 2 ≤ n) (b : r*r ≤ n-1) :
-    ∃ s, s+1 = Fintype.card (Nat.Partition n) ∧
-      ∃ f : Fin s → ℕ → ℕ → ℚ, (∀ j i k, 0 ≤ f j i k) ∧ TestsWithin n (starError r) f := by
+theorem star_factor_test (g : 2 ≤ n) (b : (r:ℚ)*r ≤ ((n-1:ℕ):ℚ)) :
+    TestsWithin n (starError r)
+      (fun j => starFactor n r ((Fintype.equivFin (StarTerms n)).symm j)) := by
   let E := (Fintype.equivFin (StarTerms n)).symm
-  refine ⟨_,star_size n,fun j => starFactor n r (E j),fun _ _ _ => star_nonneg _ _ _ _ _,?_⟩
   intro L u
   let G := fun t => ∏ j ∈ Icc 1 n, starFactor n r t j (L.count j)
   change |(∑ j, G (E j)) - _| ≤ _
@@ -45,11 +44,18 @@ theorem star_drop (g : 2 ≤ n) (b : r*r ≤ n-1) :
   have e := star_leak_total u g b
   split <;> constructor <;> linarith [e.1,e.2]
 
+theorem star_drop {r : ℕ} (g : 2 ≤ n) (b : r*r ≤ n-1) :
+    ∃ s, s+1 = Fintype.card (Nat.Partition n) ∧
+      ∃ f : Fin s → ℕ → ℕ → ℚ, (∀ j i k, 0 ≤ f j i k) ∧ TestsWithin n (starError r) f := by
+  let E := (Fintype.equivFin (StarTerms n)).symm
+  refine ⟨_,star_size n,fun j => starFactor n r (E j),fun _ _ _ => star_nonneg _ _ _ _ _,?_⟩
+  exact star_factor_test g (r := (r : NNRat)) (by simpa only [NNRat.coe_natCast] using (show (r:ℚ)*r ≤ ((n-1:ℕ):ℚ) by exact_mod_cast b))
+
 theorem positive_drop (g : 2 ≤ n) :
     ∃ s, s+1 = Fintype.card (Nat.Partition n) ∧
       ∃ f : Fin s → ℕ → ℕ → ℚ, (∀ j i k, 0 ≤ f j i k) ∧
         TestsWithin n (1 / (((n-1).sqrt:ℚ)+1)) f :=
-  star_drop g (Nat.sqrt_le _)
+  by simpa only [starError,NNRat.coe_natCast] using star_drop g (Nat.sqrt_le (n-1))
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

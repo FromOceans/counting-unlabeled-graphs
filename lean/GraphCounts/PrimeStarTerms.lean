@@ -8,19 +8,19 @@ open scoped Classical
 noncomputable section
 
 
-variable {n i r : ℕ} {L : List ℕ}
+variable {n i : ℕ} {r : NNRat} {L : List ℕ}
 
-def rayFactor (r : ℕ) (i : StarIndex n) (j k : ℕ) : ℚ :=
+def rayFactor (r : NNRat) (i : StarIndex n) (j k : ℕ) : ℚ :=
   if j = 1 then starError r * spike n k + starMain r * spike (n-i.val) k
   else if j = i.val then starTilt n r * spike 0 k + spike 1 k
   else spike 0 k
 
-def starFactor (n r : ℕ) (t : StarTerms n) (j k : ℕ) : ℚ :=
+def starFactor (n : ℕ) (r : NNRat) (t : StarTerms n) (j k : ℕ) : ℚ :=
   match t with
   | Sum.inl i => rayFactor r i j k
   | Sum.inr p => (if j = 1 then starMain r else 1) * deltaFactor p.val j k
 
-theorem star_nonneg (n r : ℕ) (t : StarTerms n) (j k : ℕ) :
+theorem star_nonneg (n : ℕ) (r : NNRat) (t : StarTerms n) (j k : ℕ) :
     0 ≤ starFactor n r t j k := by
   have e : 0 ≤ starError r := by unfold starError; positivity
   have a : 0 ≤ starMain r := by unfold starMain; positivity
@@ -38,7 +38,7 @@ theorem star_nonneg (n r : ℕ) (t : StarTerms n) (j k : ℕ) :
     simp only [starFactor,deltaFactor]
     split_ifs <;> simp [a]
 
-theorem ray_eval (u : OnMenu n L) (r : ℕ) (i : StarIndex n) :
+theorem ray_eval (u : OnMenu n L) (r : NNRat) (i : StarIndex n) :
     (∏ j ∈ Icc 1 n, starFactor n r (Sum.inl i) j (L.count j)) =
       starMain r * pointMass L (spoke i) +
       starError r * starTilt n r * pointMass L (hub n) + starLeak L r i := by
@@ -55,7 +55,7 @@ theorem ray_eval (u : OnMenu n L) (r : ℕ) (i : StarIndex n) :
   simp only [starFactor,rayFactor,if_neg (show i.val ≠ 1 by omega),if_true,starLeak,corner]
   ring
 
-theorem star_rest_eval (g : 2 ≤ n) (u : OnMenu n L) (r : ℕ) (p : ↥(starRest n)) :
+theorem star_rest_eval (g : 2 ≤ n) (u : OnMenu n L) (r : NNRat) (p : ↥(starRest n)) :
     (∏ j ∈ Icc 1 n, starFactor n r (Sum.inr p) j (L.count j)) =
       starMain r * pointMass L p.val := by
   simp only [starFactor]
