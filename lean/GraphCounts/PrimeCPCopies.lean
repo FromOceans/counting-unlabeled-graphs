@@ -46,12 +46,12 @@ theorem copy_paired (h : GoodLetters T B d) (u : S ⊆ T.powerset.image Finset.v
     exact ⟨(h i v).1,(h i v).2.2.1,by simp,mem_toList.mpr (mem_image_of_mem _ v),
       by simpa using List.mem_cons_of_mem 1 (mem_toList.mpr v)⟩
 
-theorem copy_distance (h : GoodLetters T B d) {R U : Histogram}
+theorem amplified_distance {A : ℕ} (h : GoodLetters T B d) {R U : Histogram}
     (x : R ∈ T.powerset.image Finset.val) (y : U ∈ T.powerset.image Finset.val)
     (v : r < (symmDiff (paritySet T R) (paritySet T U)).card)
-    (gap : 2*r+4*e+1 ≤ q^2*((r+1)*d)) :
-    2*G (q • R).toList (q • U).toList + (2*r+4*e+1) ≤
-      G (q • R).toList (q • R).toList + G (q • U).toList (q • U).toList := by
+    (gap : 2*r+4*e+1 ≤ A*((r+1)*d)) :
+    2*(A*G R.toList U.toList) + (2*r+4*e+1) ≤
+      A*G R.toList R.toList + A*G U.toList U.toList := by
   let D := symmDiff (paritySet T R) (paritySet T U)
   have s : D ⊆ T := symmDiff_subset_union.trans (union_subset (filter_subset _ _) (filter_subset _ _))
   have z (i : ℕ) (hi : i ∈ D) : d ≤ i.totient ∧ mult i R.toList ≠ mult i U.toList := by
@@ -63,9 +63,17 @@ theorem copy_distance (h : GoodLetters T B d) {R U : Histogram}
     · exact f (b.mpr c)
   have b := several_gaps (letter_bound h x).1 (letter_bound h y).1
     (fun i hi => mem_range.mpr (Nat.lt_succ_of_le (h i (s hi)).2.1)) z
-  simp only [copy_both]
   have a := gap.trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right d (show r+1 ≤ D.card from v)))
-  nlinarith only [a,Nat.mul_le_mul_left (q^2) b]
+  nlinarith only [a,Nat.mul_le_mul_left A b]
+
+theorem copy_distance (h : GoodLetters T B d) {R U : Histogram}
+    (x : R ∈ T.powerset.image Finset.val) (y : U ∈ T.powerset.image Finset.val)
+    (v : r < (symmDiff (paritySet T R) (paritySet T U)).card)
+    (gap : 2*r+4*e+1 ≤ q^2*((r+1)*d)) :
+    2*G (q • R).toList (q • U).toList + (2*r+4*e+1) ≤
+      G (q • R).toList (q • R).toList + G (q • U).toList (q • U).toList := by
+  simp only [copy_both]
+  exact amplified_distance h x y v gap
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

@@ -28,7 +28,7 @@ theorem trace_inj (g : PrimeBox I W) (i : Fin k) {z w : Ends k}
     (by simpa only [hybrid_inv] using congrArg₂ (hybrid i.val) f a)
 
 def FiberLimit (I : Axes k) (W m : ℕ) (P J : List ℕ) (i : Fin k) :=
-  ∀ (a b : ℕ) (T : Finset ℕ), 0 < a → 0 < b → a.Coprime b →
+  ∀ (a b : ℕ) (T : Finset ℕ), a ∈ I i → b ∈ I i → 0 < a → 0 < b → a.Coprime b →
     (∀ t ∈ T, 0 < t ∧ a.Coprime t ∧ b.Coprime t ∧
       a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W) →
     (∀ t ∈ T, ∃ x ∈ vertices I, t = residualProd i x) → T.card ≤ m
@@ -69,7 +69,7 @@ theorem trace_limit (g : PrimeBox I W) (d : P.Disjoint J) (i : Fin k)
   · obtain ⟨z,hz⟩ := ne
     have s := side z hz
     have diff : q.1 ≠ q.2 i := fun b => d (b ▸ s.1) s.2.1
-    refine lim _ _ _ p.pos v.pos ((Nat.coprime_primes p v).mpr diff) ?_ ?_
+    refine lim _ _ _ x e p.pos v.pos ((Nat.coprime_primes p v).mpr diff) ?_ ?_
     rotate_left
     · intro t ht
       obtain ⟨w,hw,rfl⟩ := mem_image.mp ht
@@ -89,6 +89,6 @@ theorem trace_limit (g : PrimeBox I W) (d : P.Disjoint J) (i : Fin k)
 theorem trace_bound (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     (l : 2*m*W ≤ n) (r : (flat n P J).rank < 2^m) (i : Fin k) :
     (changes I P J i).card ≤ m * ((I i).card * (vertices I).card) := by
-  exact trace_limit g d i (fun _ _ _ u v h y _ => pair_limit d o u v h l y r)
+  exact trace_limit g d i (fun _ _ _ _ _ u v h y _ => pair_limit d o u v h l y r)
 
 end GraphCounts.BitLayer.OnePass.Cut

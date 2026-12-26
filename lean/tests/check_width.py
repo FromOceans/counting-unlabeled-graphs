@@ -277,6 +277,104 @@ def test_products(top):
     return checks,terms
 
 
+@lru_cache(None)
+def precision_tree(limit):
+    def build(items,g,depth):
+        if len(items)==1:
+            return items[0],1
+        groups = {}
+        for i in items:
+            p = word(i)[depth] if depth<len(word(i)) else 1
+            groups.setdefault(p,[]).append(i)
+
+        def split(keys):
+            if len(keys)==1:
+                p = keys[0]
+                return build(groups[p],g*p,depth+1)
+            j = len(keys)//2
+            left,h = split(keys[:j])
+            right,k = split(keys[j:])
+            return (g,keys[j-1],left,right),1+max(h,k)
+        return split(sorted(groups,reverse=True))
+    return build(list(range(1,limit+1)),1,0)
+
+
+@lru_cache(None)
+def totient(d):
+    return sum(gcd(i,d)==1 for i in range(1,d+1))
+
+
+def check_precision(counts,u):
+    # Use integer arithmetic even when n is much larger than u.
+    n = sum(i*c for i,c in counts.items())
+    limit = min(n,2*u)
+    root,height = precision_tree(limit)
+    unit = max(1,n//(2*u))
+    Q = 32*height*u
+    rounded = 0
+
+    def visit(node,ancestors):
+        nonlocal rounded
+        if isinstance(node,int):
+            m = counts.get(node,0)
+            B = ((node*m+unit-1)//unit)*unit
+            raw = []
+            for g,p,alpha in ancestors:
+                assert node%g==0
+                raw.append({d:m for d in range(1,node//g+1)
+                            if (node//g)%d==0 and largest(d)<p and m})
+            estimate = 0
+        else:
+            g,p,x,y = node
+            b,l,t = visit(x,ancestors+[(g,p,1)])
+            c,r,v = visit(y,ancestors+[(g,p,p)])
+            B = b+c
+            estimate = t+v+g*sum(totient(d)*z*r[-1].get(d,0) for d,z in l[-1].items())
+            raw = [dict(Counter(a)+Counter(b)) for a,b in zip(l[:-1],r[:-1])]
+        assert B<=2*n and B//unit<=8*u
+        for row,(g,p,alpha) in zip(raw,ancestors):
+            step = max(1,alpha*B//Q)
+            for d,value in row.items():
+                row[d] = value//step*step
+                rounded += int(row[d]!=value)
+            assert sum(g*p*totient(d)*(z//step) for d,z in row.items())<=2*Q
+        return B,raw,estimate
+
+    _,_,estimate = visit(root,[])
+    exact = sum(gcd(i,j)*v*w for i,v in counts.items() for j,w in counts.items() if i<j)
+    kept = sum(gcd(i,j)*v*w for i,v in counts.items() for j,w in counts.items()
+               if i<j<=limit)
+    assert 0<=8*u*(kept-estimate)<=n*n
+    assert 0<=4*u*(exact-kept)<=n*n
+    assert 0<=exact-estimate<=n*n//u
+    return rounded,kept-estimate,exact-kept
+
+
+def test_precision():
+    from random import Random
+    rng = Random(271828)
+    checks = active = dropped = changes = 0
+    for n in range(1,11):
+        for cycles in partitions(n):
+            for u in range(1,n+1):
+                k,a,b = check_precision(Counter(cycles),u)
+                checks += 1
+                changes += k
+                active += int(a>0)
+                dropped += int(b>0)
+    for u in (2,5,13,32,63,100):
+        for _ in range(40):
+            counts = {i:rng.randrange(10**rng.randrange(1,10)) for i in range(1,3*u+1)}
+            counts[1] += 1000
+            k,a,b = check_precision(counts,u)
+            changes += k
+            checks += 1
+            active += int(a>0)
+            dropped += int(b>0)
+    assert changes and active and dropped
+    return checks,changes,active,dropped
+
+
 def check(n):
     blocks = rows = pairs = 0
     for p in range(5,n+1):
@@ -328,3 +426,4 @@ if __name__ == "__main__":
     print("Distorted minor dimension and nonzero off-diagonals:",*check_distortion())
     print("Parity words and separated subfamily:",*parity_code())
     print("Partitions with step sizes and tangent terms:",*test_products(10))
+    print("Tree cases, changed coordinates, rounding losses, truncation losses:",*test_precision())

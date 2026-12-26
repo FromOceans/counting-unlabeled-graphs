@@ -39,7 +39,7 @@ theorem flex_fiber (goal : Tradeoff m e E R) (d : P.Disjoint J) (o : 1 ∈ P ++ 
     (l : 2*m*W ≤ n) (big : WideResidual I m e)
     (x : SmallCut E n P J w) (r : w < 2^R) (i : Fin k) :
     FiberLimit I W m P J i := by
-  intro a b T u v c h ht
+  intro a b T _ _ u v c h ht
   by_contra! y
   obtain ⟨D,g,f⟩ := exists_subset_card_eq y.le
   have z (t) (j : t ∈ D) : 2*D.card+4*e+1 ≤ t.totient := by

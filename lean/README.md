@@ -270,6 +270,16 @@ Then $b+4q+F(d,q)\le\lfloor\sqrt{qd}\rfloor$ implies $C\le 2^{14(2d+3)^3 2^{d-b}
 
 ### Pointwise approximation on partitions
 
+[PrimeMatchSharp](GraphCounts/PrimeMatchSharp.lean) proves `tree_precision`. For $2^D\le u\le n$ and $\lambda(D)\ge32$ there is a $j$ with
+$$
+D\le 2j+\lfloor\sqrt{Dt}\rfloor+43k.
+$$
+Any read-once rational binary contraction tree that approximates each valid partition within the factor $2^{\lfloor n^2/u\rfloor}$ has width at least $2^{2^j}$. Here $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. At $u=n$, `tree_exponential_error` allows a factor $2^n$.
+
+If $at$ and $bt$ are separated, the shorter length $t$ is opposite at least one of them. Choose a common orientation and replace the other length by copies of $t$ of the same total weight. This restores the missing prime in the distance estimate. Work inside a single original weight class so that every matrix entry is a legal partition, even when $n$ is arbitrarily large compared with $u$.
+
+The independent tree test in [check_width.py](tests/check_width.py) also exercises a proposed upper bound at variable precision. It groups words by prime prefixes and rounds counts of multiples at different resolutions on opposite sides of a split. It checks the separate rounding and truncation errors on 1,346 inputs including 240 large-multiplicity stress tests. The test alone does not prove an upper bound.
+
 [PrimeRobust](GraphCounts/PrimeRobust.lean) proves `robust_sharp`. Suppose $2^D\le n$ and $\lambda(D)\ge32$, with $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. There is an integer $a$ with
 $$
 D\le 2a+\lfloor\sqrt{Dt}\rfloor+40k.
@@ -1517,6 +1527,15 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeCPBudget](GraphCounts/PrimeCPBudget.lean) | Choose the replication count and absorb the polynomial weight loss. |
 | [PrimeCPLower](GraphCounts/PrimeCPLower.lean) | The uniform lower bound for products with rational factors of any signs. |
 | [PrimeCPScale](GraphCounts/PrimeCPScale.lean) | Matching upper and lower bounds for pointwise multiplicative approximation. |
+| [PrimeSlice](GraphCounts/PrimeSlice.lean) | Restrict an approximate matrix to a rectangle of legal inputs. |
+| [PrimeSliceRank](GraphCounts/PrimeSliceRank.lean) | A scaled energy criterion without the factor for a weight tag. |
+| [PrimeMatch](GraphCounts/PrimeMatch.lean) | Balance the cost of two unequal lengths by repeating the shorter one. |
+| [PrimeMatchRank](GraphCounts/PrimeMatchRank.lean) | Use all repetitions of a fixed original weight with a common padding. |
+| [PrimeMatchFiber](GraphCounts/PrimeMatchFiber.lean) | The residual is separated from at least one of the exchanged lengths. |
+| [PrimeMatchAxis](GraphCounts/PrimeMatchAxis.lean) | Recover the missing prime factor in the residual distance. |
+| [PrimeMatchTree](GraphCounts/PrimeMatchTree.lean) | Apply the unequal repetition argument at a balanced subtree. |
+| [PrimeMatchBudget](GraphCounts/PrimeMatchBudget.lean) | Choose the two replication counts as functions of n and precision u. |
+| [PrimeMatchSharp](GraphCounts/PrimeMatchSharp.lean) | Tree width at every precision through exponential distortion at order n. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
