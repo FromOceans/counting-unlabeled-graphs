@@ -352,6 +352,8 @@ Reserve length one. A group of lengths with $b$ distinct attainable positive wei
 $$\frac{1}{2(6n^3\varepsilon)^{\lfloor n/8\rfloor}}.$$
 Varying the multiplicity of four produces two matrices close to the identity and a shift. Their ratio diagonalizes in the given product basis. Its squared trace moment controls the eigenvalues, while its iterates still move the first column almost intact. The conclusion concerns cancellation inside this representation. It gives no running-time bound for scalar counting.
 
+**Sharp cost for powers.** [PrimePowerSharp](GraphCounts/PrimePowerSharp.lean) determines the optimal worst-case sum of absolute contributions for fixed $n\ge4$ as $\Theta_n(\varepsilon^{-n/2})$ in the following class. Each of the $n$ terms has a node $x_r$ with $f_{ri}(k)=f_{ri}(0)x_r^{ik}$ whenever $i\ge2$ and $ik\le n$. The factor at one is free. For $0<n\varepsilon\le1/4$, the empty input alone forces cost at least $(1-\varepsilon)/(3n\varepsilon)^{n/2}$. Translating the table by two gives a matrix similar to the diagonal of squared nodes, whose trace is at most $3n\varepsilon$. For the upper bound use zero and $n-1$ distinct nonzero rational nodes summing to zero. This makes the weight $n+1$ error vanish, so the scale can be of order $\sqrt{\varepsilon}$ for fixed $n$. The independent [test](tests/check_width.py) solves the moment systems for orders 3 through 14 by rational elimination and checks 9,119 pairs of weights, including the leading error and the scaling of the empty input.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1632,6 +1634,15 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimePencilCost](GraphCounts/PrimePencilCost.lean) | Bounds absolute term contributions at a specified entry of the first slice. |
 | [PrimeFourSlices](GraphCounts/PrimeFourSlices.lean) | Reserves lengths one and four and constructs the identity and shift slices. |
 | [PrimeCancellation](GraphCounts/PrimeCancellation.lean) | Proves unavoidable cancellation for any minimal signed weight approximation. |
+| [PrimeCenterNodes](GraphCounts/PrimeCenterNodes.lean) | Cancels the next leading moment using nonzero nodes with zero sum. |
+| [PrimeCenterDual](GraphCounts/PrimeCenterDual.lean) | Recovers all required moments and the extra weight using a zero node. |
+| [PrimeCenterProducts](GraphCounts/PrimeCenterProducts.lean) | Implements centered interpolation with local cutoffs and a uniform mass bound. |
+| [PrimeCenterScale](GraphCounts/PrimeCenterScale.lean) | Proves quadratic leakage and bounds absolute term contributions. |
+| [PrimeCenterCost](GraphCounts/PrimeCenterCost.lean) | Selects a rational damping parameter within a factor two of the desired scale. |
+| [PrimeMomentTrace](GraphCounts/PrimeMomentTrace.lean) | Bounds the trace of the perturbed shift by two using absolute row sums. |
+| [PrimePowerForm](GraphCounts/PrimePowerForm.lean) | Defines the power model and probes its first two translated weight tables. |
+| [PrimePowerMatrix](GraphCounts/PrimePowerMatrix.lean) | Bounds the sum of squared nodes for any minimal power approximation. |
+| [PrimePowerSharp](GraphCounts/PrimePowerSharp.lean) | Determines the sharp exponent of the cancellation cost in the power model. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

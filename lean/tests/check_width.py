@@ -375,6 +375,46 @@ def test_precision():
     return checks,changes,active,dropped
 
 
+def test_power_cost():
+    """Recover all rows independently by exact rational Vandermonde elimination."""
+    from fractions import Fraction as Q
+    cases = 0
+    for n in range(3,15):
+        nodes = [0,*range(1,n-1),-sum(range(1,n-1))]
+        degrees = [0,*range(2,n+1)]
+        rows = [[Q(x**s) for x in nodes]+[Q(k+s==n) for k in range(n+1)]
+                for s in degrees]
+        for i in range(n):
+            j = next(j for j in range(i,n) if rows[j][i])
+            rows[i],rows[j] = rows[j],rows[i]
+            rows[i] = [t/rows[i][i] for t in rows[i]]
+            for j in range(n):
+                if i != j:
+                    rows[j] = [a-rows[j][i]*b for a,b in zip(rows[j],rows[i])]
+        weights = [row[n:] for row in rows]
+        # A superset of the surviving weights suffices for the uniform test.
+        limit = sum(n//i*i for i in range(2,n+1))
+        for k in range(n+1):
+            for s in [0,*range(2,limit+1)]:
+                y = sum(w[k]*x**s for w,x in zip(weights,nodes))
+                if k+s <= n+1:
+                    assert y == int(k+s==n)
+                if k == 0 and s == n+2:
+                    assert 2*y == sum(x*x for x in nodes)
+                cases += 1
+        # The first nonzero leakage and the empty-input mass scale exactly.
+        def probe(q):
+            coeff = [w[0]*q**n for w in weights]
+            mass = sum(map(abs,coeff))
+            leak = sum(c*Q(x,q)**(n+2) for c,x in zip(coeff,nodes))
+            assert sum(coeff)==0 and leak>0 and mass>0
+            return mass,leak
+        b,e = probe(10**6)
+        c,f = probe(2*10**6)
+        assert c == 2**n*b and e == 4*f
+    return cases
+
+
 def check(n):
     blocks = rows = pairs = 0
     for p in range(5,n+1):
@@ -427,3 +467,4 @@ if __name__ == "__main__":
     print("Parity words and separated subfamily:",*parity_code())
     print("Partitions with step sizes and tangent terms:",*test_products(10))
     print("Tree cases, changed coordinates, rounding losses, truncation losses:",*test_precision())
+    print("Centered power moments and scaling checks:",test_power_cost())
