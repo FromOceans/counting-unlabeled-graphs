@@ -20,6 +20,16 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [ExponentialCollapse](GraphCounts/ExponentialCollapse.lean) proves `Padding.graph_implies_sharpE` and `Padding.graph_implies_E_eq_NE`. A polynomial-time graph counter gives exact exponential-time counting of all accepting witnesses and implies equality of the deterministic and nondeterministic decision classes. The proof encodes $x$ by the unary length $n$ whose little-endian bits are $x$ followed by a high one. This preserves every bit of $x$, including zeros at the high end. [PaddedCertificate](GraphCounts/PaddedCertificate.lean) uses $q(n+1)$ slots and forces the unused suffix to zero. Each accepting witness has exactly one extension.
 
+[RankWitness](GraphCounts/RankWitness.lean) proves the equivalences `graph_iff_FP_eq_counting`, `graph_iff_FE_eq_SharpE` and `counting_collapse_iff` in the `Padding` namespace.
+
+$$
+a \in \mathrm{FP}_1 \quad\Longleftrightarrow\quad
+\mathrm{FP}_1 = \#\mathrm{P}_1 \quad\Longleftrightarrow\quad
+\mathrm{FE} = \#\mathrm{E}.
+$$
+
+For the converse, [ExponentialEquivalence](GraphCounts/ExponentialEquivalence.lean) puts the function $x\mapsto n!a(n)$ for $n=\operatorname{value}(x)$ in the binary counting class. [LiftCertificate](GraphCounts/LiftCertificate.lean) checks the first $2n^2$ bits of a $2s^2$-bit witness and requires a zero suffix. On canonical numerals [BinaryValue](GraphCounts/BinaryValue.lean) gives $s\le 2n+1$, so a deterministic exponential-time evaluation yields the unary result after division by $n!$. In both models a deterministic output $m$ is itself a witness count. Use a fixed width bounding the output length and accept precisely the numerals smaller than $m$. The equivalences leave open whether the classes coincide.
+
 ## Direct histogram enumeration
 
 [UniformFamilies](GraphCounts/UniformFamilies.lean) proves `families_large` from the graph counting hypothesis and uniform access to the group sizes, target statistics and correction factor. It removes the coordinate scan hypothesis of `Scan.families`. [CoordinateCube](GraphCounts/CoordinateCube.lean) splits off a fresh key by a bijection. [CubeMachine](GraphCounts/CubeMachine.lean) compiles the resulting two loops and skips keys that occur later. The candidate list has fixed length, while the number of distinct keys may vary with the input.
@@ -596,6 +606,10 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [BinaryPadding](GraphCounts/BinaryPadding.lean) | Encode arbitrary binary inputs by unary lengths and account for both conversions. |
 | [PaddedCertificate](GraphCounts/PaddedCertificate.lean) | Give a bijection preserving the count through zero extension of witnesses. |
 | [ExponentialCollapse](GraphCounts/ExponentialCollapse.lean) | Prove the exponential counting and decision consequences in the finite-stack model. |
+| [BinaryValue](GraphCounts/BinaryValue.lean) | Convert binary values and unary lengths with the canonical size bound. |
+| [LiftCertificate](GraphCounts/LiftCertificate.lean) | Simulate a unary certificate test on any binary representation of the input. |
+| [ExponentialEquivalence](GraphCounts/ExponentialEquivalence.lean) | Exhibit a single binary counting problem witnessing the converse. |
+| [RankWitness](GraphCounts/RankWitness.lean) | Count fixed-width numerals below the deterministic output and prove both class equalities equivalent to fast graph counting. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

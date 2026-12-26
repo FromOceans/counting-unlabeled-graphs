@@ -418,3 +418,7 @@ import GraphCounts.WordScale
 import GraphCounts.BinaryPadding
 import GraphCounts.PaddedCertificate
 import GraphCounts.ExponentialCollapse
+import GraphCounts.BinaryValue
+import GraphCounts.LiftCertificate
+import GraphCounts.ExponentialEquivalence
+import GraphCounts.RankWitness
