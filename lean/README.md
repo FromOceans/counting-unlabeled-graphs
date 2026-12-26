@@ -268,6 +268,18 @@ F(d,q)=2\left(1+8\lambda(2d)+32(\lfloor 2^q/q\rfloor+1)\right).
 $$
 Then $b+4q+F(d,q)\le\lfloor\sqrt{qd}\rfloor$ implies $C\le 2^{14(2d+3)^3 2^{d-b}}$. [PrimeWindowSharp](GraphCounts/PrimeWindowSharp.lean) takes $d=\lfloor D/2\rfloor+1$ and $q=\lfloor t/2\rfloor-8$. To see the source of the division by $q$, give each distinct prime factor in $(2^{(j-1)e},2^{je}]$ weight $2^j$. On all windows after the first, the reciprocal prime sum is at most $4/(j-1)$. [PrimeWindows](GraphCounts/PrimeWindows.lean) controls the total weighted sum and [PrimeEuler](GraphCounts/PrimeEuler.lean) converts it into a moment estimate. The earlier factorial certificate below remains available.
 
+### Crossing paths with varying prime factors
+
+[PrimeTraffic](GraphCounts/PrimeTraffic.lean) proves `rank_from_paths`. At a cut $P,J$, take weighted paths from $P$ to $J$ of $L$ steps. Each left-to-right crossing replaces $at$ by $bt$, with both lengths at most $W$ and coprime to six. The multipliers are primes not dividing $t$ and $t$ has at most $q/4$ distinct prime factors. Let $B$ bound the mass at any one length at any one time. For $q\ge2$, $n\ge24$, $8mW\le n$ and a menu containing $1,2,3$, rank is at least $2^m$ if
+$$
+2q^2m L W B < \text{total path mass}.
+$$
+The paths and occupation estimate are hypotheses here. This is a separate finite result from the unconditional grid argument.
+
+[PrimeExtract](GraphCounts/PrimeExtract.lean) colors the primes to select a compatible family, retaining at least a $1/(2q^2)$ fraction. In [PrimeCrossRank](GraphCounts/PrimeCrossRank.lean), two lengths among $1,2,3$ are on the same side. They can pad every subset to weight $n$ using a constant number of cycles, so the interaction with padding is a row factor even when the paired multipliers vary.
+
+[PrimePathCount](GraphCounts/PrimePathCount.lean) proves a finite reconstruction bound for paths that transfer one unit at a time between two lists of coordinates. For fixed intermediate and complementary tuples after removing the active positions, the number of preimages is bounded by the two binomial coefficients for choosing the completed positions. The module also bounds their ratio to the two prefix costs. The independent width test enumerates 9,951 paths on five coordinates, including 64,351 time slices, and checks 36 variable-multiplier minors with both orientations of the three padding choices.
+
 ### Upper bounds below the partition scale
 
 [PrimeAsymptotic](GraphCounts/PrimeAsymptotic.lean) proves `below_partitions` for the actual cache and number of calls. For every pair of natural numbers $c,k$ and all sufficiently large $n$, simultaneously for all moduli,
@@ -1418,6 +1430,16 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeWindowTune](GraphCounts/PrimeWindowTune.lean) | Choose the number of prime intervals from the scale of the lower bound. |
 | [PrimeWindowSharp](GraphCounts/PrimeWindowSharp.lean) | Recover the second correction in the double logarithm of the call bound. |
 | [PrimeOptimal](GraphCounts/PrimeOptimal.lean) | Bound the minimum rank over orders and actual recursive calls on the same finite scale. |
+| [PrimePathRatio](GraphCounts/PrimePathRatio.lean) | A factorial shift bound on the multiplicity of the possible signs of a path. |
+| [PrimePathCount](GraphCounts/PrimePathCount.lean) | Encode endpoint pairs by completed prefix sets and bound the reconstruction factor. |
+| [PrimeShortPad](GraphCounts/PrimeShortPad.lean) | Two of the first three cycle lengths allow constant-cardinality padding. |
+| [PrimeBlockRank](GraphCounts/PrimeBlockRank.lean) | A rank criterion for weight blocks with arbitrary left and right lists. |
+| [PrimeCrossing](GraphCounts/PrimeCrossing.lean) | Gcd-preserving pairs of alphabets with independent changes of prime. |
+| [PrimeCrossRank](GraphCounts/PrimeCrossRank.lean) | Full rank for a family of multisets under the paired weight budget. |
+| [PrimePalette](GraphCounts/PrimePalette.lean) | Bound the fraction of colorings that keep the residual primes grey. |
+| [PrimePaint](GraphCounts/PrimePaint.lean) | Extract a subfamily with compatible colors by averaging. |
+| [PrimeExtract](GraphCounts/PrimeExtract.lean) | Turn crossings with varying prime multipliers into a full-rank minor. |
+| [PrimeTraffic](GraphCounts/PrimeTraffic.lean) | Convert bounded weighted path occupancy into a lower bound on rational rank. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

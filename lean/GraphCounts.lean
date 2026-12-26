@@ -712,3 +712,13 @@ import GraphCounts.PrimeWindowBound
 import GraphCounts.PrimeWindowTune
 import GraphCounts.PrimeWindowSharp
 import GraphCounts.PrimeOptimal
+import GraphCounts.PrimePathRatio
+import GraphCounts.PrimePathCount
+import GraphCounts.PrimeShortPad
+import GraphCounts.PrimeBlockRank
+import GraphCounts.PrimeCrossing
+import GraphCounts.PrimeCrossRank
+import GraphCounts.PrimePalette
+import GraphCounts.PrimePaint
+import GraphCounts.PrimeExtract
+import GraphCounts.PrimeTraffic

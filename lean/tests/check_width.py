@@ -1,8 +1,9 @@
 """Exhaust the smooth-partition witnesses and check projected cut coordinates."""
 from argparse import ArgumentParser
+from collections import Counter
 from functools import lru_cache
-from itertools import product
-from math import gcd, prod
+from itertools import permutations, product
+from math import comb, factorial, gcd, prod
 from check_bulk import prime_word
 from check_decoder import partitions, weight
 
@@ -48,10 +49,10 @@ def partitions_dp(n,p):
     return table
 
 
-def full_rank(rows,cols,n=None):
+def full_rank(rows,cols,n=None,entry=weight):
     # Nonsingularity mod a prime certifies it over the rationals.
     mod = 1000000007
-    a = [[weight(row+col)%mod if n is None or sum(row)+sum(col) == n else 0
+    a = [[entry(row+col)%mod if n is None or sum(row)+sum(col) == n else 0
           for col in cols] for row in rows]
     for i in range(len(a)):
         b = next(j for j in range(i,len(a)) if a[j][i])
@@ -61,7 +62,6 @@ def full_rank(rows,cols,n=None):
             v = a[j][i]*inv%mod
             for k in range(i,len(a)):
                 a[j][k] = (a[j][k]-v*a[i][k])%mod
-
 
 
 @lru_cache(None)
@@ -98,6 +98,91 @@ def grid_cuts(axes):
         assert len(red)*len(blue) <= total
         cuts += 1
     return cuts,checks,largest_minor
+
+
+
+def check_variable_pairs():
+    """Exercise a nontrivial weight block with unequal prime multipliers."""
+    parts = (1,5,7,11)
+    A = (13,19,37,31)
+    B = (17,23,29,41)
+    left = tuple(a*t for a,t in zip(A,parts))
+    right = tuple(b*t for b,t in zip(B,parts))
+    assert left[0]+left[3]==left[1]+left[2]
+    assert all(gcd(x,y)==gcd(t,u) for x,t in zip(left,parts) for y,u in zip(right,parts))
+    mod = 1000000007
+    base = 8*len(parts)*max(left+right)
+    fact = [1]
+    for i in range(1,base+6):
+        fact.append(fact[-1]*i%mod)
+
+    def entry(cycles):
+        counts = Counter(cycles)
+        orbits = 0
+        center = 1
+        for i,r in counts.items():
+            orbits += r*(i//2)+comb(r,2)*i
+            orbits += sum(gcd(i,j)*r*s for j,s in counts.items() if j<i)
+            center = center*pow(i,r,mod)*fact[r]%mod
+        return fact[sum(cycles)]*pow(2,orbits,mod)*pow(center,-1,mod)%mod
+
+    checks = 0
+    for n in range(base,base+6):
+        for i,j,r in ((1,2,(n+1)//2),(1,3,n-2*(n//4)),(2,3,(n+2)//3)):
+            for X,Y in ((left,right),(right,left)):
+                rows,cols = [],[]
+                for mask in range(1<<len(parts)):
+                    row = tuple(x for k,x in enumerate(X) if mask>>k&1)
+                    col = tuple(y for k,y in enumerate(Y) if mask>>k&1)
+                    b,rem = divmod(n-sum(row)-sum(col)-i*r,j-i)
+                    assert not rem and 0<=b<=r
+                    rows.append(row)
+                    cols.append(col+(i,)*(r-b)+(j,)*b)
+                full_rank(rows,cols,n,entry)
+                checks += 1
+    return checks
+
+
+def check_paths(k,top,total):
+    """Exhaust the two sign orders at fixed bin sum, including half steps."""
+    states = [x for x in product(range(top+1),repeat=k) if sum(x)==total]
+    paths = steps = 0
+    records = {}
+    for x,y in product(states,repeat=2):
+        pos = [i for i in range(k) if y[i]>x[i]]
+        neg = [i for i in range(k) if y[i]<x[i]]
+        for plus,minus in product(permutations(pos),permutations(neg)):
+            z = list(x)
+            paths += 1
+            for mid in range(1+2*sum(y[i]-x[i] for i in pos)):
+                if mid:
+                    todo = minus if mid%2 else plus
+                    i = next(i for i in todo if z[i]!=y[i])
+                    z[i] += -1 if mid%2 else 1
+                steps += 1
+                assert sum(z)==total-mid%2
+                v = tuple(l+r-t for l,r,t in zip(x,y,z))
+                active = tuple((i,x[i]) for i in range(k) if z[i]!=x[i] and z[i]!=y[i])
+                assert len(active)<=2 and min(v)>=0 and max(v)<=top
+                a = sum(z[i]==y[i] for i in plus)
+                b = sum(z[i]==y[i] for i in minus)
+                c = sum(z[i]==x[i] for i in plus)
+                d = sum(z[i]==x[i] for i in minus)
+                key = (tuple(z),v,active,a,b,c,d)
+                records.setdefault(key,set()).add(x)
+    peak = 0
+    for (*_,a,b,c,d),xs in records.items():
+        p,q = a+c,b+d
+        choices = comb(a+d,a)*comb(b+c,b)
+        prefix = comb(p,a)*comb(q,b)
+        assert len(xs)<=choices
+        assert choices*factorial(p)*factorial(q)==prefix*factorial(a+d)*factorial(b+c)
+        r = max(abs(a-b),abs(c-d))
+        width = min(a+d,b+c)+1
+        fee = (r*r+width-1)//width
+        assert choices<=prefix*4**fee
+        peak = max(peak,len(xs))
+    return len(states),paths,steps,len(records),peak
 
 
 def check(n):
@@ -146,3 +231,5 @@ if __name__ == "__main__":
     print("Through order",args.n,"verified blocks, distinct rows, coordinate tests:",*totals)
     for axes in (((2,3),(5,7,11,13)),((2,3),(5,7),(11,13))):
         print("Grid cuts, oriented minors and largest dimension:",*grid_cuts(axes))
+    print("States, paths, time slices, records, peak preimages:",*check_paths(5,2,5))
+    print("Variable multiplier minors with short padding:",check_variable_pairs())
