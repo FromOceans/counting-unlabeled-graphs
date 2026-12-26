@@ -807,3 +807,9 @@ import GraphCounts.PrimePeel
 import GraphCounts.PrimeFreshBits
 import GraphCounts.PrimePeelBound
 import GraphCounts.PrimeSupportScale
+import GraphCounts.PrimeMissingMoment
+import GraphCounts.PrimeSmallLeak
+import GraphCounts.PrimeBorderUpper
+import GraphCounts.PrimeBorderRank
+import GraphCounts.PrimeSwapValue
+import GraphCounts.PrimeBorderPositive
