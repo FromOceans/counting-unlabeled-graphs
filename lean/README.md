@@ -40,7 +40,9 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [QuarticDecode](GraphCounts/QuarticDecode.lean) proves `BitLayer.quartic_recovery`. To recover $a(n)$ it suffices to read one prescribed bit of $N!a(N)$ at each required order $N<64(n+2)^2+2(n+1)^4$. [OrderBit](GraphCounts/OrderBit.lean) computes the position from $N$ alone. All unused bits in the Boolean input vector are arbitrary.
 
-At deficit $d>0$ the block begins at $64(d+1)^2+2d^4$. Each of $4d^2+1$ rounds uses $2d+1$ fresh consecutive orders. Evaluate the previous coefficient residues at those orders, append the new bit to each evaluation, and interpolate modulo the next power of two. The proof uses natural-number arithmetic and no field inversion. The decoder is executable. This extension proves correctness and the query bound. The single-tape time theorems above concern full answers.
+At deficit $d>0$ the block begins at $64(d+1)^2+2d^4$. Each of $4d^2+1$ rounds uses $2d+1$ fresh consecutive orders. Evaluate the previous coefficient residues at those orders, append the new bit to each evaluation, and interpolate modulo the next power of two. The proof uses natural-number arithmetic and no field inversion. The decoder is executable. [BitTruthTable](GraphCounts/BitTruthTable.lean) proves the single-tape time bound with a second decoder. It uses the same bit positions. The $(2d+1)$-st difference vanishes, so the previous $2d+1$ residues predict the low bits at the next order. For $d \ge 64$ the last block gives the full evaluations. The machine may hardwire the finitely many small coefficient tables. The executable decoder above avoids these tables.
+
+[ProbeMachine](GraphCounts/ProbeMachine.lean) proves `probe_iff_graph` and computes the position in polynomial time. The theorem `unary_bit_table` reduces every unary counting function to this one Boolean sequence. [UnaryBitComplete](GraphCounts/UnaryBitComplete.lean) proves `probe_complete` for the class `UnaryMP` defined there. A language in that class tests a polynomial-time specified bit of a unary witness count. The oracle bit is taken **after multiplying by the factorial**. No assertion about a single raw bit of $a(N)$ follows.
 
 ## Direct conditional reduction
 
@@ -571,6 +573,18 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [QuarticSchedule](GraphCounts/QuarticSchedule.lean) | Assign disjoint sample blocks and bound the coefficients. |
 | [OrderBit](GraphCounts/OrderBit.lean) | Compute the probe position from the order and verify its bit. |
 | [QuarticDecode](GraphCounts/QuarticDecode.lean) | Recover the graph count from one prescribed bit per scaled order. |
+| [SlidingPascal](GraphCounts/SlidingPascal.lean) | Predict low bits by an alternating Pascal sum in natural arithmetic. |
+| [SlidingRow](GraphCounts/SlidingRow.lean) | Prove that each history update consumes one new bit. |
+| [SlidingEnd](GraphCounts/SlidingEnd.lean) | Recover full sample values on the last block for all large deficits. |
+| [CarrySetup](GraphCounts/CarrySetup.lean) | Initialize the next loop iteration with a counter and a persistent word. |
+| [CarryLoop](GraphCounts/CarryLoop.lean) | Charge every iteration for setup, execution and cleanup. |
+| [CarryContext](GraphCounts/CarryContext.lean) | Compile polynomial iteration on a bounded word. |
+| [BitHistory](GraphCounts/BitHistory.lean) | Bound the packed history and implement sequential lookups. |
+| [SlidingMachine](GraphCounts/SlidingMachine.lean) | Implement the sliding decoder in bounded iteration. |
+| [BitRecovery](GraphCounts/BitRecovery.lean) | Recover a graph count uniformly from the selected bits. |
+| [ProbeMachine](GraphCounts/ProbeMachine.lean) | Compute bit positions and prove polynomial-time equivalence. |
+| [BitTruthTable](GraphCounts/BitTruthTable.lean) | Prove a single-tape truth-table reduction to a fixed unary language. |
+| [UnaryBitComplete](GraphCounts/UnaryBitComplete.lean) | Prove completeness of the fixed bit language for unary MP. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

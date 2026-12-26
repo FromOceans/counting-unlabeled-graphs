@@ -401,3 +401,15 @@ import GraphCounts.OneBitLift
 import GraphCounts.QuarticSchedule
 import GraphCounts.OrderBit
 import GraphCounts.QuarticDecode
+import GraphCounts.SlidingPascal
+import GraphCounts.SlidingRow
+import GraphCounts.SlidingEnd
+import GraphCounts.CarrySetup
+import GraphCounts.CarryLoop
+import GraphCounts.CarryContext
+import GraphCounts.BitHistory
+import GraphCounts.SlidingMachine
+import GraphCounts.BitRecovery
+import GraphCounts.ProbeMachine
+import GraphCounts.BitTruthTable
+import GraphCounts.UnaryBitComplete
