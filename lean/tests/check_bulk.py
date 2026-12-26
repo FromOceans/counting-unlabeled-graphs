@@ -95,8 +95,8 @@ def check_lean(rows,data,expression):
     n = len(rows)-1
     arr = "#["+",\n".join("#"+str(row) for row in rows)+"]"
     expected = [count(i) for i in range(n+1)]
-    code = f"""import GraphCounts.BulkDecoder
-open GraphCounts.BitLayer.Excess
+    code = f"""import GraphCounts.BulkExecutable
+open GraphCounts.BitLayer GraphCounts.BitLayer.Excess
 
 def B : Nat → Nat := {expression}
 def rows : Array (Array Nat) := {arr}
@@ -107,13 +107,19 @@ def main (args : List String) : IO Unit := do
   let expected : Array Nat := #{expected}
   for d in [0:{n+1}] do
     for k in [1:d+1] do
+      if BulkDP.table B d k != tab d k then
+        throw (IO.userError s!"Incorrect DP result at {{d}},{{k}}")
       if known B d k != tab d k then
         throw (IO.userError s!"Wrong subtotal at {{d}},{{k}}")
     if bulkRead B tab d reply != expected[d]! then
       throw (IO.userError s!"Graph count mismatch at {{d}}")
+    IO.println s!"Verified all columns and the graph count at {{d}}."
+    (← IO.getStdout).flush
   if bulkRun B {n} reply != expected[{n}]! then
     throw (IO.userError "Internal subtotal mismatch")
-  IO.println "Lean checked every subtotal, every count and the final self-contained run."
+  if BulkDP.run B {n} reply != expected[{n}]! then
+    throw (IO.userError "Cached decoder mismatch")
+  IO.println "Lean checked all subtotals, all counts and both self-contained decoders."
 """
     with TemporaryDirectory() as td:
         path = Path(td)/"Trial.lean"

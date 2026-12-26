@@ -112,6 +112,39 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Direct exact and modular algorithms
+
+[OrderCount](GraphCounts/OrderCount.lean) gives executable functions with unconditional correctness proofs `OnePass.count_ok` and `OnePass.countMod_ok`. After building, the following file can be run with `lake env lean --run Example.lean`.
+
+```lean
+import GraphCounts.OrderCount
+open GraphCounts.BitLayer.OnePass
+
+def main : IO Unit := do
+  IO.println (count 10)
+  IO.println (countMod 30 998244353)
+```
+
+At fixed remaining size $s$, the algorithm chooses the multiplicity $r$ of the next length $i$, including length one. For each future length $j$ it adds $r\gcd(i,j)$ to the stored sum and discards coordinates exceeding the remaining size. Two suffix problems with equal keys share a cached answer. Reducing the numerator modulo $n!m$ and then dividing by $n!$ works even for noninvertible factorials. The implementation uses $m=0$ for exact arithmetic. These theorems concern values. The asymptotic time bound is separate.
+
+`python3 -B tests/check_order.py 35` compares direct Burnside enumeration with the Lean numerator, exact output and residues at 1, 2, 6, 97, 998244353 and 1000000007, including order zero. At order 30 the one-pass algorithm cached 2,303 entries. [BulkDirect](GraphCounts/BulkDirect.lean) proves a second exact algorithm via the deficit layers, with 214,225 entries on this example.
+
+### Bounding the number of gcd vectors
+
+[PrimeWidth](GraphCounts/PrimeWidth.lean) proves `Cut.width`. For a boundary prime word $q$, consider histories with total size at most $n$ whose words are strictly larger than $q$ in decreasing prime-factor order. They yield at most
+$$
+(n+2)^{\lfloor n/(X+1)\rfloor}(n+1)^{2D(X)(|q|+1)}
+$$
+different vectors of gcd sums on positive lengths with words at most $q$. Here $D(X)$ counts positive $t\le X$ such that $pt\le X$ for every prime divisor $p$ of $t$.
+
+Record each length above $X$ separately. For the others, at each depth store two histograms of products after deleting the leading prime. One covers all surviving words and one covers only those whose leading prime exceeds the boundary prime. Only tied words continue. [PrimeSketch](GraphCounts/PrimeSketch.lean) proves that equal descriptions give equal evaluations. The state description requires $O((1+n/X)\log n + D(X)\log^2 n)$ bits when $|q|=O(\log n)$. This bound concerns distinct future vectors. The implementation stores the vectors themselves.
+
+[PrimeStates](GraphCounts/PrimeStates.lean) proves `Cut.states_bound` for the concrete order. For a menu with parameter $B$ split as $P$ followed by a nonempty suffix, any finite collection of histories supported on $P$ with size at most $n$ produces at most
+$$
+(n+2)^{\lfloor n/(X+1)\rfloor}(n+1)^{2D(X)\,\mathrm{bitlength}(B+4)+5}
+$$
+distinct pairs of remaining size and clipped vector. The extra five coordinates cover lengths one through four and the remaining size. After the menu only length one remains, giving at most $(n+1)^2$ states directly. The full count uses $B=n$. This theorem bounds the image of the mathematical state map. It does not measure the cost of the hash table or prove a machine time bound.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -148,6 +181,8 @@ Here `movement` charges decreases of lower endpoints and increases of upper endp
 
 * `python3 -B tests/check_bulk.py 30 --lean` compares a dynamic program in prime-factor order with direct enumeration and the Lean implementation. The default squared bit-length budget closes 462 of 465 columns, leaving 383 reads compared with 32,330 before this shortcut. All 406 columns through layer 28 close.
 * `python3 -B tests/check_bulk.py 12 --budget 2 --lean` exercises a smaller budget and needs 1,103 reads spread across 28 columns. Unused answers are set to one.
+
+[BulkExecutable](GraphCounts/BulkExecutable.lean) proves `BulkDP.run_ok` for the cached algorithm. [BulkCorrespondence](GraphCounts/BulkCorrespondence.lean) identifies the subtotal with the cycle sum. [BulkRecurrence](GraphCounts/BulkRecurrence.lean) verifies merging, and [BulkCached](GraphCounts/BulkCached.lean) verifies the table computation under any permutation of the allowed lengths. The Lean code counts remaining labels and uses the full orbit exponent before dividing by the common power of two. The independent Python check counts accumulated labels and uses the reduced exponent throughout.
 
 These are query counts with preprocessing. Internal enumeration runs in polynomial time for budgets $O(\log^2 d)$. The independent dynamic program can accommodate larger budgets by processing lengths at least five on at most $5B$ points before adding the three small lengths. No time bound for that implementation is formalized here.
 
@@ -1118,6 +1153,28 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [ExcessBulk](GraphCounts/ExcessBulk.lean) | Sum all admitted cycle types once and prove when the subtotal equals the whole coefficient. |
 | [BulkWindow](GraphCounts/BulkWindow.lean) | Use the same subtotal for the lower residue and upper offset, closing complete columns. |
 | [BulkDecoder](GraphCounts/BulkDecoder.lean) | Recover graph counts from the shared subtotal and prove the criterion for zero queries. |
+| [BulkFactor](GraphCounts/BulkFactor.lean) | Prove factorial and energy identities for a batch of equal cycles. |
+| [BulkTransport](GraphCounts/BulkTransport.lean) | Remove one allowed length and update the excess and all remaining gcd sums. |
+| [BulkRecurrence](GraphCounts/BulkRecurrence.lean) | Prove the exact state recurrence and sufficient conditions for merging states. |
+| [BulkCorrespondence](GraphCounts/BulkCorrespondence.lean) | Match admissible multisets bijectively with sorted cycle lists. |
+| [BulkMemo](GraphCounts/BulkMemo.lean) | Prove cache and summation invariants for the dynamic program. |
+| [BulkCached](GraphCounts/BulkCached.lean) | Verify the memoized recursion and its final division. |
+| [BulkExecutable](GraphCounts/BulkExecutable.lean) | Run the cached recursion in prime-factor order and recover the graph count. |
+| [BulkDirect](GraphCounts/BulkDirect.lean) | Compute exact graph counts directly with a cache shared across all deficit layers. |
+| [OrderShapes](GraphCounts/OrderShapes.lean) | Split cycle partitions by the multiplicity of a selected length, including fixed points. |
+| [OrderTransfer](GraphCounts/OrderTransfer.lean) | Transport permutation weights and sum over all cycle counts at once. |
+| [OrderPrune](GraphCounts/OrderPrune.lean) | Discard gcd sums for lengths exceeding the remaining size. |
+| [OrderCache](GraphCounts/OrderCache.lean) | Verify a cache of suffix values at a fixed modulus, with zero for exact arithmetic. |
+| [OrderCount](GraphCounts/OrderCount.lean) | Compute exact graph counts and residues at any positive modulus without modular division. |
+| [PrimeWords](GraphCounts/PrimeWords.lean) | Cancel the first differing prime after the common prefix. |
+| [PrimeCut](GraphCounts/PrimeCut.lean) | Reconstruct gcd sums by recursing on tied leading primes. |
+| [PrimeBins](GraphCounts/PrimeBins.lean) | Bound the supports and multiplicities of the tail products. |
+| [PrimeSketch](GraphCounts/PrimeSketch.lean) | Prove that two histograms per depth determine all suffix evaluations. |
+| [PrimeLarge](GraphCounts/PrimeLarge.lean) | Store lengths above the cutoff in a bounded number of slots. |
+| [PrimeWidth](GraphCounts/PrimeWidth.lean) | Give an explicit finite bound on distinct future gcd vectors. |
+| [PrimeOrder](GraphCounts/PrimeOrder.lean) | Relate every cut of the implemented sort to its prime-word boundary. |
+| [PrimeSchedule](GraphCounts/PrimeSchedule.lean) | Bound the distinct suffix vectors including the four small lengths. |
+| [PrimeStates](GraphCounts/PrimeStates.lean) | Bound the number of states with remaining size and clipped gcd sums. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
