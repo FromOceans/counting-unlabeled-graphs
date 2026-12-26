@@ -43,38 +43,42 @@ def coefficients(d):
     return row
 
 
-def schedule(n, short):
+def schedule(n, short, factored):
     used = 0
     blocks = []
     for d in range(n + 2):
         top = 4 * d * d + 1
         skip = 0
-        if short:
+        if short or factored:
             top = min(top, d*d + 2*d + 2*d*(2*d).bit_length() + 1)
-            skip = comb(d + 1, 2)
-        start = 64*(d + 1)**2 + (used if short else 2*d**4)
-        length = (top - skip)*(2*d + 1)
+            skip = comb(d if factored else d + 1, 2)
+        start = 64*(d + 1)**2 + (used if short or factored else 2*d**4)
+        length = (top - skip)*(d if factored else 2*d + 1)
         blocks.append((start, length, skip))
         used += length
     return blocks
 
 
-def samples(n, short):
+def samples(n, short, factored):
     # Deliberately fill unused positions with ones. For the sampled
     # orders, evaluate the isolated layer without constructing N! a(N).
-    blocks = schedule(n, short)
+    blocks = schedule(n, short, factored)
     data = bytearray(b"1") * blocks[-1][0]
     used = 0
     for d in range(1, n + 1):
         row = coefficients(d)
-        width = len(row)
+        width = d if factored else len(row)
         start, length, skip = blocks[d]
         if start + length > blocks[d + 1][0]:
             raise ArithmeticError("Overlapping sample blocks")
         for offset in range(length):
             order = start + offset
             value = sum(c * comb(order, i) for i, c in enumerate(row) if c)
-            data[order] = 48 + ((value >> (skip + offset // width)) & 1)
+            position = skip + offset // width
+            if factored:
+                multiplier = comb(order, d + 1)
+                position += (multiplier & -multiplier).bit_length() - 1
+            data[order] = 48 + ((value >> position) & 1)
         used += length
     return data.decode("ascii"), used
 
@@ -82,13 +86,18 @@ def samples(n, short):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, nargs="?", default=6, help="largest order to check")
-    parser.add_argument("--short", action="store_true", help="use the shorter significant-bit schedule")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--factored", action="store_true", help="use the degree-reduced schedule")
+    mode.add_argument("--short", action="store_true", help="use the shorter significant-bit schedule")
     args = parser.parse_args()
     if args.n < 0:
         parser.error("The order must be nonnegative")
-    bits, used = samples(args.n, args.short)
+    bits, used = samples(args.n, args.short, args.factored)
     module = "ShortDecode" if args.short else "QuarticDecode"
     namespace = "GraphCounts.BitLayer.Short" if args.short else "GraphCounts.BitLayer"
+    if args.factored:
+        module = "FactoredDecode"
+        namespace = "GraphCounts.BitLayer.Factored"
     expected = [count(i) for i in range(args.n + 1)]
     source = f"""import GraphCounts.{module}
 

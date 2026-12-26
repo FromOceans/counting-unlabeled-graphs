@@ -451,3 +451,13 @@ import GraphCounts.LiftMachine
 import GraphCounts.ShortParameters
 import GraphCounts.ShortMachine
 import GraphCounts.ShortCompleteness
+import GraphCounts.BinomialShift
+import GraphCounts.LayerQuotient
+import GraphCounts.FactoredSchedule
+import GraphCounts.FactoredBit
+import GraphCounts.FactoredDecode
+import GraphCounts.FactoredBudget
+import GraphCounts.FactoredParameters
+import GraphCounts.FactoredLift
+import GraphCounts.FactoredMachine
+import GraphCounts.FactoredCompleteness

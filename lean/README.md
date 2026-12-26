@@ -112,6 +112,36 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Factoring out the known roots
+
+[FactoredCompleteness](GraphCounts/FactoredCompleteness.lean) gives a single-tape truth-table reduction from graph counting to one prescribed bit of $N!a(N)$ per order $N$. The choice of bit depends only on $N$. The resulting language is complete for the formal unary MP class under these reductions. The claim concerns the scaled integer. It does not give a one-bit reduction for the unscaled $a(N)$.
+
+Write $m=n+1$ and let $S_m$ be the number of sampled orders needed for $a(n)$. [FactoredBudget](GraphCounts/FactoredBudget.lean) proves
+
+$$
+m^4-m \le 8S_m \le m^4+(5+6\,\mathrm{size}(2m))m^3.
+$$
+
+The full reply prefix has $S_m+64(m+1)^2$ bits, including gaps. At $n=12$ the decoder uses 10,924 samples in 23,468 positions. The leading sample count is $n^4/8$, a factor of sixteen below the first schedule. This comparison measures queries. It makes no claim of a sixteenfold speedup in running time.
+
+The key observation is that a nonidentity permutation of deficit $d$ moves between $d+1$ and $2d$ points. The reduced polynomial from the next section has the form
+
+$$
+R_d(N)=\sum_{i=0}^{d-1} b_i\binom{N}{d+1+i}.
+$$
+
+[LayerQuotient](GraphCounts/LayerQuotient.lean) constructs a polynomial $Q$ of degree at most $d-1$ with
+
+$$
+\binom{N}{d+1} Q(N-d-1) \equiv 2^d R_d(N) \pmod {2^P}.
+$$
+
+Here $P$ covers the desired precision and the valuation of the multiplier at every sample. In the binomial basis, the coefficient $q_i$ solves $\binom{d+1+i}{d+1}q_i\equiv 2^d b_i$ at this precision. The power of two in the binomial factor divides $2^d$, and its odd part is invertible. This explains both the scaling and the extra $d$ rounds used to project back to $b_i$.
+
+In round $h$, write $B=\binom{N}{d+1}$ and $s=v_2(B)$. For $v=Q(N-d-1)$, the low $h$ bits of $v$ are already known. Bit $s+h$ of $Bv$ differs from bit $s+h$ of $B(v\bmod 2^h)$ by bit $h$ of $v$ modulo two, since $B/2^s$ is odd. [FactoredBit](GraphCounts/FactoredBit.lean) locates the first bit in the scaled graph count. The second is computable from the previous row. Thus $d$ consecutive orders give enough corrected evaluations for the next row. [FactoredLift](GraphCounts/FactoredLift.lean) and [FactoredMachine](GraphCounts/FactoredMachine.lean) verify the cost of the resulting procedure.
+
+Run `python3 tests/check_decoder.py --factored 12` from this directory after building. The test generates isolated layer bits from partitions, sets every gap to one and compares [the executable Lean decoder](GraphCounts/FactoredDecode.lean) against direct Burnside sums for all orders through 12.
+
 ## A shorter schedule for the scaled counts
 
 [ShortDecode](GraphCounts/ShortDecode.lean) proves `BitLayer.Short.short_recovery` for a second executable decoder. It reads one prescribed bit of $N!a(N)$ per sampled order. For $m=n+1$ its Boolean input has length at most
@@ -715,6 +745,16 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [ShortParameters](GraphCounts/ShortParameters.lean) | Compute the shorter block boundaries and the selector in polynomial time. |
 | [ShortMachine](GraphCounts/ShortMachine.lean) | Recover the graph count from the shorter schedule with no small-layer table. |
 | [ShortCompleteness](GraphCounts/ShortCompleteness.lean) | Generate the shorter prefix and prove unary MP completeness with the new selector. |
+| [BinomialShift](GraphCounts/BinomialShift.lean) | Bound the power of two dividing a binomial coefficient and correct the carry in one observed bit. |
+| [LayerQuotient](GraphCounts/LayerQuotient.lean) | Factor out the known roots and project the quotient residues back to exact coefficients. |
+| [FactoredSchedule](GraphCounts/FactoredSchedule.lean) | Assign disjoint blocks with d evaluations per round at deficit d. |
+| [FactoredBit](GraphCounts/FactoredBit.lean) | Locate each quotient bit using the valuation of the binomial factor. |
+| [FactoredDecode](GraphCounts/FactoredDecode.lean) | Decode the prescribed bits of the scaled counts by modular interpolation. |
+| [FactoredBudget](GraphCounts/FactoredBudget.lean) | Bound the sample count and the full prefix with leading term n⁴/8. |
+| [FactoredParameters](GraphCounts/FactoredParameters.lean) | Compute query positions and sample indices uniformly on tape. |
+| [FactoredLift](GraphCounts/FactoredLift.lean) | Prove the polynomial cost of residue lifting with carry correction. |
+| [FactoredMachine](GraphCounts/FactoredMachine.lean) | Recover all layers and the graph count from the degree-reduced schedule. |
+| [FactoredCompleteness](GraphCounts/FactoredCompleteness.lean) | Prove the single-tape truth-table reductions and unary MP completeness. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
