@@ -3469,3 +3469,17 @@ import GraphCounts
 #print axioms GraphCounts.BitLayer.OnePass.Cut.phi_card_exp
 #print axioms GraphCounts.BitLayer.OnePass.Cut.phi_card_bits
 #print axioms GraphCounts.BitLayer.OnePass.Cut.product_scale
+#print axioms GraphCounts.BitLayer.OnePass.Cut.product_minor_rank
+#print axioms GraphCounts.BitLayer.OnePass.Cut.cp_block
+#print axioms GraphCounts.BitLayer.OnePass.Cut.copy_left
+#print axioms GraphCounts.BitLayer.OnePass.Cut.copy_both
+#print axioms GraphCounts.BitLayer.OnePass.Cut.letter_bound
+#print axioms GraphCounts.BitLayer.OnePass.Cut.copy_paired
+#print axioms GraphCounts.BitLayer.OnePass.Cut.copy_distance
+#print axioms GraphCounts.BitLayer.OnePass.Cut.cp_bound
+#print axioms GraphCounts.BitLayer.OnePass.Cut.odd_supply
+#print axioms GraphCounts.BitLayer.OnePass.Cut.replication_budget
+#print axioms GraphCounts.BitLayer.OnePass.Cut.absorb_class
+#print axioms GraphCounts.BitLayer.OnePass.Cut.product_lower
+#print axioms GraphCounts.BitLayer.OnePass.Cut.product_reindex
+#print axioms GraphCounts.BitLayer.OnePass.Cut.product_width

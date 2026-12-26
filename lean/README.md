@@ -295,6 +295,16 @@ A pointwise factor $2^{2^b}$ still forces $(n+1)w\ge 2^{2^r}$. In the code argum
 
 ### Approximating the terms by sums of products
 
+[PrimeCPScale](GraphCounts/PrimeCPScale.lean) proves `product_width`, the matching upper and lower bounds in one statement. For absolute positive constants $A,B$ and all sufficiently large integers $u\le n$, the least number $s$ of products needed for a factor $2^{\lfloor n^2/u\rfloor}$ satisfies
+$$
+2^{\lfloor \lfloor\sqrt u\rfloor/A\rfloor}\le s\le 2^{B\lfloor\sqrt u\rfloor}.
+$$
+The upper factors are nonnegative rational numbers. The lower bound allows arbitrary rational factors including negative ones. Each summand has one factor per length, depending only on the multiplicity of that length. The guarantee applies to every partition separately. There is no condition on inputs of other weights.
+
+For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
+
+At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
+
 For all sufficiently large integers $u$ and every $n\ge u$, [PrimeProductScale](GraphCounts/PrimeProductScale.lean) gives an explicit nonnegative rational sum of at most $2^{C\lfloor\sqrt u\rfloor}$ products of single-variable functions. On every partition of $n$ it is within a factor $2^{\lfloor n^2/u\rfloor}$ of the Burnside term. There is no requirement off this slice.
 
 Write $x_d$ for the count of multiples of $d$. Then $\sum_d\varphi(d)x_d=n$ and twice the orbit exponent is $\sum_d\varphi(d)x_d^2$ minus the number of odd cycles. Put $q=\lfloor n/u\rfloor$. Use the tangent at $qz_d$ for each square, with one product for each nonnegative vector $z$ of totient weight at most $n/q$. The choice $z_d=\lfloor x_d/q\rfloor$ loses at most $qn/2$ bits. [PrimeAffineProduct](GraphCounts/PrimeAffineProduct.lean) gives the integer slopes and rational coefficients.
@@ -1499,6 +1509,14 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeLogPhi](GraphCounts/PrimeLogPhi.lean) | Replace part sizes by totients in the entropy estimate. |
 | [PrimePhiEntropy](GraphCounts/PrimePhiEntropy.lean) | Bound the number of admissible tangent vectors. |
 | [PrimeProductScale](GraphCounts/PrimeProductScale.lean) | The uniform square-root exponent for the product upper bound. |
+| [PrimeCPRank](GraphCounts/PrimeCPRank.lean) | A sum of s products has rank at most s on every rectangular set of valid inputs. |
+| [PrimeCPBlock](GraphCounts/PrimeCPBlock.lean) | A single weight class suffices for an approximate lower bound. |
+| [PrimeCPCopies](GraphCounts/PrimeCPCopies.lean) | Amplify the separation quadratically by repeating both sides. |
+| [PrimeCPBound](GraphCounts/PrimeCPBound.lean) | A lower bound with losses independent of the repetition count. |
+| [PrimeCPOdds](GraphCounts/PrimeCPOdds.lean) | Build an odd alphabet with large totients using the second moment. |
+| [PrimeCPBudget](GraphCounts/PrimeCPBudget.lean) | Choose the replication count and absorb the polynomial weight loss. |
+| [PrimeCPLower](GraphCounts/PrimeCPLower.lean) | The uniform lower bound for products with rational factors of any signs. |
+| [PrimeCPScale](GraphCounts/PrimeCPScale.lean) | Matching upper and lower bounds for pointwise multiplicative approximation. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -748,3 +748,11 @@ import GraphCounts.PrimeLogWeight
 import GraphCounts.PrimeLogPhi
 import GraphCounts.PrimePhiEntropy
 import GraphCounts.PrimeProductScale
+import GraphCounts.PrimeCPRank
+import GraphCounts.PrimeCPBlock
+import GraphCounts.PrimeCPCopies
+import GraphCounts.PrimeCPBound
+import GraphCounts.PrimeCPOdds
+import GraphCounts.PrimeCPBudget
+import GraphCounts.PrimeCPLower
+import GraphCounts.PrimeCPScale
