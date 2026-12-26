@@ -837,3 +837,8 @@ import GraphCounts.PrimeNeighborWeights
 import GraphCounts.PrimeNeighborSum
 import GraphCounts.PrimeNeighborPeak
 import GraphCounts.PrimeLinearStability
+import GraphCounts.PrimeStarPoints
+import GraphCounts.PrimeStarCorners
+import GraphCounts.PrimeStarLeak
+import GraphCounts.PrimeStarTerms
+import GraphCounts.PrimeStarDrop

@@ -358,6 +358,8 @@ Varying the multiplicity of four produces two matrices close to the identity and
 
 [PrimeConstantError](GraphCounts/PrimeConstantError.lean) proves the lower bound $[2(1-\varepsilon)]^d$ for $n\ge1$, $0\le\varepsilon<1$ and $d(d+3)\le2n$. Take all subsets of lengths $2,\ldots,d+1$ and pad with ones. Normalizing the two binary values in each factor gives a product distribution. A flip average forces some distribution to give each word mass at least $(1-\varepsilon)^d$. Thus every fixed error below one half requires exponentially many products in $\sqrt n$.
 
+**Saving one term.** [PrimeStarDrop](GraphCounts/PrimeStarDrop.lean) gives a rational construction with exactly $p(n)-1$ terms at error $1/(1+\lfloor\sqrt{n-1}\rfloor)$ for $n\ge2$. Share the all-ones partition between $n-1$ products, pairing it with each partition with one longer cycle. Each product leaks at just two other weights $n-i,n+i$, all distinct. The uniform error is bounded on the entire unbounded domain.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1655,6 +1657,11 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeNeighborSum](GraphCounts/PrimeNeighborSum.lean) | Charges all off-diagonal one-coordinate replacements to a linear budget. |
 | [PrimeNeighborPeak](GraphCounts/PrimeNeighborPeak.lean) | Finds a strict weighted maximum for every valid partition. |
 | [PrimeLinearStability](GraphCounts/PrimeLinearStability.lean) | Preserves the full partition count for nonnegative error below one over 6n plus one. |
+| [PrimeStarPoints](GraphCounts/PrimeStarPoints.lean) | Splits the partitions into an all-ones center, its spokes and a remainder. |
+| [PrimeStarCorners](GraphCounts/PrimeStarCorners.lean) | Locates the four entries of each product on a spoke. |
+| [PrimeStarLeak](GraphCounts/PrimeStarLeak.lean) | Bounds leakage uniformly by disjointness of the off-diagonal weights. |
+| [PrimeStarTerms](GraphCounts/PrimeStarTerms.lean) | Factors each table into nonnegative rational local functions. |
+| [PrimeStarDrop](GraphCounts/PrimeStarDrop.lean) | Saves one term at an explicit inverse square root error. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
