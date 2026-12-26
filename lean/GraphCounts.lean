@@ -656,3 +656,14 @@ import GraphCounts.PrimeException
 import GraphCounts.PrimeSandwich
 import GraphCounts.PrimeCube
 import GraphCounts.PrimeGrowth
+import GraphCounts.PrimeDivisors
+import GraphCounts.PrimeThin
+import GraphCounts.PrimeBitBound
+import GraphCounts.PrimeSubexp
+import GraphCounts.PrimeAsymptotic
+import GraphCounts.PrimeHarmonic
+import GraphCounts.PrimeMoments
+import GraphCounts.PrimeStrata
+import GraphCounts.PrimeCertificate
+import GraphCounts.PrimeUniform
+import GraphCounts.PrimeTuned

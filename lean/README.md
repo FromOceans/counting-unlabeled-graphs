@@ -205,6 +205,27 @@ for every $X$, along with the corresponding bounds for calls. For the lower boun
 
 [PrimeCube](GraphCounts/PrimeCube.lean) proves $M\ge 2^k$ whenever $k\ge4$ and $n\ge(k+1)^3$. A prime between $k$ and $2k$ allows every subset of the first $k$ positive integers as a witness. [PrimeGrowth](GraphCounts/PrimeGrowth.lean) therefore rules out a polynomial call bound for this particular traversal even when the modulus depends on $n$. General algorithms are outside this lower bound.
 
+### Upper bounds below the partition scale
+
+[PrimeAsymptotic](GraphCounts/PrimeAsymptotic.lean) proves `below_partitions` for the actual cache and number of calls. For every pair of natural numbers $c,k$ and all sufficiently large $n$, simultaneously for all moduli,
+$$
+\max(M,C)^{c(1+\lambda(n))^k}\le 2^{\lfloor\sqrt n\rfloor},
+$$
+where $C$ is the number of calls and $\lambda$ is bit length. In particular $\log C=o(\sqrt n/(\log n)^k)$ for every fixed $k$. The proof uses only a dyadic divisor estimate, a squarefree decomposition and elementary integer inequalities.
+
+[PrimeUniform](GraphCounts/PrimeUniform.lean) and [PrimeTuned](GraphCounts/PrimeTuned.lean) sharpen the finite bound. Suppose $n\le2^{2d}$, $q\ge1$, $0\le b\le d$, and $L=q+\lambda(4\lambda(2d)+1)+1$. Then
+$$
+b+1+q(7+2L2^L)\le\sqrt{qd}\quad\Longrightarrow\quad
+\max(M,C)\le 2^{14(2d+3)^3 2^{d-b}}.
+$$
+[PrimeMoments](GraphCounts/PrimeMoments.lean) marks distinct prime divisors, gaining a factorial by repeated division. [PrimeStrata](GraphCounts/PrimeStrata.lean) groups the remaining indices by the bit length of their largest prime. Both the input-dependent choice in `tuned_bound` and the fallback for small inputs are verified.
+
+The following interpretation uses ordinary asymptotics. With $d=\lceil\lambda(n)/2\rceil$ take $q=\lfloor\lambda(d)/2\rfloor-5\lambda(\lambda(d))$ for large $d$. Then $qL2^L=O(\sqrt d/(\log d)^2)$ and $b\sim\sqrt{d\log_2 d/2}$ is attainable. Consequently
+$$
+\log\log C\le \tfrac12\log n-(\tfrac12-o(1))\sqrt{\log n\log\log n}.
+$$
+The unmarked logarithms are natural. These are bounds on recursive calls. Polynomial overhead per call using an ordered dictionary is a separate algorithmic argument. The [GraphCounting project by danil179](https://github.com/danil179/GraphCounting) uses a different grouping by rough parts and gives a formal logarithmic-cost bound.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -1259,6 +1280,17 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeSandwich](GraphCounts/PrimeSandwich.lean) | A common partition count controls both sides of the cache and call estimates. |
 | [PrimeCube](GraphCounts/PrimeCube.lean) | Every subset of the first k positive integers gives a key once n is at least the cube of k+1. |
 | [PrimeGrowth](GraphCounts/PrimeGrowth.lean) | The traversal exceeds every polynomial call bound, for any choice of modulus. |
+| [PrimeDivisors](GraphCounts/PrimeDivisors.lean) | Control the large square divisors and the integers with many divisors by a dyadic sum. |
+| [PrimeThin](GraphCounts/PrimeThin.lean) | An elementary sparse upper bound for the tail indices. |
+| [PrimeBitBound](GraphCounts/PrimeBitBound.lean) | Convert estimates for the two types of records to an explicit power of two. |
+| [PrimeSubexp](GraphCounts/PrimeSubexp.lean) | A uniform finite bound for keys and calls in terms of the input bit length. |
+| [PrimeAsymptotic](GraphCounts/PrimeAsymptotic.lean) | The logarithms of both counts are little-o of square root n divided by any fixed power of log n. |
+| [PrimeHarmonic](GraphCounts/PrimeHarmonic.lean) | Dyadic prime counts give an integer reciprocal sum bound. |
+| [PrimeMoments](GraphCounts/PrimeMoments.lean) | Repeated marking of a prime divisor gives a factorial saving. |
+| [PrimeStrata](GraphCounts/PrimeStrata.lean) | Group the admissible indices by the bit length of their largest prime factor. |
+| [PrimeCertificate](GraphCounts/PrimeCertificate.lean) | An explicit certificate checks all bit lengths by factorial inequalities. |
+| [PrimeUniform](GraphCounts/PrimeUniform.lean) | One uniform parameter supplies the whole certificate. |
+| [PrimeTuned](GraphCounts/PrimeTuned.lean) | An automatic finite bound for the executable cache and calls, including small inputs. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
