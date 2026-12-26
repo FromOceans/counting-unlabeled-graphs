@@ -270,15 +270,22 @@ Then $b+4q+F(d,q)\le\lfloor\sqrt{qd}\rfloor$ implies $C\le 2^{14(2d+3)^3 2^{d-b}
 
 ### Pointwise approximation on partitions
 
-[PrimeMatchSharp](GraphCounts/PrimeMatchSharp.lean) proves `tree_precision`. For $2^D\le u\le n$ and $\lambda(D)\ge32$ there is a $j$ with
+[PrimeWireSharp](GraphCounts/PrimeWireSharp.lean) proves `wire_scale` for the least rational read-once binary tree width $w$ attaining approximation factor $2^{\lfloor n^2/u\rfloor}$ on every valid partition. It also proves that this minimum is attained. Let $2^D\le u\le 2^{D+1}$, $u\le n$, $\lambda(D)\ge64$, $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. There are integers $a,b$ with
 $$
-D\le 2j+\lfloor\sqrt{Dt}\rfloor+43k.
+2^{2^a}\le w\le 2^{2^b},\qquad
+D\le 2a+\lfloor\sqrt{Dt}\rfloor+43k,\qquad
+2b+\lfloor\sqrt{Dt}\rfloor\le D+100k.
 $$
-Any read-once rational binary contraction tree that approximates each valid partition within the factor $2^{\lfloor n^2/u\rfloor}$ has width at least $2^{2^j}$. Here $t=\lambda(D)+\lambda(\lambda(D))$ and $k=\lfloor\sqrt{D/t}\rfloor$. At $u=n$, `tree_exponential_error` allows a factor $2^n$.
+Both bounds are uniform in $n$. The lower bound [PrimeMatchSharp](GraphCounts/PrimeMatchSharp.lean) also works for $\lambda(D)\ge32$ and $2^D\le u\le n$. At $u=n$ the error factor is $2^n$.
 
 If $at$ and $bt$ are separated, the shorter length $t$ is opposite at least one of them. Choose a common orientation and replace the other length by copies of $t$ of the same total weight. This restores the missing prime in the distance estimate. Work inside a single original weight class so that every matrix entry is a legal partition, even when $n$ is arbitrarily large compared with $u$.
 
-[PrimeRoundPlan](GraphCounts/PrimeRoundPlan.lean) proves `approximation_exists` for every $1\le u\le n$. One binary hierarchy works simultaneously for every partition of $n$. For $S=2u$ the retained lengths have height at most $\lambda(S)(\lambda(S)+1)$, counting vertices. Larger lengths retain their within-length factors. The exponent loss from rounding plus omitted cross terms is at most $3n^2/(8u)$ by [PrimeRoundTotal](GraphCounts/PrimeRoundTotal.lean). This proves the accuracy of the recursion. A width bound also needs a bound on all messages and an implementation by bilinear gates.
+[PrimeRoundPlan](GraphCounts/PrimeRoundPlan.lean) proves `approximation_exists` for every $1\le u\le n$. One binary hierarchy works simultaneously for every partition of $n$. For $S=2u$ the retained lengths have height at most $\lambda(S)(\lambda(S)+1)$, counting vertices. Larger lengths retain their within-length factors. The exponent loss from rounding plus omitted cross terms is at most $3n^2/(8u)$ by [PrimeRoundTotal](GraphCounts/PrimeRoundTotal.lean). This proves the accuracy of the recursion.
+For the upper bound let $H=\lambda(S)(\lambda(S)+1)$, let $h\le H$ be the actual height and put $Q=32hu$. At each node a mass index has at most $4S+1$ values. For each strict ancestor one vector is stored. Dividing entries by their common step gives a smooth partition of bounded weight. By [PrimeRoundMessage](GraphCounts/PrimeRoundMessage.lean) the number of messages is at most
+$$
+(4S+1)\,\mathrm{principal}\bigl(16Q(\lambda(S)+1)\bigr)^H.
+$$
+[PrimeWireTree](GraphCounts/PrimeWireTree.lean) encodes a message by a basis vector, with its rational coefficient carrying the local weight. A bilinear gate reads the two children, evaluates the current cross term and rounds the remaining coordinates for the parent. [PrimeWireUpper](GraphCounts/PrimeWireUpper.lean) adds the scalar leaves and verifies the output using the same `ApproxPartitions` predicate as the lower bound. [PrimeWireBudget](GraphCounts/PrimeWireBudget.lean) bounds the displayed width using the exact algorithm at dyadic parameter $D+4\lambda(D)$.
 
 The independent test in [check_width.py](tests/check_width.py) checks rounding and truncation separately on 1,346 inputs including 240 large-multiplicity stress tests.
 
@@ -1548,6 +1555,17 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeSplitBuild](GraphCounts/PrimeSplitBuild.lean) | Splices two nonempty sets of lengths at a prime threshold. |
 | [PrimeSplitHeight](GraphCounts/PrimeSplitHeight.lean) | Bounds the height by binary search on each successive prime. |
 | [PrimeRoundPlan](GraphCounts/PrimeRoundPlan.lean) | Constructs one hierarchy for all partitions and proves approximation_exists. |
+| [PrimePhiRatio](GraphCounts/PrimePhiRatio.lean) | Bounds the ratio of length to totient by a bit length plus one. |
+| [PrimeRoundBag](GraphCounts/PrimeRoundBag.lean) | Recovers vector entries from a smooth partition and compares its count to the principal term. |
+| [PrimeRoundChannel](GraphCounts/PrimeRoundChannel.lean) | Proves the normalized charge and the cardinality bound for one ancestor. |
+| [PrimeRoundMessage](GraphCounts/PrimeRoundMessage.lean) | Counts the full message using one shared mass index. |
+| [PrimeWireGate](GraphCounts/PrimeWireGate.lean) | Realizes finite deterministic transitions by rational bilinear maps. |
+| [PrimeWireMerge](GraphCounts/PrimeWireMerge.lean) | Computes a cross term and forwards the remaining ancestor vectors. |
+| [PrimeWireTree](GraphCounts/PrimeWireTree.lean) | Compiles a hierarchy with limited mass into a contraction of bounded width. |
+| [PrimeWireScalar](GraphCounts/PrimeWireScalar.lean) | Appends the remaining scalar factors without widening the tree. |
+| [PrimeWireUpper](GraphCounts/PrimeWireUpper.lean) | Proves existence of a rational tree at each precision for all graph orders. |
+| [PrimeWireBudget](GraphCounts/PrimeWireBudget.lean) | Absorbs the cost of extra vectors and mass indices into a dyadic shift. |
+| [PrimeWireSharp](GraphCounts/PrimeWireSharp.lean) | Bounds the least attained width from both sides uniformly in graph order. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

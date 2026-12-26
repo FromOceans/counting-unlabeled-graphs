@@ -775,3 +775,14 @@ import GraphCounts.PrimeRoundValue
 import GraphCounts.PrimeSplitBuild
 import GraphCounts.PrimeSplitHeight
 import GraphCounts.PrimeRoundPlan
+import GraphCounts.PrimePhiRatio
+import GraphCounts.PrimeRoundBag
+import GraphCounts.PrimeRoundChannel
+import GraphCounts.PrimeRoundMessage
+import GraphCounts.PrimeWireGate
+import GraphCounts.PrimeWireMerge
+import GraphCounts.PrimeWireTree
+import GraphCounts.PrimeWireScalar
+import GraphCounts.PrimeWireUpper
+import GraphCounts.PrimeWireBudget
+import GraphCounts.PrimeWireSharp
