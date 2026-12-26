@@ -422,3 +422,8 @@ import GraphCounts.BinaryValue
 import GraphCounts.LiftCertificate
 import GraphCounts.ExponentialEquivalence
 import GraphCounts.RankWitness
+import GraphCounts.DecisionBits
+import GraphCounts.SplitWitness
+import GraphCounts.MiddleBit
+import GraphCounts.TaggedWitness
+import GraphCounts.ThresholdDecision

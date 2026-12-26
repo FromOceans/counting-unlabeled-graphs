@@ -30,6 +30,27 @@ $$
 
 For the converse, [ExponentialEquivalence](GraphCounts/ExponentialEquivalence.lean) puts the function $x\mapsto n!a(n)$ for $n=\operatorname{value}(x)$ in the binary counting class. [LiftCertificate](GraphCounts/LiftCertificate.lean) checks the first $2n^2$ bits of a $2s^2$-bit witness and requires a zero suffix. On canonical numerals [BinaryValue](GraphCounts/BinaryValue.lean) gives $s\le 2n+1$, so a deterministic exponential-time evaluation yields the unary result after division by $n!$. In both models a deterministic output $m$ is itself a witness count. Use a fixed width bounding the output length and accept precisely the numerals smaller than $m$. The equivalences leave open whether the classes coincide.
 
+## Decision characterizations
+
+[DecisionBits](GraphCounts/DecisionBits.lean), [MiddleBit](GraphCounts/MiddleBit.lean) and [ThresholdDecision](GraphCounts/ThresholdDecision.lean) prove the following statements for the classes defined in this library. The bit positions start at zero.
+
+$$
+a\in\mathrm{FP}_1
+\quad\Longleftrightarrow\quad \mathrm{P}_1=\mathrm{MP}_1
+\quad\Longleftrightarrow\quad \mathrm{E}=\mathrm{MiddleE}.
+$$
+
+$$
+\mathrm{E}\subseteq \mathrm{NE}\subseteq \mathrm{MajorityE}
+\subseteq \mathrm{MiddleE}=\mathrm{BitE}.
+$$
+
+* `BitE` tests a uniformly computed bit of an exponential witness count. The index is produced in unary. In `MiddleE` the verifier has exactly $2k$ witness bits and the tested position is always $k$, where $k$ is a fixed polynomial in $s=2^{|x|}$.
+* Given a count $m$ on $q$ bits and a desired position $j\le p$, take $k=q+p$. Append $q+2p$ bits encoding any integer below $2^{k-j}$. The new count is $m2^{k-j}$, whose bit $k$ is the original bit $j$. [SplitWitness](GraphCounts/SplitWitness.lean) proves the product rule and charges the block reads.
+* `MajorityE` accepts ties. It coincides with comparison against any uniformly computed threshold $1\le t\le 2^q$. A final tag bit selects the original verifier or a block accepting $2^q-t$ strings. The sum $m+2^q-t$ reaches half the enlarged witness space exactly when $m\ge t$, and is always below $2^{q+1}$. Taking $t=1$ covers existential acceptance.
+
+Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which implies $\mathrm{E}\ne\mathrm{MiddleE}$. The last separation is necessary and sufficient for superpolynomial graph counting by `Padding.middle_hardness_iff`. No strictness of the inclusions or separation is assumed in the equivalence. The middle bit concerns a transformed verifier. It does not fix the position of the queried bit of the graph sequence itself.
+
 ## Direct histogram enumeration
 
 [UniformFamilies](GraphCounts/UniformFamilies.lean) proves `families_large` from the graph counting hypothesis and uniform access to the group sizes, target statistics and correction factor. It removes the coordinate scan hypothesis of `Scan.families`. [CoordinateCube](GraphCounts/CoordinateCube.lean) splits off a fresh key by a bijection. [CubeMachine](GraphCounts/CubeMachine.lean) compiles the resulting two loops and skips keys that occur later. The candidate list has fixed length, while the number of distinct keys may vary with the input.
@@ -610,6 +631,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [LiftCertificate](GraphCounts/LiftCertificate.lean) | Simulate a unary certificate test on any binary representation of the input. |
 | [ExponentialEquivalence](GraphCounts/ExponentialEquivalence.lean) | Exhibit a single binary counting problem witnessing the converse. |
 | [RankWitness](GraphCounts/RankWitness.lean) | Count fixed-width numerals below the deterministic output and prove both class equalities equivalent to fast graph counting. |
+| [DecisionBits](GraphCounts/DecisionBits.lean) | Equate graph counting with decision of unary and exponential counting bits. |
+| [SplitWitness](GraphCounts/SplitWitness.lean) | Read two certificate blocks and prove the product formula for their joint count. |
+| [MiddleBit](GraphCounts/MiddleBit.lean) | Shift a specified bit to exactly half the certificate length. |
+| [TaggedWitness](GraphCounts/TaggedWitness.lean) | Use a final tag to add counts on a common witness space. |
+| [ThresholdDecision](GraphCounts/ThresholdDecision.lean) | Place existential and majority acceptance inside the middle-bit class. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
