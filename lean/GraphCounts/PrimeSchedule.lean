@@ -29,14 +29,16 @@ theorem past_prefix (e : BulkDP.order B = P ++ t::Q)
 
 def vector (J : List ℕ) (L : List ℕ) := J.map (fun j => F j L)
 
-theorem schedule_width (X : ℕ) (A : Finset (List ℕ))
+theorem schedule_of {α : Type} [Fintype α] (packKey : List ℕ → α)
+    (sound : ∀ {L R : List ℕ} {j : ℕ}, Past n (boundary t) L → Past n (boundary t) R →
+      packKey L = packKey R → 0 < j → word j ≤ boundary t → F j L = F j R) (A : Finset (List ℕ))
     (e : BulkDP.order B = P ++ t::Q)
     (s : ∀ L ∈ A, L.sum ≤ n) (a : ∀ L ∈ A, ∀ i ∈ L, i ∈ P) :
     (A.image (vector ((t::Q) ++ [1]))).card ≤
-      ((n+2)^(n/(X+1)) * (n+1)^(2*(bins X).card*((boundary t).length+1))) * (n+1)^4 := by
-  let g := fun L => (key X n (boundary t) L,short n L)
+      Fintype.card α * (n+1)^4 := by
+  let g := fun L => (packKey L,short n L)
   apply le_trans (image_bound _ _ g ?_)
-  · rw [Fintype.card_prod,key_card,Fintype.card_fun,Fintype.card_fin,Fintype.card_fin]
+  · rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,Fintype.card_fin]
   intro L h R k z
   have u := past_prefix e (s L h) (a L h)
   have v := past_prefix e (s R k) (a R k)
@@ -49,10 +51,19 @@ theorem schedule_width (X : ℕ) (A : Finset (List ℕ))
     · simp at b; omega
   by_cases r : 4 < j
   · have p : j ∈ t::Q := by simpa [show j ≠ 1 by omega] using hj
-    exact key_sound u v (X := X) (congrArg Prod.fst z) l (future_order e p r)
+    exact sound u v (congrArg Prod.fst z) l (future_order e p r)
   · have w := congrArg Fin.val (congrFun (congrArg Prod.snd z) ⟨j-1,by omega⟩)
     have hL := (F_bounds j L l (fun _ h => (u.valid _ h).1)).2.trans u.size
     have hR := (F_bounds j R l (fun _ h => (v.valid _ h).1)).2.trans v.size
     simpa only [g,short,show j-1+1=j by omega,min_eq_right hL,min_eq_right hR] using w
+
+theorem schedule_width (X : ℕ) (A : Finset (List ℕ))
+    (e : BulkDP.order B = P ++ t::Q)
+    (s : ∀ L ∈ A, L.sum ≤ n) (a : ∀ L ∈ A, ∀ i ∈ L, i ∈ P) :
+    (A.image (vector ((t::Q) ++ [1]))).card ≤
+      ((n+2)^(n/(X+1)) * (n+1)^(2*(bins X).card*((boundary t).length+1))) * (n+1)^4 := by
+  rw [← key_card]
+  apply schedule_of (key X n (boundary t)) _ A e s a
+  exact fun u v => key_sound u v
 
 end GraphCounts.BitLayer.OnePass.Cut

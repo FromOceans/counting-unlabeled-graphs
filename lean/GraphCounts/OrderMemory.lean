@@ -52,9 +52,14 @@ theorem last_stage (h : ∀ q ∈ A, Reach n q) (u : ∀ q ∈ A, q.1 = [1]) :
     exact mem_image.mpr ⟨F 1 L,mem_range.mpr (by omega),rfl⟩
   exact (card_le_card v).trans (card_image_le.trans_eq (card_range _))
 
-theorem stages_bound (X : ℕ) (T P : List ℕ) (e : BulkDP.order n = P ++ T)
+def StageLimit (n W : ℕ) :=
+  ∀ {t : ℕ} {P Q : List ℕ} (S : Finset (List ℕ)), BulkDP.order n = P ++ t::Q →
+    (∀ L ∈ S, L.sum ≤ n) → (∀ L ∈ S, ∀ i ∈ L, i ∈ P) →
+    (S.image (state n ((t::Q) ++ [1]))).card ≤ W
+
+theorem stages_bound_of {W : ℕ} (lim : StageLimit n W) (T P : List ℕ) (e : BulkDP.order n = P ++ T)
     (h : ∀ q ∈ A, Reach n q) (u : ∀ q ∈ A, q.1 <:+ T ++ [1]) :
-    A.card ≤ T.length * widthBound n X + (n+1)^2 := by
+    A.card ≤ T.length * W + (n+1)^2 := by
   induction T generalizing P A with
   | nil =>
     simp only [List.length_nil,zero_mul,zero_add]
@@ -66,13 +71,13 @@ theorem stages_bound (X : ℕ) (T P : List ℕ) (e : BulkDP.order n = P ++ T)
   | cons t T ih =>
     let J := (t::T) ++ [1]
     let p := fun q : OnePass.Key => q.1 = J
-    have left : (A.filter p).card ≤ widthBound n X := by
+    have left : (A.filter p).card ≤ W := by
       have eq : OnePass.order n = P ++ J := by simp [OnePass.order,e,J]
       obtain ⟨S,s,a,l⟩ := realize_stage eq
         (A := A.filter p) (fun q hq => h q (mem_filter.mp hq).1)
         (fun _ hq => (mem_filter.mp hq).2)
-      exact l.trans (states_bound X S e s a)
-    have right : (A.filter (fun q => ¬p q)).card ≤ T.length * widthBound n X + (n+1)^2 := by
+      exact l.trans (lim S e s a)
+    have right : (A.filter (fun q => ¬p q)).card ≤ T.length * W + (n+1)^2 := by
       apply ih (P++[t]) (by simpa using e) (fun q hq => h q (mem_filter.mp hq).1)
       intro q hq
       obtain ⟨ha,hb⟩ := mem_filter.mp hq
@@ -80,8 +85,8 @@ theorem stages_bound (X : ℕ) (T P : List ℕ) (e : BulkDP.order n = P ++ T)
     rw [← filter_card_add_filter_neg_card_eq_card p,List.length_cons,Nat.succ_mul]
     omega
 
-theorem cache_size (n m X : ℕ) :
-    (evaluate n m).2.size ≤ (n+3)*widthBound n X + (n+1)^2 := by
+theorem cache_size_of (n m W : ℕ) (lim : StageLimit n W) :
+    (evaluate n m).2.size ≤ (n+3)*W + (n+1)^2 := by
   let M := (evaluate n m).2
   have h : ∀ q ∈ M.keys.toFinset, Reach n q :=
     fun q hq => evaluate_legal n m q (Std.HashMap.mem_keys.mp (List.mem_toFinset.mp hq))
@@ -89,10 +94,21 @@ theorem cache_size (n m X : ℕ) :
     intro q hq
     obtain ⟨_,P,_,e,_⟩ := h q hq
     exact ⟨P,e.symm⟩
-  have z := stages_bound X (BulkDP.order n) [] rfl h a
+  have z := stages_bound_of lim (BulkDP.order n) [] rfl h a
   have p : (BulkDP.order n).Perm (List.range' 2 (n+3)) := List.mergeSort_perm _ _
   rw [List.toFinset_card_of_nodup Std.HashMap.nodup_keys,Std.HashMap.length_keys,
     p.length_eq,List.length_range'] at z
   exact z
+
+theorem stages_bound (X : ℕ) (T P : List ℕ) (e : BulkDP.order n = P ++ T)
+    (h : ∀ q ∈ A, Reach n q) (u : ∀ q ∈ A, q.1 <:+ T ++ [1]) :
+    A.card ≤ T.length * widthBound n X + (n+1)^2 := by
+  apply stages_bound_of _ T P e h u
+  exact fun S r s a => states_bound X S r s a
+
+theorem cache_size (n m X : ℕ) :
+    (evaluate n m).2.size ≤ (n+3)*widthBound n X + (n+1)^2 := by
+  apply cache_size_of
+  exact fun S r s a => states_bound X S r s a
 
 end GraphCounts.BitLayer.OnePass.Cut

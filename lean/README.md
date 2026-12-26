@@ -151,6 +151,23 @@ $$
 $$
 The Python test independently counts keys and calls by breadth-first enumeration. For example, order 30 makes 6,946 calls. These are counts of recursive operations. The cost of arithmetic, list operations and hash table access remains separate.
 
+### One full histogram suffices
+
+Let $P(t)$ denote the largest prime factor, with $P(1)=1$. Write $D_2(X)$ for the number of positive $t$ with $tP(t)^2\le X$. [PrimeSavings](GraphCounts/PrimeSavings.lean) proves that the bounds for both the cache and the calls also hold with
+$$
+W'=(n+2)^{\lfloor n/(X+1)\rfloor}
+(n+1)^{D(X)+(1+2\,\mathrm{bitlength}(n+4))D_2(X)+5}.
+$$
+After matching a leading prime, every tail product $t$ has two preceding factors at least $P(t)$. This accounts for the smaller tables. At the root, suppose the boundary and the query both start with $p$. For a tied word $pu$, the shared histogram returns $\gcd(u,pv)$ where $v$ is the query tail. Recursion supplies the sum of $\gcd(u,v)$ over ties. Those two gcds coincide unless $u$ itself starts with $p$. [PrimeRepeat](GraphCounts/PrimeRepeat.lean) corrects just these exceptions from a smaller table.
+
+[PrimeLift](GraphCounts/PrimeLift.lean) proves the finite estimate
+$$
+D_2(X)\le \Psi(X,Y)+D(X)\,\mathrm{bitlength}(X)/\pi(Y) \qquad(Y\ge 2)
+$$
+where $\Psi$ counts positive integers through $X$ with all prime factors at most $Y$. Multiply each nonsmooth deep index by any prime up to $Y$. Every product is an ordinary index with at most $\mathrm{bitlength}(X)$ preimages.
+
+For clarity, the asymptotic argument that follows is analytic. Take $Y=\lfloor(\log X)^4\rfloor$. Rankin's bound with exponent $7/8$ gives $\Psi(X,Y)\le X^{7/8}\exp(O(Y^{1/8}))$ by bounding the logarithm of the Euler product by a constant times $\sum_{j\le Y}j^{-7/8}$. Products of nine primes at most $X^{1/10}$ give $D(X)\gg X^{9/10}/(\log X)^9$ by unique factorization and the prime number theorem. Thus $D_2(X)\log X=o(D(X))$. For $\log X=\Theta(\log n)$, the new exponent on $n+1$ is $(1+o(1))D(X)$.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -1185,6 +1202,11 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [OrderMemory](GraphCounts/OrderMemory.lean) | A uniform bound on the actual hash map size, including the final stage. |
 | [OrderCharge](GraphCounts/OrderCharge.lean) | An exact weighted count of expansions through all sibling calls. |
 | [OrderWork](GraphCounts/OrderWork.lean) | The exact expansion count and a finite bound on recursive calls. |
+| [PrimeDeep](GraphCounts/PrimeDeep.lean) | After the first match every index t satisfies t times the square of its largest prime factor at most X. |
+| [PrimeRepeat](GraphCounts/PrimeRepeat.lean) | A correction for repeated leading primes allows one shared first histogram. |
+| [PrimeCompact](GraphCounts/PrimeCompact.lean) | A compact description of all future gcd sums. |
+| [PrimeSavings](GraphCounts/PrimeSavings.lean) | Bounds on actual keys and calls using a single full histogram. |
+| [PrimeLift](GraphCounts/PrimeLift.lean) | A finite comparison of deep and ordinary index sets through prime multiplication. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
