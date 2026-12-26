@@ -142,6 +142,15 @@ Here `movement` charges decreases of lower endpoints and increases of upper endp
 * `python3 -B tests/check_sparse.py 30 --random 3 --hybrid --exhaustive` compares the two exact plans on each layer before seeing answers and reuses safety gaps. Through layer 30 it needs 32,330 reads at 42,803 positions, with last order 66,806.
 * `python3 -B tests/check_balance.py --trials 1500` checks the inverse bound, the depth increments, the sorted inequalities and the potential recurrence on 19,540 blocks. The smallest cases also use direct enumeration of the difference group.
 
+## A single subtotal for both tails
+
+[ExcessBulk](GraphCounts/ExcessBulk.lean) sums **all** types of excess $W=\sum_i(i-4)_+m_i\le B$. This subtotal contains the high terms and agrees with the low prediction modulo its precision. If $d-k\le B+2$, every type qualifies, since $W>0$ implies $d-k\ge W+2$. [BulkWindow](GraphCounts/BulkWindow.lean) supplies a sound sparse frame. [BulkDecoder](GraphCounts/BulkDecoder.lean) proves the triangular reduction with a supplied table (`bulkRead_ok`) or internal enumeration (`bulkRun_ok`). It also proves `no_queries` for budgets covering all columns.
+
+* `python3 -B tests/check_bulk.py 30 --lean` compares a dynamic program in prime-factor order with direct enumeration and the Lean implementation. The default squared bit-length budget closes 462 of 465 columns, leaving 383 reads compared with 32,330 before this shortcut. All 406 columns through layer 28 close.
+* `python3 -B tests/check_bulk.py 12 --budget 2 --lean` exercises a smaller budget and needs 1,103 reads spread across 28 columns. Unused answers are set to one.
+
+These are query counts with preprocessing. Internal enumeration runs in polynomial time for budgets $O(\log^2 d)$. The independent dynamic program can accommodate larger budgets by processing lengths at least five on at most $5B$ points before adding the three small lengths. No time bound for that implementation is formalized here.
+
 ## Computing both ends before querying
 
 [TwoSided](GraphCounts/TwoSided.lean) proves `Excess.both_ok`. It generates the restricted cycle lists, sums the terms at both ends and uses ordinary triangular samples only for the middle interval. [ExcessFloor](GraphCounts/ExcessFloor.lean) supplies the lower estimate. With $r=d-k$, $5r\le k$, and $W$ as below,
@@ -1106,6 +1115,9 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [SparseAmortized](GraphCounts/SparseAmortized.lean) | Sum the position bound through an entire layout. |
 | [SparseOverhead](GraphCounts/SparseOverhead.lean) | Bound the last scheduled order after all isolation gaps. |
 | [SparseEnvelope](GraphCounts/SparseEnvelope.lean) | Derive a uniform order bound from a bound on endpoint variation. |
+| [ExcessBulk](GraphCounts/ExcessBulk.lean) | Sum all admitted cycle types once and prove when the subtotal equals the whole coefficient. |
+| [BulkWindow](GraphCounts/BulkWindow.lean) | Use the same subtotal for the lower residue and upper offset, closing complete columns. |
+| [BulkDecoder](GraphCounts/BulkDecoder.lean) | Recover graph counts from the shared subtotal and prove the criterion for zero queries. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

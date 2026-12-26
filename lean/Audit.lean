@@ -2928,3 +2928,17 @@ import GraphCounts
 #print axioms GraphCounts.BitLayer.Sparse.overhead_le
 #print axioms GraphCounts.BitLayer.Sparse.extras_le
 #print axioms GraphCounts.BitLayer.Sparse.order_with_variation
+#print axioms GraphCounts.BitLayer.Excess.waste_bound
+#print axioms GraphCounts.BitLayer.Excess.bulk_full
+#print axioms GraphCounts.BitLayer.Excess.bulk_mono
+#print axioms GraphCounts.BitLayer.Excess.bulk_le
+#print axioms GraphCounts.BitLayer.Excess.offset_le_bulk
+#print axioms GraphCounts.BitLayer.Excess.bulk_low
+#print axioms GraphCounts.BitLayer.Excess.roof_le
+#print axioms GraphCounts.BitLayer.Excess.upper_valid
+#print axioms GraphCounts.BitLayer.Excess.lower_valid
+#print axioms GraphCounts.BitLayer.Excess.bulk_sound
+#print axioms GraphCounts.BitLayer.Excess.bulkRead_ok
+#print axioms GraphCounts.BitLayer.Excess.bulkRun_ok
+#print axioms GraphCounts.BitLayer.Excess.bulk_subset
+#print axioms GraphCounts.BitLayer.Excess.no_queries

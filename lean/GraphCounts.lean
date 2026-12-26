@@ -607,3 +607,6 @@ import GraphCounts.SparseBudget
 import GraphCounts.SparseAmortized
 import GraphCounts.SparseOverhead
 import GraphCounts.SparseEnvelope
+import GraphCounts.ExcessBulk
+import GraphCounts.BulkWindow
+import GraphCounts.BulkDecoder
