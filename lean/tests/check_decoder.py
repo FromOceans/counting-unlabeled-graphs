@@ -83,19 +83,51 @@ def samples(n, short, factored):
     return data.decode("ascii"), used
 
 
+def tapered_samples(n):
+    """Build the intervals in order, counting each pass separately."""
+    data = bytearray(b"1") * 256
+    used = 0
+    for d in range(1, n + 1):
+        row = coefficients(d)
+        pad = (2*d).bit_length() - 1
+        offset = comb(d+1, 2) - pad
+        for t in range(d):
+            # Direct upper bound on the remaining bits at this support.
+            support = d+1+t
+            end = d+1 + d.bit_length()*support + ((d+4)//2)*(t+1)
+            for h in range(0 if t == 0 else previous, end+pad):
+                for _ in range(d-t):
+                    order = len(data)
+                    scale = comb(order, support)
+                    shift = (scale & -scale).bit_length() - 1
+                    value = sum(c * comb(order, i) for i, c in enumerate(row) if c)
+                    data.append(48 + ((value >> (offset+h+shift)) & 1))
+                    used += 1
+            previous = end
+        data.extend(b"1" * (64*(2*d+3)))
+    if len(data) != used + 64*(n+2)**2:
+        raise ArithmeticError("Incorrect prefix length")
+    return data.decode("ascii"), used
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, nargs="?", default=6, help="largest order to check")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--taper", action="store_true", help="retire columns at their precision bound")
     mode.add_argument("--factored", action="store_true", help="use the degree-reduced schedule")
     mode.add_argument("--short", action="store_true", help="use the shorter significant-bit schedule")
     args = parser.parse_args()
     if args.n < 0:
         parser.error("The order must be nonnegative")
-    bits, used = samples(args.n, args.short, args.factored)
+    bits, used = (tapered_samples(args.n) if args.taper
+                  else samples(args.n, args.short, args.factored))
     module = "ShortDecode" if args.short else "QuarticDecode"
     namespace = "GraphCounts.BitLayer.Short" if args.short else "GraphCounts.BitLayer"
-    if args.factored:
+    if args.taper:
+        module = "TaperDecode"
+        namespace = "GraphCounts.BitLayer.Taper"
+    elif args.factored:
         module = "FactoredDecode"
         namespace = "GraphCounts.BitLayer.Factored"
     expected = [count(i) for i in range(args.n + 1)]

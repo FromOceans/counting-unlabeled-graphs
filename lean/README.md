@@ -112,6 +112,51 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Retiring coefficients at their individual precision bounds
+
+The [shrinking schedule](GraphCounts/TaperCompleteness.lean) gives a uniform polynomial-time reduction from $a(n)$ to one prescribed bit of $N!a(N)$ at each order $N$. The position depends only on $N$. Its bit language is complete for the formal unary MP class under single-tape truth-table reductions. These are scaled counts. A bit of the unscaled integer $a(N)$ would be a different oracle.
+
+Let $m=n+1$ and write $\lambda(x)$ for the binary length of $x$. The number $S_m$ of required samples satisfies
+
+$$
+m^4-m \le 16 S_m \le m^4 + (20\lambda(2m)+20)m^3.
+$$
+
+[The finite bounds](GraphCounts/TaperBudget.lean) also account for $64(m+1)^2$ unused positions in the reply prefix. The four schedules below all recover $a(12)=165091172592$. The leading coefficient measures the sample count as $n$ grows. It does not describe the running time.
+
+| Decoder | Leading sample term | Required samples at order 12 |
+| --- | --- | ---: |
+| [Full degree](GraphCounts/QuarticDecode.lean) | $2n^4$ | 51,440 |
+| [Significant bits](GraphCounts/ShortDecode.lean) | $n^4/4$ | 21,705 |
+| [Known roots](GraphCounts/FactoredDecode.lean) | $n^4/8$ | 10,924 |
+| [Shrinking degree](GraphCounts/TaperDecode.lean) | $n^4/16$ | 8,226 |
+
+**Why the degree can shrink.** Let $P_d$ be the normalized deficit-$d$ layer in the binomial basis. Set $s=\binom{d+1}{2}$, $p=\lambda(2d)-1$ and $c_i=2^p [\binom{X}{i}](P_d/2^s)$, where brackets extract a binomial-basis coefficient. Only $d+1\le i\le 2d$ can occur for $d>0$. At support $i=d+k$, [TaperBounds](GraphCounts/TaperBounds.lean) proves
+
+$$
+ c_{d+k}<2^{p+A+Bk},\qquad
+ A=d\lambda(d)+d+1,\qquad B=\lfloor(d+4)/2\rfloor+\lambda(d).
+$$
+
+Indeed the orbit bound $2E+id\le i^2+2i$ gives $E+id-\binom i2-s\le d+k\lfloor(d+4)/2\rfloor$. Pairing the factors of $i!$ in opposite orders gives $i!\le (d+1)^i\le 2^{i\lambda(d)}$. Combining the bounds yields the stated precision. After the first $k$ coefficients are exact, they can be subtracted before interpolating the rest.
+
+**One pass.** At the first active support $l$, the stored residue for column $i\ge l$ has $h+v_2\binom il$ bits. Earlier columns are exact. Let $F(N)=\sum_i\binom Ni c_i$, and let $L(N)$ use the stored values. Write $u_i$ for the next unknown bit of column $i$. With $q=h+v_2\binom Nl$, [TaperParity](GraphCounts/TaperParity.lean) and [TaperRow](GraphCounts/TaperRow.lean) give
+
+$$
+ F(N)-L(N)\equiv 2^q\sum_{i=l}^{2d}\binom{N-l}{i-l}u_i
+ \pmod{2^{q+1}}.
+$$
+
+To see this, expand the omitted part of each column and use $\binom Ni\binom il=\binom Nl\binom{N-l}{i-l}$. After removing powers of two, both odd factors are one modulo two. The congruence makes all bits below $q$ identical. The XOR of bit $q$ of the two evaluations supplies the right-hand parity. [TaperBit](GraphCounts/TaperBit.lean) reads the bit of $F(N)$ at position $\binom N2-Nd+s-p+q$ of the scaled count. Consecutive orders give an invertible binomial system modulo two by finite differences. This recovers all $2d-l+1$ new bits.
+
+**Changing the first active column.** Initially $h=0$, and all requested residues are zero because $v_2\binom il\le p$. At $l=d+k$ stop when $h=p+A+Bk$. Column $l$ is then exact. Reset $h$ to $A+Bk$ and advance $l$ by one. The new precisions fit inside the residues already stored. This is the invariant proved by `Taper.transfer`. The first stage costs $A+B+p$ passes and every subsequent stage costs $B+p$. Thus the exact number of samples in this layer is
+
+$$
+ Ad+(B+p)\binom{d+1}{2}.
+$$
+
+[TaperSchedule](GraphCounts/TaperSchedule.lean) verifies disjointness of the intervals. [TaperLoops](GraphCounts/TaperLoops.lean) implements both loops with bounded storage. Run `python3 tests/check_decoder.py --taper 20` after building to compare all decoded counts through order 20 with direct Burnside sums. The test evaluates only the required isolated layers at the large orders and fills every unused position with one.
+
 ## Factoring out the known roots
 
 [FactoredCompleteness](GraphCounts/FactoredCompleteness.lean) gives a single-tape truth-table reduction from graph counting to one prescribed bit of $N!a(N)$ per order $N$. The choice of bit depends only on $N$. The resulting language is complete for the formal unary MP class under these reductions. The claim concerns the scaled integer. It does not give a one-bit reduction for the unscaled $a(N)$.
@@ -755,6 +800,19 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [FactoredLift](GraphCounts/FactoredLift.lean) | Prove the polynomial cost of residue lifting with carry correction. |
 | [FactoredMachine](GraphCounts/FactoredMachine.lean) | Recover all layers and the graph count from the degree-reduced schedule. |
 | [FactoredCompleteness](GraphCounts/FactoredCompleteness.lean) | Prove the single-tape truth-table reductions and unary MP completeness. |
+| [TaperBounds](GraphCounts/TaperBounds.lean) | Use the actual support and pair factorial factors to bound each coefficient separately. |
+| [TaperParity](GraphCounts/TaperParity.lean) | Align valuations so each new system is a Pascal matrix modulo two. |
+| [TaperRow](GraphCounts/TaperRow.lean) | Verify the residue invariant and the transition that retires a completed column. |
+| [TaperBudget](GraphCounts/TaperBudget.lean) | Sum the triangular widths and prove the leading sample count n⁴/16. |
+| [TaperSchedule](GraphCounts/TaperSchedule.lean) | Pack disjoint intervals of decreasing width and recover the bit selector from the order. |
+| [TaperBit](GraphCounts/TaperBit.lean) | Prove that each observed bit and its predicted carry give the required parity equation. |
+| [TaperDecode](GraphCounts/TaperDecode.lean) | Execute the nested interpolation loops and reconstruct the unscaled count. |
+| [TaperParameters](GraphCounts/TaperParameters.lean) | Generate the shrinking intervals and prescribed positions on a single tape. |
+| [TaperStore](GraphCounts/TaperStore.lean) | Pack variable-precision entries and implement a loop starting from a computed word. |
+| [TaperPass](GraphCounts/TaperPass.lean) | Predict the stored part and append a bit to each remaining coefficient. |
+| [TaperLoops](GraphCounts/TaperLoops.lean) | Bound the inner bit loop and outer support loop on tape. |
+| [TaperMachine](GraphCounts/TaperMachine.lean) | Reconstruct the count in polynomial time from the prescribed answers. |
+| [TaperCompleteness](GraphCounts/TaperCompleteness.lean) | Verify the truth-table reduction and unary MP completeness with shrinking widths. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -461,3 +461,16 @@ import GraphCounts.FactoredParameters
 import GraphCounts.FactoredLift
 import GraphCounts.FactoredMachine
 import GraphCounts.FactoredCompleteness
+import GraphCounts.TaperBounds
+import GraphCounts.TaperParity
+import GraphCounts.TaperRow
+import GraphCounts.TaperBudget
+import GraphCounts.TaperSchedule
+import GraphCounts.TaperBit
+import GraphCounts.TaperDecode
+import GraphCounts.TaperParameters
+import GraphCounts.TaperStore
+import GraphCounts.TaperPass
+import GraphCounts.TaperLoops
+import GraphCounts.TaperMachine
+import GraphCounts.TaperCompleteness
