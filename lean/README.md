@@ -12,7 +12,13 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [CountingHardness](GraphCounts/CountingHardness.lean) proves `graph_implies_counting` and `graph_implies_language`. A polynomial-time exact graph counter on unary inputs gives polynomial-time witness counting and decision for every verifier in the formal unary classes. The contrapositives `counting_hardness` and `language_hardness` require a source problem outside the corresponding polynomial-time class. The variants `multitape_counting_hardness` and `multitape_language_hardness` allow verifiers on a fixed finite family of two-way infinite tapes.
 
-[UniformReduction](GraphCounts/UniformReduction.lean) gives the proof for a single verifier. [SchemeMachine](GraphCounts/SchemeMachine.lean) compiles the filter, and the modules below perform the correction, enumeration and reconstruction. Input length is the graph order. Output is the exact binary count. This proves a conditional lower bound, without claiming an unconditional separation or a formalization of the padding argument for E versus NE.
+[UniformReduction](GraphCounts/UniformReduction.lean) gives the proof for a single verifier. [SchemeMachine](GraphCounts/SchemeMachine.lean) compiles the filter, and the modules below perform the correction, enumeration and reconstruction. Input length is the graph order. Output is the exact binary count. The lower bound is conditional.
+
+## Exponential time on binary inputs
+
+[BinaryPadding](GraphCounts/BinaryPadding.lean) defines the deterministic and witness-based classes on binary words in the finite-stack model. The time parameter is $s=2^{|x|}$. Programs receive the word itself and, for verification, a second word of length $q(s)$ for a fixed natural polynomial $q$. The resource bound is polynomial in $s$. The binary classes use this model throughout. An identification with other machine definitions of E and NE would require a separate simulation theorem.
+
+[ExponentialCollapse](GraphCounts/ExponentialCollapse.lean) proves `Padding.graph_implies_sharpE` and `Padding.graph_implies_E_eq_NE`. A polynomial-time graph counter gives exact exponential-time counting of all accepting witnesses and implies equality of the deterministic and nondeterministic decision classes. The proof encodes $x$ by the unary length $n$ whose little-endian bits are $x$ followed by a high one. This preserves every bit of $x$, including zeros at the high end. [PaddedCertificate](GraphCounts/PaddedCertificate.lean) uses $q(n+1)$ slots and forces the unused suffix to zero. Each accepting witness has exactly one extension.
 
 ## Direct histogram enumeration
 
@@ -585,6 +591,11 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [ProbeMachine](GraphCounts/ProbeMachine.lean) | Compute bit positions and prove polynomial-time equivalence. |
 | [BitTruthTable](GraphCounts/BitTruthTable.lean) | Prove a single-tape truth-table reduction to a fixed unary language. |
 | [UnaryBitComplete](GraphCounts/UnaryBitComplete.lean) | Prove completeness of the fixed bit language for unary MP. |
+| [TwoWords](GraphCounts/TwoWords.lean) | Feed two computed input words to a fixed program with explicit copying costs. |
+| [WordScale](GraphCounts/WordScale.lean) | Measure and truncate words and build a unary exponential by bounded doubling. |
+| [BinaryPadding](GraphCounts/BinaryPadding.lean) | Encode arbitrary binary inputs by unary lengths and account for both conversions. |
+| [PaddedCertificate](GraphCounts/PaddedCertificate.lean) | Give a bijection preserving the count through zero extension of witnesses. |
+| [ExponentialCollapse](GraphCounts/ExponentialCollapse.lean) | Prove the exponential counting and decision consequences in the finite-stack model. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

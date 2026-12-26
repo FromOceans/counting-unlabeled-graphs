@@ -413,3 +413,8 @@ import GraphCounts.BitRecovery
 import GraphCounts.ProbeMachine
 import GraphCounts.BitTruthTable
 import GraphCounts.UnaryBitComplete
+import GraphCounts.TwoWords
+import GraphCounts.WordScale
+import GraphCounts.BinaryPadding
+import GraphCounts.PaddedCertificate
+import GraphCounts.ExponentialCollapse
