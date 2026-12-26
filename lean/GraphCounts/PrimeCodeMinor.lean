@@ -12,9 +12,9 @@ theorem coded_pack (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
     (c : Nat.Coprime a b) (l : 2*T.card*W ≤ n)
     (h : ∀ t ∈ T, 0 < t ∧ a.Coprime t ∧ b.Coprime t ∧
       a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W)
-    (big : ∀ t ∈ T, 2*T.card+4*T.card+1 ≤ t.totient)
+    (big : ∀ t ∈ T, 2*T.card+4*e+1 ≤ t.totient)
     (size : 5*r ≤ T.card)
-    (x : SmallCut (T.card*r) n P J w) : 2^r ≤ w := by
+    (x : SmallCut (e*r) n P J w) : 2^r ≤ w := by
   obtain ⟨S,sub,count,dist⟩ := parity_pack (fun i hi => (h i hi).1) size
   have p := subset_paired d o u v c l h
   have q : Paired n a b P J S :=
@@ -29,7 +29,7 @@ theorem coded_pack (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
   intro R y U z lim cap ne
   exact coded_gap lim cap size bound big (dist R y U z ne)
 
-def Tradeoff (m e E r : ℕ) := (E = e ∧ r = m) ∨ (e = m ∧ E = m*r ∧ 5*r ≤ m)
+def Tradeoff (m e E r : ℕ) := (E = e ∧ r = m) ∨ (E = e*r ∧ 5*r ≤ m)
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

@@ -735,3 +735,5 @@ import GraphCounts.PrimeCodePack
 import GraphCounts.PrimeCodeParity
 import GraphCounts.PrimeCodeGap
 import GraphCounts.PrimeCodeMinor
+import GraphCounts.PrimeLargeError
+import GraphCounts.PrimeErrorScale

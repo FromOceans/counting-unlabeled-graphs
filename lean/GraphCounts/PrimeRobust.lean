@@ -7,13 +7,13 @@ open Finset Decode
 open scoped Classical
 noncomputable section
 
-variable {E R w n : ℕ} {t : Contraction w} {out : Wire w →ₗ[ℚ] ℚ}
+variable {e E R w n : ℕ} {t : Contraction w} {out : Wire w →ₗ[ℚ] ℚ}
 
 theorem flex_tree_grid {k W m : ℕ} {I : Axes k}
-    (goal : Tradeoff m m E R) (g : PrimeBox I W) (a : 2 ≤ (vertices I).card)
+    (goal : Tradeoff m e E R) (g : PrimeBox I W) (a : 2 ≤ (vertices I).card)
     (l : 2*m*W ≤ n) (z : 9*m*axisSum I < (vertices I).card)
     (h : ∀ x ∈ vertices I, labelProd x ∈ leaves t) (one : 1 ∈ leaves t)
-    (big : WideResidual I m m) (nd : (leaves t).Nodup) (rep : ApproxPartitions E n t out) :
+    (big : WideResidual I m e) (nd : (leaves t).Nodup) (rep : ApproxPartitions E n t out) :
     2^R ≤ (n+1)*w := by
   have full : sideGrid I (leaves t) = vertices I := filter_true_of_mem h
   obtain ⟨s,c,b,d⟩ := grid_subtree (t := t) g a (by rw [full]; omega)
@@ -30,8 +30,9 @@ theorem flex_tree_grid {k W m : ℕ} {I : Axes k}
   exact flex_grid g goal sep (cover 1 one) (fun x hx => cover _ (h x hx)) b
     (by omega) l z big (near_subtree c nd rep)
 
-theorem flex_dyadic {n k B a : ℕ}
-    (goal : Tradeoff (2^a) (2^a) E R) (l : 8 ≤ B) (c : 0 < k)
+theorem adaptive_dyadic {n k B a : ℕ}
+    (goal : Tradeoff (2^a) e E R)
+    (big : WideResidual (dyadicAxes k B) (2^a) e) (l : 8 ≤ B) (c : 0 < k)
     (u : gridLoss k B + a ≤ gridBits k B) (v : 2^(1+a+gridBits k B) ≤ n)
     (all : ∀ x, 0 < x → x ≤ n → x ∈ leaves t)
     (nd : (leaves t).Nodup) (rep : ApproxPartitions E n t out) :
@@ -49,12 +50,20 @@ theorem flex_dyadic {n k B a : ℕ}
         (fun _ _ => Nat.zero_le _) (mem_univ i))
   have f : 0 < 9 * 2^a * axisSum (dyadicAxes k B) := by positivity
   apply flex_tree_grid goal g (by omega) _ h _
-    (all 1 Nat.one_pos ((Nat.pow_pos (by decide : 0 < 2)).trans_le cap)) (dyadic_separation h) nd rep
+    (all 1 Nat.one_pos ((Nat.pow_pos (by decide : 0 < 2)).trans_le cap)) big nd rep
   · simpa only [pow_add,pow_one] using v
   · intro y hy
     apply all _ _ ((g.cap _ hy).trans cap)
     unfold labelProd
     exact prod_pos fun j _ => (g.prime j _ (Fintype.mem_piFinset.mp hy j)).pos
+
+theorem flex_dyadic {n k B a : ℕ}
+    (goal : Tradeoff (2^a) (2^a) E R) (l : 8 ≤ B) (c : 0 < k)
+    (u : gridLoss k B + a ≤ gridBits k B) (v : 2^(1+a+gridBits k B) ≤ n)
+    (all : ∀ x, 0 < x → x ≤ n → x ∈ leaves t)
+    (nd : (leaves t).Nodup) (rep : ApproxPartitions E n t out) :
+    2^R ≤ (n+1)*w := by
+  exact adaptive_dyadic goal (dyadic_separation (dyadic_enough l u)) l c u v all nd rep
 
 theorem flex_plan {n D a : ℕ}
     (goal : Tradeoff (2^a) (2^a) E R) (h : gridPlan D = some a) (v : 2^D ≤ n)
@@ -108,7 +117,7 @@ theorem coded_sharp {D n : ℕ} (h : 32 ≤ D.size) (v : 2^D ≤ n) :
   obtain ⟨a,p,u⟩ := grid_plan_total D h
   refine ⟨a,u,?_⟩
   intro r b w t out nd all rep
-  exact flex_plan (Or.inr ⟨rfl,rfl,b⟩) p v all nd rep
+  exact flex_plan (Or.inr ⟨rfl,b⟩) p v all nd rep
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

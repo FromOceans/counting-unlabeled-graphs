@@ -33,14 +33,14 @@ theorem several_gaps {n d : ℕ} {R U : Histogram} {D : Finset ℕ}
       rcases le_total (mult i R.toList) (mult i U.toList) with v|v <;> nlinarith
     nlinarith only [Nat.mul_le_mul_left i.totient y]
 
-theorem coded_gap {n m r : ℕ} {R U : Histogram} {T : Finset ℕ}
+theorem coded_gap {n m e r : ℕ} {R U : Histogram} {T : Finset ℕ}
     (p : bounded n R) (q : bounded n U) (size : 5*r ≤ m)
-    (sub : ∀ i ∈ T, i ≤ n) (big : ∀ i ∈ T, 2*m+4*m+1 ≤ i.totient)
+    (sub : ∀ i ∈ T, i ≤ n) (big : ∀ i ∈ T, 2*m+4*e+1 ≤ i.totient)
     (sep : r < (symmDiff (paritySet T R) (paritySet T U)).card) :
-    2*G R.toList U.toList + (2*r+4*(m*r)+1) ≤ G R.toList R.toList + G U.toList U.toList := by
+    2*G R.toList U.toList + (2*r+4*(e*r)+1) ≤ G R.toList R.toList + G U.toList U.toList := by
   let D := symmDiff (paritySet T R) (paritySet T U)
   have y : D ⊆ T := symmDiff_subset_union.trans (union_subset (filter_subset _ _) (filter_subset _ _))
-  have z (i : ℕ) (hi : i ∈ D) : 2*m+4*m+1 ≤ i.totient ∧ mult i R.toList ≠ mult i U.toList := by
+  have z (i : ℕ) (hi : i ∈ D) : 2*m+4*e+1 ≤ i.totient ∧ mult i R.toList ≠ mult i U.toList := by
     refine ⟨big i (y hi),?_⟩
     intro e
     have a : i ∈ paritySet T R ↔ i ∈ paritySet T U := by simp only [paritySet,mem_filter,e]

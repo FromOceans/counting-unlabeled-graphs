@@ -3424,3 +3424,10 @@ import GraphCounts
 #print axioms GraphCounts.BitLayer.OnePass.Cut.flex_dyadic
 #print axioms GraphCounts.BitLayer.OnePass.Cut.flex_plan
 #print axioms GraphCounts.BitLayer.OnePass.Cut.coded_sharp
+#print axioms GraphCounts.BitLayer.OnePass.Cut.prime_product_floor
+#print axioms GraphCounts.BitLayer.OnePass.Cut.adaptive_dyadic
+#print axioms GraphCounts.BitLayer.OnePass.Cut.residual_floor
+#print axioms GraphCounts.BitLayer.OnePass.Cut.residual_margin
+#print axioms GraphCounts.BitLayer.OnePass.Cut.large_error_grid
+#print axioms GraphCounts.BitLayer.OnePass.Cut.error_parameters
+#print axioms GraphCounts.BitLayer.OnePass.Cut.large_error_sharp

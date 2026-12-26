@@ -10,9 +10,9 @@ noncomputable section
 
 variable {k m W B : ℕ} {I : Axes k}
 
-theorem prime_volume (g : PrimeBox I W) (x : Vertex k) (h : x ∈ vertices I)
-    (u : ∀ i, (I i).card ≤ x i - 1) (D : Finset (Fin k)) :
-    (∏ j ∈ D, (I j).card) ≤ (∏ j ∈ D, x j).totient := by
+theorem prime_product_floor (f : Fin k → ℕ) (g : PrimeBox I W) (x : Vertex k) (h : x ∈ vertices I)
+    (u : ∀ i, f i ≤ x i - 1) (D : Finset (Fin k)) :
+    (∏ j ∈ D, f j) ≤ (∏ j ∈ D, x j).totient := by
   induction D using Finset.induction_on with
   | empty => simp
   | @insert i D hi ih =>
@@ -27,6 +27,11 @@ theorem prime_volume (g : PrimeBox I W) (x : Vertex k) (h : x ∈ vertices I)
       exact hi ((g.unique j i _ b (e ▸ a)) ▸ hj)
     rw [prod_insert hi,prod_insert hi,Nat.totient_mul c,Nat.totient_prime p]
     exact Nat.mul_le_mul (u i) ih
+
+theorem prime_volume (g : PrimeBox I W) (x : Vertex k) (h : x ∈ vertices I)
+    (u : ∀ i, (I i).card ≤ x i - 1) (D : Finset (Fin k)) :
+    (∏ j ∈ D, (I j).card) ≤ (∏ j ∈ D, x j).totient := by
+  exact prime_product_floor (fun i => (I i).card) g x h u D
 
 theorem grid_separation (g : PrimeBox I W) (h : 9*m*axisSum I < (vertices I).card)
     (u : ∀ i, ∀ p ∈ I i, (I i).card ≤ p-1) :

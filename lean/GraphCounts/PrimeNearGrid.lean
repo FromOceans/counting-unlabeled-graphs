@@ -31,7 +31,7 @@ theorem trade_pack (goal : Tradeoff T.card e E R) (d : P.Disjoint J) (o : 1 ∈ 
       a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W)
     (big : ∀ t ∈ T, 2*T.card+4*e+1 ≤ t.totient)
     (x : SmallCut E n P J w) : 2^R ≤ w := by
-  rcases goal with ⟨rfl,rfl⟩|⟨rfl,rfl,size⟩
+  rcases goal with ⟨rfl,rfl⟩|⟨rfl,size⟩
   · exact near_pack d o u v c l h big x
   · exact coded_pack d o u v c l h big size x
 
