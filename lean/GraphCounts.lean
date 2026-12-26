@@ -673,3 +673,15 @@ import GraphCounts.PrimeProducts
 import GraphCounts.PrimeFamily
 import GraphCounts.PrimePacking
 import GraphCounts.PrimeLowerPlan
+import GraphCounts.PrimeNewton
+import GraphCounts.PrimeKernel
+import GraphCounts.PrimeStrict
+import GraphCounts.PrimeGram
+import GraphCounts.PrimeTensor
+import GraphCounts.PrimeMinor
+import GraphCounts.PrimeRank
+import GraphCounts.PrimeRankLower
+import GraphCounts.PrimeResidual
+import GraphCounts.PrimeRankUpper
+import GraphCounts.PrimeRankSum
+import GraphCounts.PrimeRankBridge

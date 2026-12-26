@@ -205,6 +205,20 @@ for every $X$, along with the corresponding bounds for calls. For the lower boun
 
 [PrimeCube](GraphCounts/PrimeCube.lean) proves $M\ge 2^k$ whenever $k\ge4$ and $n\ge(k+1)^3$. A prime between $k$ and $2k$ allows every subset of the first $k$ positive integers as a witness. [PrimeGrowth](GraphCounts/PrimeGrowth.lean) therefore rules out a polynomial call bound for this particular traversal even when the modulus depends on $n$. General algorithms are outside this lower bound.
 
+### Rational ranks at the cuts
+
+For disjoint menus $P,J$ on the two sides of a cut, [PrimeRank](GraphCounts/PrimeRank.lean) defines `flat` on multisets supported on each side with weight at most $n$. Its entry is $n!2^{E}/z$ for combined weight $n$ and zero otherwise. Write $R$ for the largest rational rank and $U$ for the sum of ranks over the cuts with nonempty suffix, including the initial cut. [PrimeRankBridge](GraphCounts/PrimeRankBridge.lean) proves `rank_sandwich` for every $n,m,X$, with the same $C(n,X)$ and $H(n,X)$ as above.
+
+$$
+A(n)\le(n+1)R C(n,X),\qquad R\le U\le M\le(n+3)A(n)H(n,X)+(n+1)^2.
+$$
+
+* [PrimeRankSum](GraphCounts/PrimeRankSum.lean) charges each cut to its own set of cache keys. Two histories with the same key differ only by a row factor on every feasible continuation.
+* [PrimeRankLower](GraphCounts/PrimeRankLower.lean) uses all smooth multisets of weight at most $n/(p+1)$ at the cut after the $p$ block. Padding columns with fixed points makes distinct weights separate into blocks. To pass from $n/p$ to $n/(p+1)$, record one part crossing the smaller budget. The other discarded parts have total weight at most $n/p^2$.
+* [PrimeNewton](GraphCounts/PrimeNewton.lean) and [PrimeStrict](GraphCounts/PrimeStrict.lean) prove strict positivity using a finite expansion over the rationals. Applying it to divisor counts in [PrimeGram](GraphCounts/PrimeGram.lean) proves nonsingularity for every block. The modular test above provides a separate small-instance check.
+
+These ranks measure the cost of representing the cycle tensor across the cuts. The scalar sum can have other algorithms.
+
 ### Upper bounds below the partition scale
 
 [PrimeAsymptotic](GraphCounts/PrimeAsymptotic.lean) proves `below_partitions` for the actual cache and number of calls. For every pair of natural numbers $c,k$ and all sufficiently large $n$, simultaneously for all moduli,
@@ -1316,6 +1330,18 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeFamily](GraphCounts/PrimeFamily.lean) | Construct a large set of smooth products in a fixed interval of bit lengths. |
 | [PrimePacking](GraphCounts/PrimePacking.lean) | Check abundance and total weight to obtain a doubly exponential lower certificate. |
 | [PrimeLowerPlan](GraphCounts/PrimeLowerPlan.lean) | Generate and check a lower certificate from the input bit length, paired with the upper estimate. |
+| [PrimeNewton](GraphCounts/PrimeNewton.lean) | Finite triangular expansion of q raised to xy over the rationals. |
+| [PrimeKernel](GraphCounts/PrimeKernel.lean) | A sum of squares for products of the one-dimensional kernels. |
+| [PrimeStrict](GraphCounts/PrimeStrict.lean) | Strict positivity from a maximal point in the support. |
+| [PrimeGram](GraphCounts/PrimeGram.lean) | Apply the kernel to divisor multiplicities using the totient identity. |
+| [PrimeTensor](GraphCounts/PrimeTensor.lean) | Padded columns and the energy, weight and centralizer factors. |
+| [PrimeMinor](GraphCounts/PrimeMinor.lean) | Independence of the rows of the padded rational submatrix. |
+| [PrimeRank](GraphCounts/PrimeRank.lean) | Full rank of the minor and monotonicity under restriction. |
+| [PrimeRankLower](GraphCounts/PrimeRankLower.lean) | Embed the minor in an actual cut at a prime threshold. |
+| [PrimeResidual](GraphCounts/PrimeResidual.lean) | Read all live gcd coordinates from a cached state and factor each tensor entry. |
+| [PrimeRankUpper](GraphCounts/PrimeRankUpper.lean) | Factor each rational flattening through its own slice of the cache. |
+| [PrimeRankSum](GraphCounts/PrimeRankSum.lean) | Bound the sum of ranks at nonempty suffixes by the actual cache size. |
+| [PrimeRankBridge](GraphCounts/PrimeRankBridge.lean) | Compare maximal rank, sum of ranks and cache size through the same smooth partition count. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
