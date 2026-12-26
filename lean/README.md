@@ -1,8 +1,14 @@
 # Lean proofs for the counting reduction
 
-This repository formalizes the polynomial-time implication in [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The direct proof uses uniform single-tape machines. It has no decoder-generation, enumeration, or arithmetic-cost hypothesis.
+This repository formalizes the uniform truth-table reduction in [The Complexity of Counting Unlabeled Graphs](../counting-unlabeled-graphs.pdf), based on manuscript commit `a02361e`. The direct proof uses uniform single-tape machines. It has no decoder-generation, enumeration, or arithmetic-cost hypothesis.
 
 ## Main result
+
+[TruthTable](GraphCounts/TruthTable.lean) proves `unary_truth_table` for the counting class in [UnaryCounting](GraphCounts/UnaryCounting.lean). The variants `many_truth_table` and `language_truth_table` cover fixed multitape verifiers and unary decision problems. These statements require no algorithm for graph counting.
+
+* A single-tape machine lists all queries $0,\ldots,q(n)-1$ in unary for a fixed polynomial $q$. The self-delimiting list has exactly $q(n)^2$ bits.
+* A second single-tape machine starts with the unary input and the packed answers on two tracks, using a fixed injective cell encoding. It produces the exact witness count in binary at a polynomial clock time. For $k=q(n)$ the answer track has at most $k(2k^2+3)$ bits.
+* [PrefixContext](GraphCounts/PrefixContext.lean) checks that the prefix covers every required lookup. [AnswerTape](GraphCounts/AnswerTape.lean) charges the sequential computation. Correctness is stated for the true graph answers. There is no random-access primitive.
 
 [CountingHardness](GraphCounts/CountingHardness.lean) proves `graph_implies_counting` and `graph_implies_language`. A polynomial-time exact graph counter on unary inputs gives polynomial-time witness counting and decision for every verifier in the formal unary classes. The contrapositives `counting_hardness` and `language_hardness` require a source problem outside the corresponding polynomial-time class. The variants `multitape_counting_hardness` and `multitape_language_hardness` allow verifiers on a fixed finite family of two-way infinite tapes.
 
@@ -112,7 +118,7 @@ The theorem bounds the generated computation. A polynomial-time uniformity proof
 
 [Reduction.lean](GraphCounts/Reduction.lean) proves `recoverA_correct`. For 0 ≤ c ≤ n put d = n − c. Given the graph counts at the 2d+1 positions returned by `query d`, the executable function `recoverWeight` returns the sum of 2^E over all permutations of n vertices with exactly c vertex cycles. Here E counts the actual orbits on unordered pairs. Every query is fixed before receiving any answers. The theorem `query_bound` bounds the largest index by 64(n+1)² + 2n.
 
-The proof handles d = 0 using a(0). For d > 0 it reads the normalized layer at consecutive indices starting at 64(d+1)². Extending a permutation by fixed points preserves its normalized weight. Grouping by exact support gives the binomial expansion at **every** nonnegative argument, including those below the first query. Finite differences recover the coefficients. Evaluating at n and undoing the normalization gives A(n,c) directly. This proves the oracle identity in Lemma 3. A machine-level polynomial running-time proof remains outstanding.
+The proof handles d = 0 using a(0). For d > 0 it reads the normalized layer at consecutive indices starting at 64(d+1)². Extending a permutation by fixed points preserves its normalized weight. Grouping by exact support gives the binomial expansion at **every** nonnegative argument, including those below the first query. Finite differences recover the coefficients. Evaluating at n and undoing the normalization gives A(n,c) directly. This proves the oracle identity in Lemma 3. The machine-level proof is in [LayerMachine](GraphCounts/LayerMachine.lean).
 
 ## Recovering a marked statistic
 
@@ -533,6 +539,9 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [CountingHardness](GraphCounts/CountingHardness.lean) | Prove the single-tape implications and conditional lower bounds for unary source problems. |
 | [OracleLayer](GraphCounts/OracleLayer.lean) | Uniform first-layer evaluation with a supplied table, including arbitrary answer values. |
 | [AnswerLookup](GraphCounts/AnswerLookup.lean) | Implement sequential access to a self-delimiting graph-answer prefix with zero on overflow. |
+| [PrefixContext](GraphCounts/PrefixContext.lean) | Supply precisely the prefix of answers required by the verifier. |
+| [AnswerTape](GraphCounts/AnswerTape.lean) | Implement the postprocessor on two tracks of one tape with a fixed cell encoding. |
+| [TruthTable](GraphCounts/TruthTable.lean) | Prove the uniform polynomial-time nonadaptive counting reduction. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

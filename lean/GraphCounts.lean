@@ -386,3 +386,6 @@ import GraphCounts.UniformReduction
 import GraphCounts.CountingHardness
 import GraphCounts.OracleLayer
 import GraphCounts.AnswerLookup
+import GraphCounts.PrefixContext
+import GraphCounts.AnswerTape
+import GraphCounts.TruthTable
