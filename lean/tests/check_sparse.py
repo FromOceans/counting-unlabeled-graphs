@@ -13,8 +13,8 @@ def valuation(x, width):
 
 
 def strips(d, z, h, grain):
-    if grain == "split":
-        ends = sorted({x for a,b in zip(z,h) if a < b for x in (a,b)})
+    if grain in ("split","all"):
+        ends = sorted({x for a,b in zip(z,h) if grain == "all" or a < b for x in (a,b)})
         for u,v in zip(ends,ends[1:]):
             active = [i for i in range(d) if z[i] <= u and v <= h[i]]
             if active:

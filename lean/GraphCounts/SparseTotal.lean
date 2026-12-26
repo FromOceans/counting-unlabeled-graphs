@@ -4,7 +4,7 @@ namespace GraphCounts.BitLayer.Sparse
 open Finset
 
 def perLayer (B : ℕ → ℕ) (d : ℕ) :=
-  ∑ j ∈ range d, (Excess.heightAt B d (j+1) - Excess.startAt B d (j+1))
+  ∑ j ∈ range d, (Excess.heightAt B d (j+1) - firstFree B d (j+1))
 
 def totalBits (B : ℕ → ℕ) (n : ℕ) :=
   ∑ j ∈ range n, perLayer B (j+1)

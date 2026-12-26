@@ -8,9 +8,16 @@ variable (B : ℕ → ℕ) {d k : ℕ}
 
 def extendColumn (f : ℕ → ℕ → ℕ) (d i : ℕ) := if d < i then f d (i-d) else 0
 
+/-- Even when the relaxed dual is small, each nontrivial cycle contributes
+at least one, and forced transpositions contribute pairwise. -/
+def firstFree (d k : ℕ) := max (startAt B d k) (Taper.zeros d (k-1))
+
+def residue (d k : ℕ) :=
+  if startAt B d k < Taper.zeros d (k-1) then 0 else lowValue B d k
+
 def endpoints (B : ℕ → ℕ) (d : ℕ) : Frame :=
-  ⟨extendColumn (startAt B) d,extendColumn (heightAt B) d,
-    extendColumn (offset B) d,extendColumn (lowValue B) d⟩
+  ⟨extendColumn (firstFree B) d,extendColumn (heightAt B) d,
+    extendColumn (offset B) d,extendColumn (residue B) d⟩
 
 theorem low_residues {a b n : ℕ} (h : ∀ i < n, bit a i = bit b i) :
     a % 2^n = b % 2^n := by
@@ -18,6 +25,20 @@ theorem low_residues {a b n : ℕ} (h : ∀ i < n, bit a i = bit b i) :
   | zero => simp [Nat.mod_one]
   | succ n ih =>
     rw [← join_bit,← join_bit,ih (fun i hi => h i (by omega)),h n (by omega)]
+
+theorem residue_ok (hk : 1 ≤ k) (h : k ≤ d) :
+    residue B d k % 2^firstFree B d k = Short.reduced d (d+k) % 2^firstFree B d k := by
+  unfold residue firstFree
+  split
+  · next a =>
+    rw [max_eq_right a.le,Nat.zero_mod]
+    have z := (Triangle.fits_graph d (k-1) (by omega)).1
+    change 2^Taper.zeros d (k-1) ∣ Short.reduced d (Taper.col d (k-1)) at z
+    rw [Taper.col,show d+1+(k-1) = d+k by omega] at z
+    exact (Nat.mod_eq_zero_of_dvd z).symm
+  · next a =>
+    rw [max_eq_left (le_of_not_gt a)]
+    exact low_residues (fun j hj => first_bits B h hj)
 
 theorem endpoints_ok (hd : 1 ≤ d) :
     (endpoints B d).Sound (2*d) (Short.reduced d) := by
@@ -27,8 +48,7 @@ theorem endpoints_ok (hd : 1 ≤ d) :
   · simp only [if_pos h]
     have e := Nat.add_sub_of_le h.le
     constructor
-    · have u := low_residues (n := startAt B d (i-d))
-        (fun j hj => first_bits (d := d) (k := i-d) B (by omega) hj)
+    · have u := residue_ok (d := d) (k := i-d) B (by omega) (by omega)
       rwa [e] at u
     · rw [offset_ok B d (i-d) (by omega) (by omega)]
       have v := split_at d (i-d) (cutoff (B d) d (i-d))

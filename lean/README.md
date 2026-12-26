@@ -117,17 +117,27 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
 $$
  A(n)=\sum_{d=1}^n\sum_{k=1}^d
- \max\{0,\mathrm{heightAt}(d,k)-\mathrm{startAt}(d,k)\}.
+ \max\{0,\mathrm{heightAt}(d,k)-\mathrm{firstFree}(d,k)\}.
 $$
-Correct replies at just those orders suffice to recover $a(n)$. Each order is below $64(n+1)^4$. [SparseEndpoints](GraphCounts/SparseEndpoints.lean) generates the offsets, residues and bounds internally. [SparseLayer](GraphCounts/SparseLayer.lean) builds constant-support rectangles, [SparseOrders](GraphCounts/SparseOrders.lean) reserves only the actual positions up to the last read, and [SparsePrefix](GraphCounts/SparsePrefix.lean) proves agreement for all targets sharing an order.
+The lower endpoint `firstFree` is the maximum of `Excess.startAt` and $k+\binom{\max(2k-d,0)}2$. This intersection matters already at $d=10,k=2$. Correct replies at just those orders suffice to recover $a(n)$. Each order is below $64(n+1)^4$. [SparseEndpoints](GraphCounts/SparseEndpoints.lean) generates the offsets, residues and bounds internally. [SparseLayer](GraphCounts/SparseLayer.lean) builds constant-support rectangles, [SparseOrders](GraphCounts/SparseOrders.lean) reserves only the actual positions up to the last read, and [SparsePrefix](GraphCounts/SparsePrefix.lean) proves agreement for all targets sharing an order.
 
 [SparseRecover](GraphCounts/SparseRecover.lean) proves `Sparse.graph_strip`. Suppose that the coefficients of the reduced polynomial of degree $D=2d$ are known modulo $2^{u+z_i}$, where $0\le z_i\le t$. The decoder obtains every coefficient modulo $2^{u+t}$ from a predetermined subset of at most $t(D+1)$ consecutive orders satisfying the isolation bounds. At a selected order $N$ the reply is bit $\binom{N}{2}-Nd+\binom{d+1}{2}+u+j$ of $N!a(N)$. The choice of $j$ depends only on the schedule. Any column can be fixed by setting $z_i=t$.
 
 [SparseCount](GraphCounts/SparseCount.lean) proves that the number of reads is exactly $\sum_i(t-z_i)$. The proof tracks an additive subgroup of differences, halves it on each successful read and uses consecutive Pascal inversion to force termination. [SparseScan](GraphCounts/SparseScan.lean) proves that changing any unrequested replies leaves the output unchanged. These proofs concern a single strip. The multi-strip packing estimates and running time of the sparse algorithm are separate from the single-tape results.
 
+[SparseExecutable](GraphCounts/SparseExecutable.lean) proves `Fast.executable`. Build the plan once with `p := Fast.book Excess.budget n`. The list `Fast.schedule p` gives the order and the zero-based digit of each requested bit of $N!a(N)$. Supply a function `r` from orders to replies to `Fast.run p n r`. Only replies on this list matter. The implementation uses stored vectors and skips empty supports. Its functional correctness is formalized. The sparse implementation has no formal running time bound.
+
+Run `python3 -B tests/check_lean_sparse.py 10` after `lake build` for a direct check of the executable. It compares all 697 order and digit pairs, all 55 coefficients, and the eleven counts starting with the empty graph. The last requested order is 8,178. Answers come from independent isolated polynomial evaluations. The test also checks columns whose degree exceeds the target order.
+
 Run `python3 -B tests/check_sparse.py 30 --random 4 --exhaustive` from this directory. This implementation stops each strip at the last useful row. It checks offset and residue handling, exhausts small transcripts and compares decoded counts with independent Burnside sums. Its oracle evaluates isolated polynomials at the prescribed orders.
 
-The exact schedules also admit a bound on the last order without rounding. Cut at every start and end of a nonempty column interval. On each resulting rectangle of width $w$, the inverse of a block of $w$ consecutive binomial rows loses at most $O(m\log M)$ bits, with $m$ runs of degrees and maximum order $M$. An exponential potential on the depths of the subgroup bounds the slowest direction. For the two-sided windows this gives $A(n)$ reads and last order $A(n)+O(n^{7/2}\log(n+2))$, on paper. Here $A(n)$ is the exact number of free middle bits. These bounds control the selector, not the time for computing graph counts directly.
+The exact schedules also admit a bound on the last order without rounding. Cut at every start and end of a nonempty column interval. On each resulting rectangle of width $w$, the inverse of a block of $w$ consecutive binomial rows loses at most $O(m\log M)$ bits, with $m$ runs of degrees and maximum order $M$. An exponential potential on the depths of the subgroup bounds the slowest direction. For the two-sided windows this gives $A(n)$ reads and last order $A(n)+O(n^{7/2}\log(n+2))$, on paper. Here $A(n)$ is the exact number of free middle bits. These bounds concern query complexity.
+
+[SparseOverhead](GraphCounts/SparseOverhead.lean) proves `schedule_bound` for every positive integer tuning parameter. [SparseEnvelope](GraphCounts/SparseEnvelope.lean) proves the following finite consequence for the actual executable schedule. Put $x=n+1$ and $L=\mathrm{scaleLog}(n)=O(\log(n+2))$. If every layer through $n$ has `movement` at most $Cx^2$, each requested order satisfies
+$$
+N < 64x^2 + A(n) + 2(C+26)x^3(\lfloor\sqrt n\rfloor+1)L.
+$$
+Here `movement` charges decreases of lower endpoints and increases of upper endpoints, clipped at the largest upper endpoint. The variation estimate for the particular cycle envelopes remains analytic. Both bounds include the gaps between layers.
 
 * `python3 -B tests/check_sparse.py 30 --random 3 --hybrid --exhaustive` compares the two exact plans on each layer before seeing answers and reuses safety gaps. Through layer 30 it needs 32,330 reads at 42,803 positions, with last order 66,806.
 * `python3 -B tests/check_balance.py --trials 1500` checks the inverse bound, the depth increments, the sorted inequalities and the potential recurrence on 19,540 blocks. The smallest cases also use direct enumeration of the difference group.
@@ -1085,6 +1095,17 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [SparseOrders](GraphCounts/SparseOrders.lean) | Chain layers at the next safe order and prove the isolation inequalities. |
 | [SparsePrefix](GraphCounts/SparsePrefix.lean) | Prove that the selected digit of each order is independent of the target. |
 | [SparseTotal](GraphCounts/SparseTotal.lean) | Prove exact graph count recovery from exactly the free middle bits. |
+| [SparseCache](GraphCounts/SparseCache.lean) | Store the generator matrix and representative as vectors, using one pivot search per row. |
+| [SparseCachedBand](GraphCounts/SparseCachedBand.lean) | Materialize all requests of a band and bypass empty degree sets. |
+| [SparseCachedLayout](GraphCounts/SparseCachedLayout.lean) | Share the plan and data of completed bands and layers. |
+| [SparseExecutable](GraphCounts/SparseExecutable.lean) | Prove the executable schedule and decoder equal to the specifications. |
+| [SparseVariation](GraphCounts/SparseVariation.lean) | Charge horizontal run starts to adjacent endpoint changes. |
+| [SparseMarks](GraphCounts/SparseMarks.lean) | Bound the number of bands by the number of endpoint marks. |
+| [SparseCharge](GraphCounts/SparseCharge.lean) | Convert the logarithmic square-root term to a linear bound with a free parameter. |
+| [SparseBudget](GraphCounts/SparseBudget.lean) | Charge each rectangle against its endpoint and variation allowances. |
+| [SparseAmortized](GraphCounts/SparseAmortized.lean) | Sum the position bound through an entire layout. |
+| [SparseOverhead](GraphCounts/SparseOverhead.lean) | Bound the last scheduled order after all isolation gaps. |
+| [SparseEnvelope](GraphCounts/SparseEnvelope.lean) | Derive a uniform order bound from a bound on endpoint variation. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

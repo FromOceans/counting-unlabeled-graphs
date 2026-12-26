@@ -596,3 +596,14 @@ import GraphCounts.SparseEndpoints
 import GraphCounts.SparseOrders
 import GraphCounts.SparsePrefix
 import GraphCounts.SparseTotal
+import GraphCounts.SparseCache
+import GraphCounts.SparseCachedBand
+import GraphCounts.SparseCachedLayout
+import GraphCounts.SparseExecutable
+import GraphCounts.SparseVariation
+import GraphCounts.SparseMarks
+import GraphCounts.SparseCharge
+import GraphCounts.SparseBudget
+import GraphCounts.SparseAmortized
+import GraphCounts.SparseOverhead
+import GraphCounts.SparseEnvelope
