@@ -21,8 +21,9 @@ theorem small_swap (x : SmallCut e n P J k) : SmallCut e n J P k := by
   simpa only [Matrix.transpose_apply,flat,Matrix.of_apply,tensor,p.sum_eq,energy_perm p,z_perm p]
     using h T R
 
-theorem near_pair (h : Paired n a b P J S) (u : S.card ≤ 2^m)
-    (big : ∀ R ∈ S, ∀ t ∈ R, 2*m+4*e+1 ≤ t.totient)
+theorem separated_pair (h : Paired n a b P J S) (u : S.card ≤ 2^m)
+    (big : ∀ R ∈ S, ∀ T ∈ S, bounded n R → bounded n T → R ≠ T →
+      2 * G R.toList T.toList + (2*m+4*e+1) ≤ G R.toList R.toList + G T.toList T.toList)
     (x : SmallCut e n P J k) : S.card ≤ k := by
   classical
   have rows (R : ↥S) : (witness a R.val : Histogram) ∈ available n P := by
@@ -70,9 +71,15 @@ theorem near_pair (h : Paired n a b P J S) (u : S.card ≤ 2^m)
     · exact (mul_pos (mul_pos (rp R) (by positivity)) (sp T)).le
   · simpa using u
   · intro R T ne
-    exact gram_gap (lim R) (lim T) (fun eq => ne (Subtype.ext eq))
-      (fun i v => v.elim (big _ R.property i) (big _ T.property i))
+    exact big R R.property T T.property (lim R) (lim T) (fun eq => ne (Subtype.ext eq))
   · exact fun R T => near (l R) (j T)
+
+theorem near_pair (h : Paired n a b P J S) (u : S.card ≤ 2^m)
+    (big : ∀ R ∈ S, ∀ t ∈ R, 2*m+4*e+1 ≤ t.totient)
+    (x : SmallCut e n P J k) : S.card ≤ k := by
+  apply separated_pair h u _ x
+  intro R r T t p q ne
+  exact gram_gap p q ne (fun i v => v.elim (big R r i) (big T t i))
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

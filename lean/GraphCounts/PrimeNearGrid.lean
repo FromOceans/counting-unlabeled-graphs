@@ -1,4 +1,4 @@
-import GraphCounts.PrimeNearPair
+import GraphCounts.PrimeCodeMinor
 import GraphCounts.PrimeGridCut
 
 /-! The same crossing argument applies when the residual products
@@ -8,7 +8,7 @@ open Finset Decode
 open scoped Classical
 noncomputable section
 
-variable {n a b W m e k w : ℕ} {P J : List ℕ} {T : Finset ℕ} {I : Axes k}
+variable {n a b W m e k w E R : ℕ} {P J : List ℕ} {T : Finset ℕ} {I : Axes k}
 
 theorem near_pack (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
     (c : Nat.Coprime a b) (l : 2*T.card*W ≤ n)
@@ -25,9 +25,19 @@ theorem near_pack (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
 def WideResidual (I : Axes k) (m e : ℕ) :=
   ∀ i, ∀ x ∈ vertices I, 2*m+4*e+1 ≤ (residualProd i x).totient
 
-theorem near_fiber (d : P.Disjoint J) (o : 1 ∈ P ++ J)
+theorem trade_pack (goal : Tradeoff T.card e E R) (d : P.Disjoint J) (o : 1 ∈ J) (u : 0 < a) (v : 0 < b)
+    (c : Nat.Coprime a b) (l : 2*T.card*W ≤ n)
+    (h : ∀ t ∈ T, 0 < t ∧ a.Coprime t ∧ b.Coprime t ∧
+      a*t ∈ P ∧ b*t ∈ J ∧ a*t ≤ W ∧ b*t ≤ W)
+    (big : ∀ t ∈ T, 2*T.card+4*e+1 ≤ t.totient)
+    (x : SmallCut E n P J w) : 2^R ≤ w := by
+  rcases goal with ⟨rfl,rfl⟩|⟨rfl,rfl,size⟩
+  · exact near_pack d o u v c l h big x
+  · exact coded_pack d o u v c l h big size x
+
+theorem flex_fiber (goal : Tradeoff m e E R) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     (l : 2*m*W ≤ n) (big : WideResidual I m e)
-    (x : SmallCut e n P J w) (r : w < 2^m) (i : Fin k) :
+    (x : SmallCut E n P J w) (r : w < 2^R) (i : Fin k) :
     FiberLimit I W m P J i := by
   intro a b T u v c h ht
   by_contra! y
@@ -36,20 +46,20 @@ theorem near_fiber (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     obtain ⟨p,hp,rfl⟩ := ht t (g j)
     rw [f]
     exact big i p hp
-  rw [← f] at l r
+  rw [← f] at l goal
   rcases List.mem_append.mp o with j|j
-  · apply (not_lt_of_ge (near_pack d.symm j v u c.symm l _ z (small_swap x))) r
+  · apply (not_lt_of_ge (trade_pack goal d.symm j v u c.symm l _ z (small_swap x))) r
     intro t jt
     obtain ⟨p,q,k',a',b',s,t'⟩ := h t (g jt)
     exact ⟨p,k',q,b',a',t',s⟩
-  · exact (not_lt_of_ge (near_pack d j u v c l (fun t jt => h t (g jt)) z x)) r
+  · exact (not_lt_of_ge (trade_pack goal d j u v c l (fun t jt => h t (g jt)) z x)) r
 
-theorem near_grid (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
+theorem flex_grid (g : PrimeBox I W) (goal : Tradeoff m e E R) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     (h : ∀ x ∈ vertices I, labelProd x ∈ P ++ J)
     (u : (vertices I).card ≤ 3*(sideGrid I P).card)
     (v : (vertices I).card ≤ 3*(sideGrid I J).card)
     (l : 2*m*W ≤ n) (s : 9*m*axisSum I < (vertices I).card)
-    (big : WideResidual I m e) (x : SmallCut e n P J w) : 2^m ≤ w := by
+    (big : WideResidual I m e) (x : SmallCut E n P J w) : 2^R ≤ w := by
   by_contra! r
   have a : (sideGrid I P).card * (sideGrid I J).card ≤
       m * axisSum I * (vertices I).card := by
@@ -61,10 +71,24 @@ theorem near_grid (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
     apply sum_le_sum
     intro i _
     rw [mul_assoc]
-    exact trace_limit g d i (near_fiber d o l big x r i)
+    exact trace_limit g d i (flex_fiber goal d o l big x r i)
   have b := Nat.mul_le_mul u v
   have z := Nat.mul_lt_mul_of_pos_right s (Nat.zero_lt_of_lt s)
   nlinarith
+
+theorem near_fiber (d : P.Disjoint J) (o : 1 ∈ P ++ J)
+    (l : 2*m*W ≤ n) (big : WideResidual I m e)
+    (x : SmallCut e n P J w) (r : w < 2^m) (i : Fin k) :
+    FiberLimit I W m P J i := by
+  exact flex_fiber (Or.inl ⟨rfl,rfl⟩) d o l big x r i
+
+theorem near_grid (g : PrimeBox I W) (d : P.Disjoint J) (o : 1 ∈ P ++ J)
+    (h : ∀ x ∈ vertices I, labelProd x ∈ P ++ J)
+    (u : (vertices I).card ≤ 3*(sideGrid I P).card)
+    (v : (vertices I).card ≤ 3*(sideGrid I J).card)
+    (l : 2*m*W ≤ n) (s : 9*m*axisSum I < (vertices I).card)
+    (big : WideResidual I m e) (x : SmallCut e n P J w) : 2^m ≤ w := by
+  exact flex_grid g (Or.inl ⟨rfl,rfl⟩) d o h u v l s big x
 
 end
 end GraphCounts.BitLayer.OnePass.Cut

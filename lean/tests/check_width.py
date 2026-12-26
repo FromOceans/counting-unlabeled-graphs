@@ -215,6 +215,35 @@ def check_distortion():
     return len(subsets),active
 
 
+def parity_code():
+    # Include proper multiples in the residual alphabet. Work directly
+    # with divisibility bits and compare to the gcd quadratic form.
+    t = (67,71,73,79,83,89,97,101,335,497)
+    m,r = len(t),2
+    assert min(sum(gcd(i,j)==1 for i in range(j)) for j in t) >= 6*m+1
+    cube = {}
+    for bits in product(range(2),repeat=m):
+        x = [a for a,b in zip(t,bits) if b]
+        key = sum((sum(a%b==0 for a in x)%2)<<j for j,b in enumerate(t))
+        assert key not in cube
+        cube[key] = x
+    assert len(cube)==2**m
+    code = []
+    for key in range(2**m):
+        if all(bin(key^y).count("1")>r for y in code):
+            code.append(key)
+    assert len(code)>=2**r
+    def g(x,y):
+        return sum(gcd(i,j) for i in x for j in y)
+    for i,j in product(code,repeat=2):
+        if i==j:
+            continue
+        x,y = cube[i],cube[j]
+        gap = g(x,x)+g(y,y)-2*g(x,y)
+        assert gap >= (6*m+1)*bin(i^j).count("1") >= 2*r+4*m*r+1
+    return len(cube),len(code)
+
+
 def check(n):
     blocks = rows = pairs = 0
     for p in range(5,n+1):
@@ -264,3 +293,4 @@ if __name__ == "__main__":
     print("States, paths, time slices, records, peak preimages:",*check_paths(5,2,5))
     print("Variable multiplier minors with short padding:",check_variable_pairs())
     print("Distorted minor dimension and nonzero off-diagonals:",*check_distortion())
+    print("Parity words and separated subfamily:",*parity_code())

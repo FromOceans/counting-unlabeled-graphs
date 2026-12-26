@@ -730,3 +730,8 @@ import GraphCounts.PrimeNearGrid
 import GraphCounts.PrimePhiVolume
 import GraphCounts.PrimeNearTree
 import GraphCounts.PrimeRobust
+import GraphCounts.PrimeCodeBall
+import GraphCounts.PrimeCodePack
+import GraphCounts.PrimeCodeParity
+import GraphCounts.PrimeCodeGap
+import GraphCounts.PrimeCodeMinor

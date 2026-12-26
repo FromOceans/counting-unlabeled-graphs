@@ -282,6 +282,10 @@ The tree may output anything at other weights. The same $F$ works for all trees 
 
 For two distinct residual histograms, take the largest length where their multiplicities differ. Counts of multiples differ there too. The squared divisor distance therefore exceeds or equals the totient of that length. In the dyadic grid, each prime minus one bounds its axis size from above, so the residual totient is greater than $9m$. After scaling out the row and column factors, split each diagonal exponent into its floor and ceiling halves. Even with maximum off-diagonal entries and minimum diagonal entries the resulting matrix is strictly diagonally dominant. The finite test in [check_width.py](tests/check_width.py) exercises this comparison on 128 subsets with 48 nonzero off-diagonals, including equal-weight subsets of different sizes.
 
+The stronger result `coded_sharp` takes any integer $r$ with $5r\le m$. If the error factor is $2^{mr}$, then $(n+1)w\ge2^r$. For example $r=\lfloor m/5\rfloor$ makes the allowed logarithmic error quadratic in $m$.
+
+The idea is to select subsets by their **divisor parities**. At each residual length record the parity of the number of selected multiples. This is a bijection by the same largest-difference argument, even if some residual lengths divide others. A maximal binary code of distance greater than $r$ covers the cube with balls of radius $r$. Such a ball has size at most $4^m/3^{m-r}\le2^{m-r}$. Retain $2^r$ codewords. At least $r+1$ coordinates contribute to the squared distance of every pair. [PrimeCodeParity](GraphCounts/PrimeCodeParity.lean) and [PrimeCodeGap](GraphCounts/PrimeCodeGap.lean) prove the change of coordinates and the accumulated gap.
+
 ### Crossing paths with varying prime factors
 
 [PrimeTraffic](GraphCounts/PrimeTraffic.lean) proves `rank_from_paths`. At a cut $P,J$, take weighted paths from $P$ to $J$ of $L$ steps. Each left-to-right crossing replaces $at$ by $bt$, with both lengths at most $W$ and coprime to six. The multipliers are primes not dividing $t$ and $t$ has at most $q/4$ distinct prime factors. Let $B$ bound the mass at any one length at any one time. For $q\ge2$, $n\ge24$, $8mW\le n$ and a menu containing $1,2,3$, rank is at least $2^m$ if
@@ -1462,6 +1466,11 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimePhiVolume](GraphCounts/PrimePhiVolume.lean) | Bound each residual totient from below by the size of the residual grid. |
 | [PrimeNearTree](GraphCounts/PrimeNearTree.lean) | Recover the zeros outside weight n with an extra weight index. |
 | [PrimeRobust](GraphCounts/PrimeRobust.lean) | Exponential width even with exponential pointwise distortion on valid partitions. |
+| [PrimeCodeBall](GraphCounts/PrimeCodeBall.lean) | A binomial upper bound on the volume of a Hamming ball. |
+| [PrimeCodePack](GraphCounts/PrimeCodePack.lean) | A maximal separated family covers the full Boolean cube. |
+| [PrimeCodeParity](GraphCounts/PrimeCodeParity.lean) | Parity of divisor counts is a bijective encoding on any positive alphabet. |
+| [PrimeCodeGap](GraphCounts/PrimeCodeGap.lean) | Accumulate the squared distance over all parity mismatches. |
+| [PrimeCodeMinor](GraphCounts/PrimeCodeMinor.lean) | Use a separated code to withstand larger errors in a paired minor. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
