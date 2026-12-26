@@ -509,3 +509,8 @@ import GraphCounts.CompactLift
 import GraphCounts.CompactSweep
 import GraphCounts.CompactStages
 import GraphCounts.CompactDecode
+import GraphCounts.LateHeights
+import GraphCounts.WidthSupply
+import GraphCounts.FillGap
+import GraphCounts.PairedEnds
+import GraphCounts.GapPacking

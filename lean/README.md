@@ -112,6 +112,16 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Packing the remaining gaps
+
+The compact schedule below has a further refinement. It keeps exactly $T(n)$ queries and attains maximum order $T(n)+O(1)$ by using consecutive orders after a fixed initial segment. The following components have Lean proofs. The assembly of the rearranged schedule is separate from the executable Lean decoder for the earlier compact layout.
+
+* [PairedEnds](GraphCounts/PairedEnds.lean) pairs opening row $j$ with closing row $p-1-j$. At each support exactly one of their digits still needs a query. Each paired row therefore occupies a full interval of consecutive orders starting at a specified residue modulo $L$.
+* [WidthSupply](GraphCounts/WidthSupply.lean) proves that for $d\ge64$ every width $1\le w\le d/10$ has at least $\lfloor d/2\rfloor-p$ freely placeable interior rows. Take the last closing height with at least $w$ live columns. At the next closing height there must be exactly $w-1$. No column opened in between, so that full strip has width $w$.
+* [GapPacking](GraphCounts/GapPacking.lean) shows how to place all the constrained rows for $d\ge 2^{24}$. The cursor advances only by the widths of actual rows. To reach a prescribed residue, split one shift plus a period into 100 almost equal integers, then split each integer into two widths with enough rows remaining. The bound on consumption applies simultaneously to the entire list. Append unused interior rows at the end.
+
+[check_gapfree.py](tests/check_gapfree.py) constructs the full schedule and decodes it independently. Run `python3 tests/check_gapfree.py 24 --random 4` to compare with direct Burnside counts and arbitrary allowed tables. At 20 the 25,953 probes reach order 66,416, compared with 256,552 in the compact Lean implementation. The command `python3 tests/check_gapfree.py 512 --schedule-only` checks row placement without computing graph counts. It finds no gaps from layer 271 through 512. This finite check does not establish the onset of gap-free behavior for all larger layers.
+
 ## Nearly consecutive orders at the information bound
 
 [CompactDecode](GraphCounts/CompactDecode.lean) proves `Compact.compact_recovery` for the same $T(n)$ bits of information, in the same ticket order as the triangular construction. It uses a different graph order and bit position for each ticket. With $m=n+1$, [CompactOptimal](GraphCounts/CompactOptimal.lean) proves injectivity of the observation map, uniqueness of the orders and the bound
@@ -911,6 +921,11 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [CompactSweep](GraphCounts/CompactSweep.lean) | Recover the complementary digits and finish the rectangle. |
 | [CompactStages](GraphCounts/CompactStages.lean) | Execute the rectangles in order, passing residues between them. |
 | [CompactDecode](GraphCounts/CompactDecode.lean) | Decode the exact graph number from the dense word of compact observations. |
+| [LateHeights](GraphCounts/LateHeights.lean) | Estimate the separation between successive high column endpoints. |
+| [WidthSupply](GraphCounts/WidthSupply.lean) | Prove that each small width persists for many consecutive rounds. |
+| [FillGap](GraphCounts/FillGap.lean) | Split one residue adjustment into at most 200 available row widths. |
+| [PairedEnds](GraphCounts/PairedEnds.lean) | Pair complementary boundary positions into full rows. |
+| [GapPacking](GraphCounts/GapPacking.lean) | Allocate interior rounds to all prescribed boundary residues simultaneously. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
