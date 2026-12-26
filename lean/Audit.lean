@@ -1783,3 +1783,13 @@ import GraphCounts
 #print axioms GraphCounts.scaled_iff
 #print axioms GraphCounts.graph_iff_unary_counting
 #print axioms GraphCounts.graph_hard_iff
+#print axioms GraphCounts.While.Params.reads_table
+#print axioms GraphCounts.While.Params.Supply.preserves
+#print axioms GraphCounts.UnaryVerifier.prefix_reduce
+#print axioms GraphCounts.While.Params.Supply.tape
+#print axioms GraphCounts.graph_prefix_reduction
+#print axioms GraphCounts.PairCert.pairs_size
+#print axioms GraphCounts.PairCert.prefix_size
+#print axioms GraphCounts.PairCert.read_pairs
+#print axioms GraphCounts.PairCert.reduction
+#print axioms GraphCounts.pairs_complete

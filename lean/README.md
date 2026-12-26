@@ -32,7 +32,11 @@ This repository formalizes the uniform truth-table reduction in [The Complexity 
 
 [PairMachine](GraphCounts/PairMachine.lean) proves `PairCert.scaled_counting` for $n!a(n)$. The witness has exactly $2n^2$ bits. They encode a permutation matrix and a symmetric adjacency matrix with zero diagonal. The check requires a total relation preserving equality in both directions, which makes it a permutation. It must also preserve the adjacency relation. [WitnessValidity](GraphCounts/WitnessValidity.lean) gives the bijection, including the empty graph. The final transducer divides by $n!$. This argument leaves membership of $a(n)$ itself in the unary counting class undecided.
 
-## Direct conditional reduction
+## Completeness of the scaled sequence
+
+[ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
+
+## Earlier conditional interface
 
 [EnumerationReduction](GraphCounts/EnumerationReduction.lean) proves `UnaryVerifier.enumeration_reduce` and `enumeration_hardness`. Given an `Enumeration` for a verifier, polynomial-time exact graph counting on one tape implies polynomial-time computation of its witness count on one tape. In particular, one such verifier with a hard witness count would rule out polynomial-time graph counting.
 
@@ -554,6 +558,7 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [CertificateRead](GraphCounts/CertificateRead.lean) | Read a certificate by sequential scans and quantify over vertices. |
 | [PairMachine](GraphCounts/PairMachine.lean) | Verify a graph and a preserving permutation uniformly in polynomial time. |
 | [CountingEquivalence](GraphCounts/CountingEquivalence.lean) | Prove both directions of the polynomial-time counting equivalence. |
+| [ScaledComplete](GraphCounts/ScaledComplete.lean) | Prove truth-table completeness of the graph–automorphism pair count. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

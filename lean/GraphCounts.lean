@@ -395,3 +395,4 @@ import GraphCounts.WitnessValidity
 import GraphCounts.CertificateRead
 import GraphCounts.PairMachine
 import GraphCounts.CountingEquivalence
+import GraphCounts.ScaledComplete

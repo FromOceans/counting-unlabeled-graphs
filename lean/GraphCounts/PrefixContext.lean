@@ -6,32 +6,43 @@ There is no advice or program string. -/
 namespace GraphCounts.While.Params
 open Mark.Joint Call
 
-def capacity (n k : ℕ) := n + k*(1+2*(k*k+1))
+structure Supply where
+  word : ℕ → Binary.Word
+  bound : ℕ → ℕ
+  poly : NatPolynomial bound
+  fits : ∀ n, (word n).length ≤ bound n
 
-noncomputable def supplied {q : ℕ → ℕ} (h : NatPolynomial q) : Params ℕ where
+def Supply.ctx (s : Supply) : Params ℕ where
   Var := Bool
-  arg n b := if b then graphBits (q n) else unary n
+  arg n b := if b then s.word n else unary n
   size := id
-  cap n := capacity n (q n)
-  poly := NatPolynomial.var.add (h.mul ((NatPolynomial.const 1).add
-    ((NatPolynomial.const 2).mul ((h.mul h).add (.const 1)))))
+  cap n := n + s.bound n
+  poly := NatPolynomial.var.add s.poly
   bounded n b := by
     cases b
-    · simp [capacity,unary]
-    · exact (bits_bound (q n)).trans (Nat.le_add_left _ _)
+    · simp [unary]
+    · exact (s.fits n).trans (Nat.le_add_left _ _)
 
-theorem supplied_preserves {q : ℕ → ℕ} (h : NatPolynomial q) :
-    Preserves root (supplied h) id := by
+theorem Supply.preserves (u : Supply) : Preserves root u.ctx id := by
   intro f g
   obtain ⟨I,i,p,src,o,T,hT,e⟩ := g
   let s := fun j => (src j).map (fun _ => false)
   refine ⟨I,i,p,s,o,T,hT,fun n => ?_⟩
-  have eq : (supplied h).initial s n = root.initial src n := by
+  have eq : u.ctx.initial s n = root.initial src n := by
     funext j
     unfold initial s
     cases src j <;> rfl
   rw [eq]
   exact e n
+
+noncomputable def graphSupply {q : ℕ → ℕ} (h : NatPolynomial q) : Supply :=
+  ⟨fun n => graphBits (q n),_,h.mul ((NatPolynomial.const 1).add
+    ((NatPolynomial.const 2).mul ((h.mul h).add (.const 1)))),fun _ => bits_bound _⟩
+
+noncomputable abbrev supplied {q : ℕ → ℕ} (h : NatPolynomial q) := (graphSupply h).ctx
+
+theorem supplied_preserves {q : ℕ → ℕ} (h : NatPolynomial q) :
+    Preserves root (supplied h) id := (graphSupply h).preserves
 
 theorem supplied_reads {q : ℕ → ℕ} (h : NatPolynomial q) :
     (supplied h).Reads (fun n => clipped (q n)) :=
@@ -48,18 +59,21 @@ theorem supply_covers (n j : ℕ) (h : j ≤ tupleBound V.groups (V.groups * V.g
     clipped (V.queries n) j = a j :=
   if_pos (show j < V.queries n from Nat.lt_succ_of_le h)
 
-theorem supplied_reduce : (supplied V.queries_poly).Large V.witnesses := by
-  have w : Preserves root (supplied V.queries_poly) id := supplied_preserves _
-  have chk : (supplied V.queries_poly).FilterData (fun n =>
+theorem prefix_reduce {C : Params ℕ} (w : Preserves root C id)
+    (o : C.Reads (fun n => clipped (V.queries n))) : C.Large V.witnesses := by
+  have chk : C.FilterData (fun n =>
       pass V.codec n (V.length n) V.start V.accept V.rule (V.steps n)) := by
     intro Y E t v s u a b
     exact V.verifier_filter (w.trans v) (n := s) a b
-  have e := accepted_with (r := V.groupCap) (supplied_reads V.queries_poly)
+  have e := accepted_with (r := V.groupCap) o
     V.supply_covers (w.small (root_poly V.groupCap_poly)) (w.large V.factor_large) _ chk
   have d := ((root_poly V.steps_poly).succ.fact).pow (Small.const root 6)
-  have t : (supplied V.queries_poly).Large (fun n =>
+  have t : C.Large (fun n =>
       (∑ b : V.Targets n, directFamilies a (sizes b.val) (target b.val) (V.factor n)) /
         (V.steps n+1).factorial ^ 6) := e.div (w.large d)
   simpa only [V.family_sum] using t
+
+theorem supplied_reduce : (supplied V.queries_poly).Large V.witnesses :=
+  V.prefix_reduce (supplied_preserves _) (supplied_reads _)
 
 end GraphCounts.UnaryVerifier
