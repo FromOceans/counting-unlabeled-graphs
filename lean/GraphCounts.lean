@@ -435,3 +435,7 @@ import GraphCounts.ExpTapeClock
 import GraphCounts.ExactWitnessLength
 import GraphCounts.TapeDecisionClasses
 import GraphCounts.TapeCollapse
+import GraphCounts.FrozenVerifier
+import GraphCounts.VerifierRun
+import GraphCounts.UnaryReindex
+import GraphCounts.EncodingTransfer

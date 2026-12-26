@@ -39,6 +39,20 @@ $$
 
 [WordTapeEquiv](GraphCounts/WordTapeEquiv.lean) proves both simulations with time bounds. The nondeterministic classes here use deterministic verification with a witness. The proof does not identify witnesses with accepting paths of a separately defined branching machine.
 
+## Changing the input encoding
+
+[EncodingTransfer](GraphCounts/EncodingTransfer.lean) proves the following correspondences for every unary function $f$ and every unary language $L$. In the right column the input is a binary word $x$ and the argument is its numerical value. Noncanonical inputs are allowed, including the empty word for zero.
+
+| Theorem in `WordTape` | Unary input | Binary input |
+| --- | --- | --- |
+| `function_transfer` | `UnaryFP` | `FunctionE` |
+| `counting_transfer` | `UnaryCounting` | `CountingE` |
+| `decision_transfer` | `UnaryP` | `DecisionE` |
+| `exists_transfer` | `UnaryLanguage` | `ExistsE` |
+| `half_transfer` | `UnaryMP` | `HalfE` |
+
+[VerifierRun](GraphCounts/VerifierRun.lean) reads the control state of the simulated verifier, which may halt away from the origin. [UnaryReindex](GraphCounts/UnaryReindex.lean) proves that changing the input by any polynomial-time unary-output function preserves unary witness counting. The resulting proofs of `unary_collapse` and `unary_counting_collapse` use padding alone.
+
 ## Padding proof
 
 [BinaryPadding](GraphCounts/BinaryPadding.lean) defines the deterministic and witness-based classes on binary words in the finite-stack model. The time parameter is $s=2^{|x|}$. Programs receive the word itself and, for verification, a second word of length $q(s)$ for a fixed natural polynomial $q$. The resource bound is polynomial in $s$. The simulations above transfer these results to single-tape machines.
@@ -230,6 +244,8 @@ sh check.sh
 ```
 
 The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathlib's compiled dependencies. The script builds the library and reports the axioms of selected theorems using [Audit.lean](Audit.lean). Only the standard Lean axioms of propositional extensionality, classical choice and quotient soundness occur in the audit. Hypotheses of theorems are visible in their types and will not be listed as axioms.
+
+An optional executable test uses Python 3.9 or later and its standard library. After building, run `python3 tests/check_decoder.py` for orders zero through six or `python3 tests/check_decoder.py 12` for a longer run. [The test](tests/check_decoder.py) generates the sampled bits by cycle-type expansions and compares the Lean decoder with a direct Burnside average at each target order. It fills unused positions with ones. The equivalence to actual bits of the large scaled counts is proved in Lean. The test does not enumerate graphs at those large orders.
 
 ## What has been checked
 
@@ -669,6 +685,10 @@ The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathli
 | [ExactWitnessLength](GraphCounts/ExactWitnessLength.lean) | Normalize the witness length without changing the count. |
 | [TapeDecisionClasses](GraphCounts/TapeDecisionClasses.lean) | Put the majority and middle-bit tests on one tape with fixed witness lengths. |
 | [TapeCollapse](GraphCounts/TapeCollapse.lean) | State the hardness equivalences and implications entirely on single-tape machines. |
+| [FrozenVerifier](GraphCounts/FrozenVerifier.lean) | Freeze the tape and head after halting without changing the final state. |
+| [VerifierRun](GraphCounts/VerifierRun.lean) | Simulate arbitrary unary verifiers and read their final control state. |
+| [UnaryReindex](GraphCounts/UnaryReindex.lean) | Prove closure under unary changes of index and pointwise binary transfer. |
+| [EncodingTransfer](GraphCounts/EncodingTransfer.lean) | Transfer functions, languages and class equalities between unary and binary encodings. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
