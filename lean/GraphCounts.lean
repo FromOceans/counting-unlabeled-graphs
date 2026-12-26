@@ -641,3 +641,9 @@ import GraphCounts.PrimeRepeat
 import GraphCounts.PrimeCompact
 import GraphCounts.PrimeSavings
 import GraphCounts.PrimeLift
+import GraphCounts.OrderClosure
+import GraphCounts.OrderComplete
+import GraphCounts.PrimeSeparate
+import GraphCounts.PrimeThreshold
+import GraphCounts.PrimeWitness
+import GraphCounts.PrimeLower

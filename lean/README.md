@@ -168,6 +168,18 @@ where $\Psi$ counts positive integers through $X$ with all prime factors at most
 
 For clarity, the asymptotic argument that follows is analytic. Take $Y=\lfloor(\log X)^4\rfloor$. Rankin's bound with exponent $7/8$ gives $\Psi(X,Y)\le X^{7/8}\exp(O(Y^{1/8}))$ by bounding the logarithm of the Euler product by a constant times $\sum_{j\le Y}j^{-7/8}$. Products of nine primes at most $X^{1/10}$ give $D(X)\gg X^{9/10}/(\log X)^9$ by unique factorization and the prime number theorem. Thus $D_2(X)\log X=o(D(X))$. For $\log X=\Theta(\log n)$, the new exponent on $n+1$ is $(1+o(1))D(X)$.
 
+### Smooth partitions give a cache lower bound
+
+[OrderComplete](GraphCounts/OrderComplete.lean) proves the converse of reachability. The final keys consist of **all** states at nonempty suffixes induced by histories of weight at most $n$ on the processed prefix. Both the set of keys and the number of calls are independent of the modulus, including zero.
+
+[PrimeLower](GraphCounts/PrimeLower.lean) proves the following unconditional lower bound for this traversal. For any prime $p\ge5$, the cache size is at least the number of multisets of positive integers $t$ whose prime factors are all below $p$, with
+$$
+(p+1)\sum_t t h_t\le n
+$$
+where $h_t$ is the multiplicity of $t$. At the cut just after the $p$ block, use $h_t$ cycles of length $pt$. The remaining size covers every $t$ in the support. For those test lengths $j$, the interaction uses $\gcd(pt,j)=\gcd(t,j)$. [PrimeSeparate](GraphCounts/PrimeSeparate.lean) proves that the gcd sums on the union of two supports determine the multiset. This lower bound applies to this order and traversal.
+
+Run `python3 -B tests/check_width.py 90` to check distinct clipped rows, a projection identity for each pair of lengths, and the corresponding square submatrices of the cycle tensor. For each total weight $b$, pair rows $pt$ with columns $t$ padded by $n-(p+1)b$ fixed points. Different weights give zero off-block entries. Full rank modulo 1000000007 certifies rational nonsingularity of the tested blocks. The test through order 90 checks 3,764 blocks and 16,564 rows.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -1207,6 +1219,12 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeCompact](GraphCounts/PrimeCompact.lean) | A compact description of all future gcd sums. |
 | [PrimeSavings](GraphCounts/PrimeSavings.lean) | Bounds on actual keys and calls using a single full histogram. |
 | [PrimeLift](GraphCounts/PrimeLift.lean) | A finite comparison of deep and ordinary index sets through prime multiplication. |
+| [OrderClosure](GraphCounts/OrderClosure.lean) | All children of a completed key are present, except terminal calls. |
+| [OrderComplete](GraphCounts/OrderComplete.lean) | The cache consists of exactly the reachable keys, independently of the modulus. |
+| [PrimeSeparate](GraphCounts/PrimeSeparate.lean) | The gcd sums on the joint support distinguish two multisets of positive integers. |
+| [PrimeThreshold](GraphCounts/PrimeThreshold.lean) | At a prime boundary the smaller prime factors remain available for queries. |
+| [PrimeWitness](GraphCounts/PrimeWitness.lean) | The reserved weight prevents clipping from identifying two smooth partitions. |
+| [PrimeLower](GraphCounts/PrimeLower.lean) | A lower bound for the actual cache size and call count at every prime at least five. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
