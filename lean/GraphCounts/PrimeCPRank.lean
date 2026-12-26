@@ -1,7 +1,7 @@
 import GraphCounts.PrimeCodeMinor
 
 /-! A sum of s products has rank at most s on every rectangular
-set of legal inputs. Factors may be signed. -/
+set of inputs. Factors may be signed. -/
 namespace GraphCounts.BitLayer.OnePass.Cut
 open Finset Decode
 open scoped Classical
@@ -15,17 +15,17 @@ def ProductApprox {s : ℕ} (n e : ℕ) (f : Fin s → ℕ → ℕ → ℚ) :=
   ∀ L : List ℕ, (∀ i ∈ L, 0 < i) → L.sum = n → Near e (tensor n L []) (productValue f n L)
 
 variable {s n e : ℕ} {f : Fin s → ℕ → ℕ → ℚ}
-variable {ι : Type} [Fintype ι]
+variable {ι κ : Type} [Fintype κ]
 
-def productMinor (f : Fin s → ℕ → ℕ → ℚ) (n : ℕ) (L K : ι → List ℕ) :
-    Matrix ι ι ℚ := Matrix.of fun i j => productValue f n (L i ++ K j)
+def productMinor (f : Fin s → ℕ → ℕ → ℚ) (n : ℕ) (L : ι → List ℕ) (K : κ → List ℕ) :
+    Matrix ι κ ℚ := Matrix.of fun i j => productValue f n (L i ++ K j)
 
-theorem product_minor_rank (f : Fin s → ℕ → ℕ → ℚ) (n : ℕ) (L K : ι → List ℕ)
+theorem product_minor_rank (f : Fin s → ℕ → ℕ → ℚ) (n : ℕ) (L : ι → List ℕ) (K : κ → List ℕ)
     (P J : List ℕ) (d : P.Disjoint J) (l : ∀ i, ∀ x ∈ L i, x ∈ P)
     (k : ∀ i, ∀ x ∈ K i, x ∈ J) : (productMinor f n L K).rank ≤ s := by
   let A : Matrix ι (Fin s) ℚ := Matrix.of fun i j =>
     ∏ x ∈ Icc 1 n, if x ∈ P then f j x ((L i).count x) else 1
-  let B : Matrix (Fin s) ι ℚ := Matrix.of fun j i =>
+  let B : Matrix (Fin s) κ ℚ := Matrix.of fun j i =>
     ∏ x ∈ Icc 1 n, if x ∈ P then 1 else f j x ((K i).count x)
   have a : productMinor f n L K = A*B := by
     ext i j

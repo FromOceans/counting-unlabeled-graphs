@@ -328,6 +328,14 @@ $$
 $$
 The upper factors are nonnegative rational numbers. The lower bound allows arbitrary rational factors including negative ones. Each summand has one factor per length, depending only on the multiplicity of that length. The guarantee applies to every partition separately. There is no condition on inputs of other weights.
 
+**When other weights must give zero**, the role of signs changes. [PrimePositiveExact](GraphCounts/PrimePositiveExact.lean) proves that nonnegative products need exactly $p(n)$ terms for $n\ge1$, at any finite multiplicative tolerance. If one term were positive on two different partitions, changing just one multiplicity would make that term positive at an illegal weight. Conversely a point indicator for each partition is enough.
+
+For signed rational products [PrimeSignedScale](GraphCounts/PrimeSignedScale.lean) proves `signed_width`. At the same precision and uniformly for large $u\le n$, the least term count $s_0$ satisfies
+$$
+n\,2^{\lfloor\lfloor\sqrt u\rfloor/A\rfloor}\le s_0\le(n^2+1)2^{B\lfloor\sqrt u\rfloor}
+$$
+for positive absolute constants. [PrimeSignedCut](GraphCounts/PrimeSignedCut.lean) shifts the even and odd sides by twos and ones. [PrimeWeightFilter](GraphCounts/PrimeWeightFilter.lean) first sets each factor to zero when its coordinate alone exceeds weight $n$. The remaining weight is at most $n^2$. Interpolating a monomial at $n^2+1$ rational points extracts the coefficient of degree $n$ exactly.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1583,6 +1591,12 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeTagGate](GraphCounts/PrimeTagGate.lean) | Lifts a bilinear gate to truncated weight convolution. |
 | [PrimeTagTree](GraphCounts/PrimeTagTree.lean) | Imposes the exact support on an arbitrary read-once tree. |
 | [PrimeMaskedSharp](GraphCounts/PrimeMaskedSharp.lean) | Bounds the minimum width after normalization by the graph order. |
+| [PrimePositiveMask](GraphCounts/PrimePositiveMask.lean) | Shows that each live nonnegative product is supported on a single partition. |
+| [PrimePositiveExact](GraphCounts/PrimePositiveExact.lean) | Proves a matching nonnegative expansion with one term per partition. |
+| [PrimeWeightFilter](GraphCounts/PrimeWeightFilter.lean) | Constructs a rational product expansion of the exact weight test by interpolation. |
+| [PrimeSignedMask](GraphCounts/PrimeSignedMask.lean) | Enforces exact support on a signed product expansion. |
+| [PrimeSignedCut](GraphCounts/PrimeSignedCut.lean) | Uses weight shifts by ones and twos on an even versus odd cut. |
+| [PrimeSignedScale](GraphCounts/PrimeSignedScale.lean) | Bounds signed product complexity with exact support at every large precision. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

@@ -795,3 +795,9 @@ import GraphCounts.PrimeMaskedLower
 import GraphCounts.PrimeTagGate
 import GraphCounts.PrimeTagTree
 import GraphCounts.PrimeMaskedSharp
+import GraphCounts.PrimePositiveMask
+import GraphCounts.PrimePositiveExact
+import GraphCounts.PrimeWeightFilter
+import GraphCounts.PrimeSignedMask
+import GraphCounts.PrimeSignedCut
+import GraphCounts.PrimeSignedScale
