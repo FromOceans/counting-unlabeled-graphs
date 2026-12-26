@@ -13,6 +13,13 @@ def valuation(x, width):
 
 
 def strips(d, z, h, grain):
+    if grain == "split":
+        ends = sorted({x for a,b in zip(z,h) if a < b for x in (a,b)})
+        for u,v in zip(ends,ends[1:]):
+            active = [i for i in range(d) if z[i] <= u and v <= h[i]]
+            if active:
+                yield u,v,active,h
+        return
     # Round only the upper endpoints. Columns introduced halfway
     # through a strip start with a nontrivial power of two.
     if grain is None:
@@ -137,7 +144,7 @@ def exhaustive():
         for windows in product(((0,0),(0,2),(1,2),(2,4),(3,1)),repeat=d):
             z,h = map(list,zip(*windows))
             base = [11+3*i for i in range(d)]
-            for grain in (1,3):
+            for grain in (1,3,'split'):
                 seen = set()
                 sample = [(N,step[3]) for N,step in plan(d,z,h,first,grain)
                           if N is not None and step is not None]
@@ -150,6 +157,37 @@ def exhaustive():
                     seen.add(transcript)
                     tested += 1
     print(f"Checked {tested} small transcripts including disjoint, empty and overlapping windows.")
+
+
+def choose_plan(d,z,h,first):
+    # Compare schedules before looking at the first reply.
+    def length(grain):
+        return sum(N is not None for N,_ in plan(d,z,h,first,grain))
+    return min((1,"split"),key=length)
+
+
+def hybrid(n,trials):
+    rng = Random(333152)
+    rows = []
+    cursor = need = probes = positions = last = 0
+    for d in range(1,n+1):
+        start = max(64*(d+1)**2,cursor)
+        data = graph_data(d)
+        mode = choose_plan(d,*data[1:3],start)
+        used,slots,x = trial(d,*data,start,mode)
+        need += sum(max(0,b-a) for a,b in zip(data[1],data[2]))
+        probes += used
+        assert need == probes
+        positions += slots
+        cursor = start+slots
+        if slots:
+            last = cursor-1
+        rows.append(x)
+        finish(rows,d)
+        for _ in range(trials):
+            trial(d,*random_data(d,rng),start,"split")
+        if d in (12,20,24,n):
+            print(f"hybrid n={d} minimum={need} used={probes} slots={positions} last={last}")
 
 
 def check(n,trials):
@@ -182,9 +220,13 @@ if __name__ == "__main__":
     parser.add_argument("n",type=int,nargs="?",default=20)
     parser.add_argument("--random",type=int,default=2)
     parser.add_argument("--exhaustive",action="store_true")
+    parser.add_argument("--hybrid",action="store_true",help="compare exact schedules and reuse safety gaps")
     args = parser.parse_args()
     if not __debug__ or args.n < 1 or args.random < 0:
         parser.error("Use positive n, nonnegative trials and enabled assertions")
     if args.exhaustive:
         exhaustive()
-    check(args.n,args.random)
+    if args.hybrid:
+        hybrid(args.n,args.random)
+    else:
+        check(args.n,args.random)

@@ -120,6 +120,11 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 Run `python3 -B tests/check_sparse.py 30 --random 4 --exhaustive` from this directory. This implementation stops each strip at the last useful row. It checks offset and residue handling, exhausts small transcripts and compares decoded counts with independent Burnside sums. Its oracle evaluates isolated polynomials at the prescribed orders.
 
+The exact schedules also admit a bound on the last order without rounding. Cut at every start and end of a nonempty column interval. On each resulting rectangle of width $w$, the inverse of a block of $w$ consecutive binomial rows loses at most $O(m\log M)$ bits, with $m$ runs of degrees and maximum order $M$. An exponential potential on the depths of the subgroup bounds the slowest direction. For the two-sided windows this gives $A(n)$ reads and last order $A(n)+O(n^{7/2}\log(n+2))$, on paper. Here $A(n)$ is the exact number of free middle bits. These bounds control the selector, not the time for computing graph counts directly.
+
+* `python3 -B tests/check_sparse.py 30 --random 3 --hybrid --exhaustive` compares the two exact plans on each layer before seeing answers and reuses safety gaps. Through layer 30 it needs 32,330 reads at 42,803 positions, with last order 66,806.
+* `python3 -B tests/check_balance.py --trials 1500` checks the inverse bound, the depth increments, the sorted inequalities and the potential recurrence on 19,540 blocks. The smallest cases also use direct enumeration of the difference group.
+
 ## Computing both ends before querying
 
 [TwoSided](GraphCounts/TwoSided.lean) proves `Excess.both_ok`. It generates the restricted cycle lists, sums the terms at both ends and uses ordinary triangular samples only for the middle interval. [ExcessFloor](GraphCounts/ExcessFloor.lean) supplies the lower estimate. With $r=d-k$, $5r\le k$, and $W$ as below,
