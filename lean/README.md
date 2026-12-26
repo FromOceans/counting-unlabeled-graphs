@@ -336,6 +336,14 @@ n\,2^{\lfloor\lfloor\sqrt u\rfloor/A\rfloor}\le s_0\le(n^2+1)2^{B\lfloor\sqrt u\
 $$
 for positive absolute constants. [PrimeSignedCut](GraphCounts/PrimeSignedCut.lean) shifts the even and odd sides by twos and ones. [PrimeWeightFilter](GraphCounts/PrimeWeightFilter.lean) first sets each factor to zero when its coordinate alone exceeds weight $n$. The remaining weight is at most $n^2$. Interpolating a monomial at $n^2+1$ rational points extracts the coefficient of degree $n$ exactly.
 
+**A lower bound from support alone.** [PrimeSupportScale](GraphCounts/PrimeSupportScale.lean) proves `boundary_scale`, `signed_support_bounds` and `weight_cost`. If $n\ge2048$, any rational sum of $s$ products that is nonzero at weight $n$ and zero above $n$ obeys
+$$
+n^2\le 128(\lambda(n)-2)^2 s.
+$$
+Values below weight $n$ are unrestricted. Together with interpolation this determines the signed product complexity of testing weight alone up to a squared logarithm.
+
+Reserve length one. A group of lengths with $b$ distinct attainable positive weights up to $n$ gives $b$ independent vectors of local product values. Completing each assignment by ones produces a triangular matrix with nonzero diagonal. Subtract a combination of those vectors from the empty assignment to eliminate at least $b$ terms. The correction vanishes at every remaining weight at least $n$. [PrimePeel](GraphCounts/PrimePeel.lean) proves this invariant. [PrimeFreshBits](GraphCounts/PrimeFreshBits.lean) builds each group using length pairs of differences $1,2,4,\ldots$ outside all earlier groups. [PrimePeelBound](GraphCounts/PrimePeelBound.lean) repeats the argument, giving $s\ge1+g2^r$ whenever $r\ge1$ and $r(4rg+2)+2^r\le n$.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1597,6 +1605,12 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeSignedMask](GraphCounts/PrimeSignedMask.lean) | Enforces exact support on a signed product expansion. |
 | [PrimeSignedCut](GraphCounts/PrimeSignedCut.lean) | Uses weight shifts by ones and twos on an even versus odd cut. |
 | [PrimeSignedScale](GraphCounts/PrimeSignedScale.lean) | Bounds signed product complexity with exact support at every large precision. |
+| [PrimeSubstitute](GraphCounts/PrimeSubstitute.lean) | Cancels at least one coordinate per independent direction by simultaneous substitution. |
+| [PrimeStaircase](GraphCounts/PrimeStaircase.lean) | Completes different positive weights by ones to obtain a triangular independence test. |
+| [PrimePeel](GraphCounts/PrimePeel.lean) | Eliminates product terms while preserving the nonzero boundary and all heavier zeros. |
+| [PrimeFreshBits](GraphCounts/PrimeFreshBits.lean) | Finds consecutive attainable weights outside all previously used lengths. |
+| [PrimePeelBound](GraphCounts/PrimePeelBound.lean) | Iterates substitution on disjoint groups while reserving length one. |
+| [PrimeSupportScale](GraphCounts/PrimeSupportScale.lean) | Proves a nearly quadratic lower bound for the signed complexity of the weight test. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

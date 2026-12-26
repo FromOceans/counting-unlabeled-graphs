@@ -801,3 +801,9 @@ import GraphCounts.PrimeWeightFilter
 import GraphCounts.PrimeSignedMask
 import GraphCounts.PrimeSignedCut
 import GraphCounts.PrimeSignedScale
+import GraphCounts.PrimeSubstitute
+import GraphCounts.PrimeStaircase
+import GraphCounts.PrimePeel
+import GraphCounts.PrimeFreshBits
+import GraphCounts.PrimePeelBound
+import GraphCounts.PrimeSupportScale
