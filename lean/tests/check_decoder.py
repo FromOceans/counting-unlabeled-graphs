@@ -140,10 +140,75 @@ def triangle_samples(n, packed):
     return data.decode("ascii"), len(seen)
 
 
+def compact_samples(n):
+    """Generate by runs, then serialize in (deficit, support, height) order."""
+    data = bytearray()
+    overhead = largest = 0
+    for d in range(1, n+1):
+        p = (2*d).bit_length()-1
+        stride = 2 << p
+        reserve = (2*p+2)*stride
+        base = 64*(d+1)**2 + len(data) + overhead
+        overhead += 2*d*reserve
+        row = coefficients(d)
+        lo, hi = {}, {}
+        for k in range(1, d+1):
+            s = d+k
+            r = d % k
+            lo[s] = k + comb(max(2*k-d, 0), 2)
+            hi[s] = 1 + d.bit_length()*s + (k*(d+1)-r*(k-r))//2
+            if row[s] % (1 << (comb(d+1, 2)+lo[s])) or row[s].bit_length() > comb(d+1, 2)+hi[s]:
+                raise ArithmeticError("Coefficient outside the proved bounds")
+        edges = sorted(set(lo.values()) | set(hi.values()))
+        tickets = {}
+        for j, (u, v) in enumerate(zip(edges, edges[1:])):
+            live = [s for s in lo if lo[s] <= u < hi[s]]
+            if not live:
+                continue
+            a, w = live[0], len(live)
+            if live != list(range(a, a+w)):
+                raise ArithmeticError("Live supports do not form an interval")
+            start = base + len(tickets) + j*reserve
+            page = (start + max(0, v-u-p)*w)//stride + 1
+            for s in live:
+                factor = comb(s, a)
+                shift = (factor & -factor).bit_length()-1
+                for h in range(u, v):
+                    z = h+p-shift
+                    if v-u < p:
+                        order = (page+h-u)*stride+s
+                    elif z < u+p:
+                        order = (page+z-u)*stride+s
+                    elif z < v:
+                        order = start+(z-u-p)*w+s-a
+                    else:
+                        order = (page+p+h+p-v)*stride+s
+                    height = h+p
+                    if v-u >= p and z < v:
+                        factor = comb(order, a)
+                        height = z+(factor & -factor).bit_length()-1
+                    if not start <= order < start+(v-u)*w+reserve or (s, h) in tickets:
+                        raise ArithmeticError("Invalid compact address or duplicate ticket")
+                    tickets[s, h] = (order, height-p)
+        if len({order for order, _ in tickets.values()}) != len(tickets):
+            raise ArithmeticError("Overlapping compact addresses")
+        if min(order for order, _ in tickets.values()) <= largest:
+            raise ArithmeticError("Overlapping compact layers")
+        largest = max(order for order, _ in tickets.values())
+        for s in lo:
+            for h in range(lo[s], hi[s]):
+                order, pos = tickets[s, h]
+                value = sum(c * comb(order, i) for i, c in enumerate(row) if c)
+                data.append(48 + ((value >> (comb(d+1, 2)+pos)) & 1))
+    print(f"Largest compact order {largest}, upper endpoint {64*(n+2)**2+len(data)+overhead}.")
+    return data.decode("ascii"), len(data)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, nargs="?", default=6, help="largest order to check")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--compact", action="store_true", help="use nearly consecutive graph orders")
     mode.add_argument("--packed", action="store_true", help="send only the required triangular replies")
     mode.add_argument("--triangle", action="store_true", help="match the independent-column lower bound")
     mode.add_argument("--taper", action="store_true", help="retire columns at their precision bound")
@@ -154,7 +219,11 @@ def main():
         parser.error("The order must be nonnegative")
     module = "ShortDecode" if args.short else "QuarticDecode"
     namespace = "GraphCounts.BitLayer.Short" if args.short else "GraphCounts.BitLayer"
-    if args.triangle or args.packed:
+    if args.compact:
+        bits, used = compact_samples(args.n)
+        module = "CompactDecode"
+        namespace = "GraphCounts.BitLayer.Compact"
+    elif args.triangle or args.packed:
         bits, used = triangle_samples(args.n, args.packed)
         module = "TrianglePacking" if args.packed else "TriangleGraph"
         namespace = "GraphCounts.BitLayer.Triangle"
@@ -167,7 +236,7 @@ def main():
         if args.factored:
             module = "FactoredDecode"
             namespace = "GraphCounts.BitLayer.Factored"
-    decoder = "fromAnswers" if args.packed else "fromPrefix"
+    decoder = "fromAnswers" if args.packed or args.compact else "fromPrefix"
     expected = [count(i) for i in range(args.n + 1)]
     source = f"""import GraphCounts.{module}
 

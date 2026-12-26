@@ -112,6 +112,26 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Nearly consecutive orders at the information bound
+
+[CompactDecode](GraphCounts/CompactDecode.lean) proves `Compact.compact_recovery` for the same $T(n)$ bits of information, in the same ticket order as the triangular construction. It uses a different graph order and bit position for each ticket. With $m=n+1$, [CompactOptimal](GraphCounts/CompactOptimal.lean) proves injectivity of the observation map, uniqueness of the orders and the bound
+
+$$
+ N < T(n) + 64(m+1)^2 + 16(\lambda(2m)+1)m^3 .
+$$
+
+The leading coefficient for the largest order now matches that for the number of replies. The lower bound concerns full recovery in the independent-column model. [CompactGraph](GraphCounts/CompactGraph.lean) proves that the selector depends only on the order and gives exactly the required observations of the graph coefficients. The compact result includes a verified executable decoder. The separate single-tape cost and completeness proofs below concern the triangular schedule.
+
+**How the construction works.** Cut the height axis at all the $Z_k$ and $H_k$. Between two successive endpoints $u,v$ the live supports form an interval $a,\ldots,a+w-1$. Write $p=\lambda(2d)-1$ and $s_i=v_2\binom{i}{a}$ for support $i$. Scale every coefficient by $2^p$. The desired scaled digits in this rectangle have heights $u+p,\ldots,v+p-1$. Read the digits of column $i$ at heights $z+s_i$. The identity
+
+$$
+ \binom Ni\binom ia=\binom Na\binom{N-a}{i-a}
+$$
+
+turns the next unknown bits into a Pascal system modulo two. The receiver corrects the predicted carry at height $z+v_2\binom Na$. For $u+p\le z<v$, all $w$ digits are new and any $w$ consecutive orders suffice. The opening rounds skip digits already known from the preceding rectangle. The closing rounds return to ordinary bit heights and use just the complementary digits. Short rectangles use only ordinary triangular rows. [CompactBlock](GraphCounts/CompactBlock.lean) proves uniqueness and [CompactSweep](GraphCounts/CompactSweep.lean) implements the transition between rectangles.
+
+Run `python3 tests/check_decoder.py --compact 12` after building. The test independently constructs and checks the physical addresses, evaluates the isolated layers there and sends only the dense replies to Lean. The target counts use the unrestricted Burnside sum. Through order 12 the 4,648 queries have largest order 53,240.
+
 ## Exactly one query per free coefficient bit
 
 [TriangleCompleteness](GraphCounts/TriangleCompleteness.lean) proves `Triangle.graph_table`, `Triangle.counting_table` and `Triangle.complete`. The machine lists distinct graph orders in a prescribed order and receives one bit of $N!a(N)$ per listed order. It makes no queries in the gaps. The selected bit depends only on $N$. The oracle language is complete for the formal unary MP class under these truth-table reductions.
@@ -876,6 +896,21 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [TriangleCompleteness](GraphCounts/TriangleCompleteness.lean) | List only the required queries and prove unary MP completeness on a single tape. |
 | [RemainderLoss](GraphCounts/RemainderLoss.lean) | Bound each gcd row by an affine function and charge the remainder of the mean. |
 | [FirstBand](GraphCounts/FirstBand.lean) | Certify a smaller quartic leading coefficient from the first quotient interval. |
+| [ActiveInterval](GraphCounts/ActiveInterval.lean) | Prove that live supports form an interval even after the remainder correction. |
+| [SkewPlane](GraphCounts/SkewPlane.lean) | Interpolate staggered bit planes from consecutive orders. |
+| [BoundaryPlanes](GraphCounts/BoundaryPlanes.lean) | Use triangular equations to join flat and staggered precision profiles. |
+| [CompactBlock](GraphCounts/CompactBlock.lean) | Recover the entire rectangular range with one query per digit. |
+| [CompactOrders](GraphCounts/CompactOrders.lean) | Prove that the consecutive and boundary probes occupy distinct addresses. |
+| [CompactRuns](GraphCounts/CompactRuns.lean) | Partition the table at the endpoints of its columns. |
+| [CompactSeparation](GraphCounts/CompactSeparation.lean) | Bound the space charged to each rectangle and separate their orders. |
+| [CompactBudget](GraphCounts/CompactBudget.lean) | Keep all orders below the exact answer count plus a cubic logarithmic term. |
+| [CompactOptimal](GraphCounts/CompactOptimal.lean) | Match the information bound with asymptotically dense orders. |
+| [CompactGraph](GraphCounts/CompactGraph.lean) | Realize the probes with one prescribed bit of each scaled graph count. |
+| [CompactPascal](GraphCounts/CompactPascal.lean) | Solve the equations on staggered planes using the known digits at entry. |
+| [CompactLift](GraphCounts/CompactLift.lean) | Cache partial results while advancing the precision of each column. |
+| [CompactSweep](GraphCounts/CompactSweep.lean) | Recover the complementary digits and finish the rectangle. |
+| [CompactStages](GraphCounts/CompactStages.lean) | Execute the rectangles in order, passing residues between them. |
+| [CompactDecode](GraphCounts/CompactDecode.lean) | Decode the exact graph number from the dense word of compact observations. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
