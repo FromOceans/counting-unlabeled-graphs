@@ -114,7 +114,11 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 ## Packing the remaining gaps
 
-The compact schedule below has a further refinement. It keeps exactly $T(n)$ queries and attains maximum order $T(n)+O(1)$ by using consecutive orders after a fixed initial segment. The following components have Lean proofs. The assembly of the rearranged schedule is separate from the executable Lean decoder for the earlier compact layout.
+[DenseRecovery](GraphCounts/DenseRecovery.lean) proves `Compact.Dense.optimum` and `last_used`. There is a single selector on graph orders. With $T(n)$ as defined below, exactly $T(n)$ bits suffice to recover $a(n)$, and the largest queried order is $T(n)+O(1)$. For a fixed cutoff $D\ge 2^{24}$, write $B$ for `Compact.base D` and $C=B-T(D-1)$. For every $n\ge D$ the largest order is exactly $T(n)+C-1$. Every order from $B$ through that last order occurs exactly once.
+
+[DenseSelector](GraphCounts/DenseSelector.lean) proves that the observation map from independent admissible tables to binary words is bijective. Its inverse recovers every admissible table, including the actual graph coefficients. The finite model has no redundant answer bits. The graph coefficients themselves need not vary independently.
+
+The Lean existence proof chooses a tiling for each large layer and uses the inverse of the observation bijection. It does not verify a running time for this choice. The test below implements a deterministic placement with the same eventual density guarantee and may start using it earlier. The verified executable compact decoder and the single-tape triangular reduction are described separately below.
 
 * [PairedEnds](GraphCounts/PairedEnds.lean) pairs opening row $j$ with closing row $p-1-j$. At each support exactly one of their digits still needs a query. Each paired row therefore occupies a full interval of consecutive orders starting at a specified residue modulo $L$.
 * [WidthSupply](GraphCounts/WidthSupply.lean) proves that for $d\ge64$ every width $1\le w\le d/10$ has at least $\lfloor d/2\rfloor-p$ freely placeable interior rows. Take the last closing height with at least $w$ live columns. At the next closing height there must be exactly $w-1$. No column opened in between, so that full strip has width $w$.
@@ -926,6 +930,17 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [FillGap](GraphCounts/FillGap.lean) | Split one residue adjustment into at most 200 available row widths. |
 | [PairedEnds](GraphCounts/PairedEnds.lean) | Pair complementary boundary positions into full rows. |
 | [GapPacking](GraphCounts/GapPacking.lean) | Allocate interior rounds to all prescribed boundary residues simultaneously. |
+| [RoundStock](GraphCounts/RoundStock.lean) | Withdraw disjoint subsets of actual rows while preserving all outstanding width guarantees. |
+| [RowLayout](GraphCounts/RowLayout.lean) | Combine row placements without shifting any earlier interval. |
+| [LayerRows](GraphCounts/LayerRows.lean) | Allocate every constrained row of a large layer at its prescribed residue. |
+| [LayerArea](GraphCounts/LayerArea.lean) | Match cells of the allocated rows bijectively with independent coefficient digits. |
+| [Tiling](GraphCounts/Tiling.lean) | Show that the placement fills the whole interval of the required length. |
+| [MixedRows](GraphCounts/MixedRows.lean) | Verify the staggered reconstruction under arbitrary admissible row placements. |
+| [LayerReadout](GraphCounts/LayerReadout.lean) | Prove injectivity for both the initial compact layout and the eventual tilings. |
+| [DenseStart](GraphCounts/DenseStart.lean) | Advance the first order of each large layer by exactly its number of replies. |
+| [DenseOrders](GraphCounts/DenseOrders.lean) | Combine all layers into one placement with a fixed finite set of unused orders. |
+| [DenseSelector](GraphCounts/DenseSelector.lean) | Prove bijectivity for independent tables and extract the graph word using a single selector. |
+| [DenseRecovery](GraphCounts/DenseRecovery.lean) | Recover exact graph counts and identify the last queried order beyond the cutoff. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

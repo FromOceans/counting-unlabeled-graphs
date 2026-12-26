@@ -514,3 +514,14 @@ import GraphCounts.WidthSupply
 import GraphCounts.FillGap
 import GraphCounts.PairedEnds
 import GraphCounts.GapPacking
+import GraphCounts.RoundStock
+import GraphCounts.RowLayout
+import GraphCounts.LayerRows
+import GraphCounts.LayerArea
+import GraphCounts.Tiling
+import GraphCounts.MixedRows
+import GraphCounts.LayerReadout
+import GraphCounts.DenseStart
+import GraphCounts.DenseOrders
+import GraphCounts.DenseSelector
+import GraphCounts.DenseRecovery

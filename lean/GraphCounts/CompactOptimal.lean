@@ -32,8 +32,9 @@ theorem Placed.ends (r : Placed R) (a : Bounded R.d x) (b : Bounded R.d y)
     have z := Nat.pow_dvd_pow 2 (Nat.add_le_add_right (r.right hi v) (pad R.d))
     exact ⟨dvd_trans z (a i v).1,dvd_trans z (b i v).1⟩
 
-theorem reconstruct (a : Bounded d x) (b : Bounded d y)
-    (o : ∀ R : Block, Placed R → R.d = d → R.observations x y) :
+theorem reconstruct_via (a : Bounded d x) (b : Bounded d y)
+    (o : ∀ R : Block, Placed R → R.d = d → R.Ends x y →
+      Flat d (R.u+pad d) x y → Flat d (R.v+pad d) x y) :
     ∀ h, Flat d (h+pad d) x y := by
   intro h
   induction h using Nat.strong_induction_on with
@@ -52,8 +53,16 @@ theorem reconstruct (a : Bounded d x) (b : Bounded d y)
     have u : B.u ≤ h-1 := c.2.2.1
     have v : h-1 < B.v := c.2.2.2
     have t := ih B.u (by omega)
-    have w := B.recover (r.ends a b t) t (o B r rfl) i hi
+    have w := o B r rfl (r.ends a b t) t i hi
     exact w.of_dvd (Nat.pow_dvd_pow _ (Nat.add_le_add_right (show h ≤ B.v by omega) (pad d)))
+
+theorem reconstruct (a : Bounded d x) (b : Bounded d y)
+    (o : ∀ R : Block, Placed R → R.d = d → R.observations x y) :
+    ∀ h, Flat d (h+pad d) x y := by
+  apply reconstruct_via a b
+  intro B r e z v
+  subst d
+  exact B.recover z v (o B r rfl)
 
 theorem row_eq (a : Fits d x) (b : Fits d y)
     (o : ∀ R : Block, Placed R → R.d = d → R.observations (liftRow d x) (liftRow d y))
