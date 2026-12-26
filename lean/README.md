@@ -362,6 +362,8 @@ Varying the multiplicity of four produces two matrices close to the identity and
 
 **Sharp threshold with a large value in every term.** For $n\ge2$ and $0<\varepsilon\le1$, impose the condition that each term attains $1-\varepsilon$ or more at some partition. [PrimeStarMatch](GraphCounts/PrimeStarMatch.lean) proves that fewer than $p(n)$ terms are possible if and only if $(1-\varepsilon)^2\le(n-1)\varepsilon^2$. The star construction now takes arbitrary nonnegative rational parameters. Without the extra condition [PrimeMissingOwner](GraphCounts/PrimeMissingOwner.lean) still gives a necessary condition. At some partition the values of the individual terms have sum of squares at most $(n-1)\varepsilon^2$. Assign each term to a partition maximizing it. At a missed partition select a downward change toward each maximizer. There are at most $n-1$ downward neighbors, and the exchange identity bounds each group of terms.
 
+**Vanishing error.** [PrimeVanishingError](GraphCounts/PrimeVanishingError.lean) proves $p(n)\le s\exp(67\sqrt{n\varepsilon/(1-\varepsilon)})$ for nonnegative products, $n\ge1$ and $0\le\varepsilon\le1/2$. The estimate is uniform and finite. In particular $\log s\ge\log p(n)-o(\sqrt n)$ whenever the error vanishes. The proof normalizes the terms with a common set of reference weights and applies an arithmetic-geometric mean bound to weighted one-coordinate replacements. The summable penalty uses the same telescoping estimate twice, first for multiplicities and then for lengths.
+
 For the lower bound, put the even lengths on one side and the odd lengths on the other. Pair $2t$ with $t$ for odd $t$ of large totient. Select a code by divisor parities and group by original weight. Repeating each chosen length $q$ times costs a factor of $q$ in weight and gives a factor of $q^2$ in separation. Padding with ones now completes a rectangle of legal inputs. [PrimeCPBound](GraphCounts/PrimeCPBound.lean) shows why the loss from grouping is independent of $n/u$.
 
 At $u=n$ the allowed factor is $2^n$. Even then this representation needs $\exp(\Omega(\sqrt n))$ summands. The exact cache has $\exp(o(\sqrt n))$ entries. A binary contraction tree can exploit different factorizations at different cuts.
@@ -1668,6 +1670,15 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeDownCharge](GraphCounts/PrimeDownCharge.lean) | Bounds simultaneous contributions at two distinct partitions. |
 | [PrimeMissingOwner](GraphCounts/PrimeMissingOwner.lean) | Proves peak and sum of squares obstructions at any missed partition. |
 | [PrimeStarMatch](GraphCounts/PrimeStarMatch.lean) | Characterizes exactly when a term can be saved with a large contribution per term. |
+| [PrimeRootSeries](GraphCounts/PrimeRootSeries.lean) | Telescopes the sum of a square-root singularity with a rational tail. |
+| [PrimeRootPrice](GraphCounts/PrimeRootPrice.lean) | Bounds a local replacement cost by an exponential. |
+| [PrimeRootPrior](GraphCounts/PrimeRootPrior.lean) | Builds the reference weights for nonzero multiplicities. |
+| [PrimeRootBudget](GraphCounts/PrimeRootBudget.lean) | Sums the local exponents uniformly over all partitions. |
+| [PrimePriorMass](GraphCounts/PrimePriorMass.lean) | Normalizes product mass and selects one term by arithmetic and geometric means. |
+| [PrimePriorRow](GraphCounts/PrimePriorRow.lean) | Controls weighted replacement sums with an exact diagonal. |
+| [PrimePriorIdentity](GraphCounts/PrimePriorIdentity.lean) | Factors neighbor costs without dividing by a local value. |
+| [PrimePriorCover](GraphCounts/PrimePriorCover.lean) | Converts local costs to a covering inequality for the partition count. |
+| [PrimeVanishingError](GraphCounts/PrimeVanishingError.lean) | Proves a uniform logarithmic loss bound of order square root of n times error. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
