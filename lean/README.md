@@ -219,6 +219,30 @@ $$
 
 These ranks measure the cost of representing the cycle tensor across the cuts. The scalar sum can have other algorithms.
 
+### Lower bounds for every order of the lengths
+
+[PrimeGridSharp](GraphCounts/PrimeGridSharp.lean) proves `all_orders_sharp` over the rationals. The order $L$ can be **any** duplicate-free list containing $1,\ldots,n$. Write $R_L$ for the largest flattening rank over its cuts. Suppose $2^D\le n$, let $\lambda$ denote bit length, and set
+$$
+t=\lambda(D)+\lambda(\lambda(D)), \qquad k=\lfloor\sqrt{D/t}\rfloor.
+$$
+For $\lambda(D)\ge 32$ there exists an integer $a$ with
+$$
+R_L\ge 2^{2^a}, \qquad D\le 2a+\lfloor\sqrt{Dt}\rfloor+40k.
+$$
+The witness depends only on $D$. A successful certificate from [PrimeGridPlan](GraphCounts/PrimeGridPlan.lean) is valid at any size. This example returns `[some 64, some 387, some 1827]`.
+
+```lean
+import GraphCounts.PrimeGridPlan
+open GraphCounts.BitLayer.OnePass.Cut
+#eval [256,1024,4096].map gridPlan
+```
+
+Choose a product grid with disjoint prime sets $I_i$ as axes. Each point labels a length by multiplying its coordinates. Every order has a cut putting at least a third of the labels on either side. Along paths that change one coordinate at a time, count transitions across the cut. Fixing a step, its old coordinate and the complementary tuple leaves many pairs $at,bt$ across the cut with the same two primes $a,b$. The residual products avoid both primes, so $\gcd(at,bu)=\gcd(t,u)$.
+
+[PrimeGridCut](GraphCounts/PrimeGridCut.lean) applies to any bipartition. For a grid of $V$ points, products bounded by $W$, and $2mW\le n$, a balanced cut has rank at least $2^m$ whenever $9m\sum_i |I_i|< V$. [PrimePairPack](GraphCounts/PrimePairPack.lean) uses every subset of $m$ residual products. Padding on the side containing length one separates different weights into independent blocks.
+
+The bound concerns the entire cycle tensor. A lower bound for evaluating its sum would require a further argument. The independent width test also exhausts the 254 nontrivial colorings of each of two eight-point grids, checks both padding orientations and tests minors of dimension up to 16.
+
 ### Upper bounds below the partition scale
 
 [PrimeAsymptotic](GraphCounts/PrimeAsymptotic.lean) proves `below_partitions` for the actual cache and number of calls. For every pair of natural numbers $c,k$ and all sufficiently large $n$, simultaneously for all moduli,
@@ -1342,6 +1366,19 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeRankUpper](GraphCounts/PrimeRankUpper.lean) | Factor each rational flattening through its own slice of the cache. |
 | [PrimeRankSum](GraphCounts/PrimeRankSum.lean) | Bound the sum of ranks at nonempty suffixes by the actual cache size. |
 | [PrimeRankBridge](GraphCounts/PrimeRankBridge.lean) | Compare maximal rank, sum of ranks and cache size through the same smooth partition count. |
+| [PrimePair](GraphCounts/PrimePair.lean) | Coprime scaling on opposite sides of an arbitrary cut with blockwise padding. |
+| [PrimePairRank](GraphCounts/PrimePairRank.lean) | Rank contributed by paired families of multisets on the two sides. |
+| [PrimePairPack](GraphCounts/PrimePairPack.lean) | Use every subset of the alphabet, with fixed points on either side. |
+| [PrimeGrid](GraphCounts/PrimeGrid.lean) | Injective prime products and paths changing one coordinate at a time. |
+| [PrimeGridFiber](GraphCounts/PrimeGridFiber.lean) | A complementary tuple and an old coordinate identify a fiber of paired products. |
+| [PrimeGridCut](GraphCounts/PrimeGridCut.lean) | Bound rank at any bipartition separating two large sets of grid vertices. |
+| [PrimeAnyOrder](GraphCounts/PrimeAnyOrder.lean) | Every order of the cycle lengths admits a balanced cut. |
+| [PrimeGridBand](GraphCounts/PrimeGridBand.lean) | Dyadic prime density via the central binomial coefficient. |
+| [PrimeGridSize](GraphCounts/PrimeGridSize.lean) | Volume, total axis size and largest product of a dyadic prime grid. |
+| [PrimeGridLimit](GraphCounts/PrimeGridLimit.lean) | Uniform rank lower bound over all orders from explicit grid parameters. |
+| [PrimeGridPlan](GraphCounts/PrimeGridPlan.lean) | Compute an all-orders rank certificate from the bit length. |
+| [PrimeGridError](GraphCounts/PrimeGridError.lean) | Estimate the density loss and the fixed threshold for the certificate. |
+| [PrimeGridSharp](GraphCounts/PrimeGridSharp.lean) | Prove totality for large inputs and the double-logarithmic lower estimate for every order. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

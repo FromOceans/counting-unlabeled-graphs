@@ -685,3 +685,16 @@ import GraphCounts.PrimeResidual
 import GraphCounts.PrimeRankUpper
 import GraphCounts.PrimeRankSum
 import GraphCounts.PrimeRankBridge
+import GraphCounts.PrimePair
+import GraphCounts.PrimePairRank
+import GraphCounts.PrimePairPack
+import GraphCounts.PrimeGrid
+import GraphCounts.PrimeGridFiber
+import GraphCounts.PrimeGridCut
+import GraphCounts.PrimeAnyOrder
+import GraphCounts.PrimeGridBand
+import GraphCounts.PrimeGridSize
+import GraphCounts.PrimeGridLimit
+import GraphCounts.PrimeGridPlan
+import GraphCounts.PrimeGridError
+import GraphCounts.PrimeGridSharp

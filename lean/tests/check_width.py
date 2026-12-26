@@ -1,6 +1,7 @@
 """Exhaust the smooth-partition witnesses and check projected cut coordinates."""
 from argparse import ArgumentParser
 from functools import lru_cache
+from itertools import product
 from math import gcd, prod
 from check_bulk import prime_word
 from check_decoder import partitions, weight
@@ -47,10 +48,11 @@ def partitions_dp(n,p):
     return table
 
 
-def full_rank(rows,cols):
+def full_rank(rows,cols,n=None):
     # Nonsingularity mod a prime certifies it over the rationals.
     mod = 1000000007
-    a = [[weight(row+col)%mod for col in cols] for row in rows]
+    a = [[weight(row+col)%mod if n is None or sum(row)+sum(col) == n else 0
+          for col in cols] for row in rows]
     for i in range(len(a)):
         b = next(j for j in range(i,len(a)) if a[j][i])
         a[b],a[i] = a[i],a[b]
@@ -59,6 +61,43 @@ def full_rank(rows,cols):
             v = a[j][i]*inv%mod
             for k in range(i,len(a)):
                 a[j][k] = (a[j][k]-v*a[i][k])%mod
+
+
+
+@lru_cache(None)
+def paired_block(a,b,parts):
+    # The two orientations exercise padding on either side of the cut.
+    n = (a+b)*sum(parts)
+    rows,cols = [],[]
+    for mask in range(1<<len(parts)):
+        s = [t for i,t in enumerate(parts) if mask>>i&1]
+        rows.append(tuple(a*t for t in s))
+        cols.append(tuple(b*t for t in s)+(1,)*(n-(a+b)*sum(s)))
+    full_rank(rows,cols,n)
+    return len(rows)
+
+
+def grid_cuts(axes):
+    grid = list(product(*axes))
+    assert len(set(map(prod,grid))) == len(grid)
+    cuts = checks = largest_minor = 0
+    for mask in range(1,(1<<len(grid))-1):
+        red = {x for i,x in enumerate(grid) if mask>>i&1}
+        blue = set(grid)-red
+        total = 0
+        for i,axis in enumerate(axes):
+            for a,b in product(axis,repeat=2):
+                parts = tuple(sorted(prod(x)//a for x in red if x[i] == a and
+                                     x[:i]+(b,)+x[i+1:] in blue))
+                if parts:
+                    assert all(gcd(a*t,b*u)==gcd(t,u) for t in parts for u in parts)
+                    for left,right in ((a,b),(b,a)):
+                        largest_minor = max(largest_minor,paired_block(left,right,parts))
+                        checks += 1
+                    total += len(parts)*len(grid)//len(axis)
+        assert len(red)*len(blue) <= total
+        cuts += 1
+    return cuts,checks,largest_minor
 
 
 def check(n):
@@ -105,3 +144,5 @@ if __name__ == "__main__":
         for k,x in enumerate(check(n)):
             totals[k] += x
     print("Through order",args.n,"verified blocks, distinct rows, coordinate tests:",*totals)
+    for axes in (((2,3),(5,7,11,13)),((2,3),(5,7),(11,13))):
+        print("Grid cuts, oriented minors and largest dimension:",*grid_cuts(axes))
