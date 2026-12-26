@@ -41,18 +41,25 @@ theorem begin_small (a : C.Small d) (b : C.Small t) : C.Small (fun z => beginAt 
 theorem rounds_small (a : C.Small d) (b : C.Small t) : C.Small (fun z => rounds (d z) (t z)) :=
   ((begin_small a b.succ).add (pad_small a)).sub (begin_small a b)
 
+theorem live_small (a : C.Small d) (b : C.Small t) : C.Small (fun z => live (d z) (t z)) := by
+  have s := a.sub b
+  have i := ((b.weaken s).add (index_small s)).succ
+  have u := (((Small.const _ 2).mul i).sub (a.weaken s)).pairs.add i
+  exact count_below s (fun z j => zeros (d z) (t z+j) < finish (d z) (t z))
+    (u.lt (((begin_small a b.succ).add (pad_small a)).weaken s))
+
 theorem prefix_small (a : C.Small d) (b : C.Small t) :
-    C.Small (fun z => ∑ i ∈ range (t z), rounds (d z) i * (d z-i)) := by
+    C.Small (fun z => ∑ i ∈ range (t z), rounds (d z) i * live (d z) i) := by
   have u := a.weaken b
   have i := index_small b
-  exact sum_small b (fun z i => rounds (d z) i * (d z-i)) ((rounds_small u i).mul (u.sub i))
+  exact sum_small b (fun z i => rounds (d z) i * live (d z) i) ((rounds_small u i).mul (live_small u i))
 
-theorem length_small (a : C.Small d) : C.Small (fun z => length (d z)) := by
-  simpa only [length_eq] using prefix_small a a
+theorem cost_small (a : C.Small d) : C.Small (fun z => cost (d z)) :=
+  prefix_small a a
 
-theorem start_small (a : C.Small d) : C.Small (fun z => start (d z)) :=
+theorem start_small (a : C.Small d) : C.Small (fun z => firstOrder (d z)) :=
   (a.poly ((NatPolynomial.const 64).mul (NatPolynomial.var.add (.const 1)).square)).add
-    (sum_small a (fun _ => length) (length_small (index_small a)))
+    (sum_small a (fun _ => cost) (cost_small (index_small a)))
 
 theorem block_small (a : C.Small d) (b : C.Small t) : C.Small (fun z => block (d z) (t z)) :=
   (start_small a).add (prefix_small a b)
@@ -62,11 +69,11 @@ theorem col_small (a : C.Small d) (b : C.Small t) : C.Small (fun z => col (d z) 
 
 theorem offset_small (a : C.Small d) (b : C.Small t) (u : C.Small r) :
     C.Small (fun z => offset (d z) (t z) (r z)) :=
-  ((block_small a b).add (u.mul (a.sub b))).sub (col_small a b)
+  ((block_small a b).add (u.mul (live_small a b))).sub (col_small a b)
 
 theorem sample_small (a : C.Small d) (b : C.Small t) (u : C.Small r) (v : C.Small j) :
     C.Small (fun z => sample (d z) (t z) (r z) (j z)) :=
-  ((block_small a b).add (u.mul (a.sub b))).add v
+  ((block_small a b).add (u.mul (live_small a b))).add v
 
 theorem prec_small (a : C.Small d) (b : C.Small t) (u : C.Small r) (v : C.Small j) :
     C.Small (fun z => prec (d z) (t z) (r z) (j z)) :=
@@ -82,7 +89,7 @@ theorem index_small_order (v : C.Small n) : C.Small (fun z => index (n z)) := by
   have b := index_small i
   have x := block_small a b
   have y := block_small a b.succ
-  have r := (N.sub x).div (a.sub b)
+  have r := (N.sub x).div (live_small a b)
   have h := (begin_small a b).add r
   exact pick ((x.le N).and (N.lt y)) ((N.pairs.sub (N.mul a)).add
     ((a.succ.pairs.sub (pad_small a)).add (h.add (Factored.shift_small N (col_small a b)))))

@@ -5,7 +5,7 @@ of the actual prefix and a single-tape postprocessor. -/
 namespace GraphCounts.BitLayer.Taper
 open While While.Params Binary Mark.Joint
 
-def bound (n : ℕ) := start (n+1)
+def bound (n : ℕ) := firstOrder (n+1)
 def language (n : ℕ) := query n = 1
 noncomputable def replies (k : ℕ) :=
   List.ofFn (fun i : Fin k => decide (query i.val = 1))
@@ -13,10 +13,10 @@ noncomputable def replies (k : ℕ) :=
 theorem reply_length (k : ℕ) : (replies k).length = k := by simp [replies]
 
 theorem reply_budget (n : ℕ) :
-    16*(replies (bound n)).length ≤ 1024*(n+2)^2 + (n+1)^4 +
-      (20*(2*(n+1)).size+20)*(n+1)^3 := by
+    24*(replies (bound n)).length ≤ 1536*(n+2)^2 + (n+1)^4 +
+      40*((2*(n+1)).size+1)*(n+1)^3 := by
   rw [reply_length]
-  exact prefix_bound (n+1)
+  exact first_bound (n+1)
 
 theorem enough {n k N : ℕ} (h : n ≤ k) (u : required n N) :
     restrictTo query (bound k) N = query N :=
@@ -27,7 +27,7 @@ variable {q : ℕ → ℕ}
 noncomputable def feed (p : NatPolynomial q) : Supply :=
   ⟨fun n => replies (bound (q n)),_,limit_poly.comp p,fun n => by
     rw [reply_length]
-    exact start_hi _⟩
+    exact first_hi _⟩
 
 theorem reads (p : NatPolynomial q) :
     (feed p).ctx.Reads (fun n => restrictTo query (bound (q n))) := by

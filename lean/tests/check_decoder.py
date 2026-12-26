@@ -95,8 +95,10 @@ def tapered_samples(n):
             # Direct upper bound on the remaining bits at this support.
             support = d+1+t
             end = d+1 + d.bit_length()*support + ((d+4)//2)*(t+1)
+            width = sum(k + comb(max(2*k-d, 0), 2) < end + pad
+                        for k in range(t+1, d+1))
             for h in range(0 if t == 0 else previous, end+pad):
-                for _ in range(d-t):
+                for _ in range(width):
                     order = len(data)
                     scale = comb(order, support)
                     shift = (scale & -scale).bit_length() - 1

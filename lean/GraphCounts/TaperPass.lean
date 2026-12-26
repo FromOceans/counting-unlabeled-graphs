@@ -29,16 +29,17 @@ theorem solve (a : C.Small d) (b : C.Small t) (u : C.Small r) (w : C.Reads x)
     (seed : ∀ z i, i < d z → x z i = cell (d z) (t z) (beginAt (d z) (t z)+r z) i)
     (ok : ∀ z N, required (d z) N → o z N = query N) :
     C.Reads (fun z => restrictTo
-      (fun j => delta (d z) (t z) (beginAt (d z) (t z)+r z) j % 2) (d z-t z-1+1)) := by
-  have D := (a.sub b).sub (Small.const C 1)
+      (fun j => delta (d z) (t z) (beginAt (d z) (t z)+r z) j % 2) (live (d z) (t z)-1+1)) := by
+  have D := (live_small a b).sub (Small.const C 1)
   have e : C.Easy (fun z => Backsolve.row (delta (d z) (t z) (beginAt (d z) (t z)+r z))
-      (d z-t z-1) 1) := by
+      (live (d z) (t z)-1) 1) := by
     simp only [Backsolve.row,Nat.succ_ne_zero,if_false]
     refine Backsolve.interpolate D (Small.const C 1) (offset_small a b u)
       (probe_reads a b u w g) ?_
     intro z j hj
     have l := p z
-    have c : j < d z-t z := by omega
+    have := live_pos l
+    have c : j < live (d z) (t z) := by omega
     exact probe_ok (v z) c (ok z _ ⟨_,_,_,j,le_rfl,l,v z,c,rfl⟩) (seed z)
   exact Backsolve.read_row e
 
@@ -63,6 +64,14 @@ theorem pass (a : C.Small d) (b : C.Small t) (u : C.Small r) (g : C.Reads o)
   rw [restrictTo,if_pos c,← Nat.add_assoc,← next_cell,update]
   split
   · rfl
-  · rw [restrictTo,if_pos (by omega)]
+  · have g := live_pos (p z.1)
+    rw [restrictTo]
+    split
+    · rfl
+    · have a₁ : beginAt (d z.1) (t z.1)+r z.1 < finish (d z.1) (t z.1) := by
+        have := (duration (d z.1) (t z.1)).2
+        have := v z.1
+        omega
+      rw [quiet (show live (d z.1) (t z.1) ≤ z.2.val-t z.1 by omega) (by omega) a₁,Nat.zero_mod]
 
 end GraphCounts.BitLayer.Taper

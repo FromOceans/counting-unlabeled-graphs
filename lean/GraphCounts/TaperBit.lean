@@ -29,14 +29,15 @@ theorem height_bound {d t r : ℕ} (a : t < d) (b : r < rounds d t) :
       Nat.zero_le (d^2)]
   omega
 
-theorem limits {d t r j : ℕ} (b : r < rounds d t) (c : j < d-t) :
+theorem limits {d t r j : ℕ} (b : r < rounds d t) (c : j < live d t) :
     64*(d+1)^2 ≤ sample d t r j ∧ sample d t r j+1 ≤ 2^(5*(d+1)) := by
+  have := live_le d t
   have hd : 1 ≤ d := by omega
   obtain ⟨u,v⟩ := band (show t < d by omega) (interval b c)
   refine ⟨(Nat.le_add_right _ _).trans u,?_⟩
   have y : d+1 ≤ 2^d := Nat.lt_two_pow_self
   calc
-    _ ≤ base (d+1) := (Nat.succ_le_of_lt v).trans (start_hi _)
+    _ ≤ base (d+1) := (Nat.succ_le_of_lt v).trans (first_hi _)
     _ ≤ 64*(d+1)^4 := by
       unfold base
       obtain ⟨d,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (show d ≠ 0 by omega)
@@ -46,9 +47,10 @@ theorem limits {d t r j : ℕ} (b : r < rounds d t) (c : j < d-t) :
       rw [← Nat.pow_mul,← Nat.pow_add]
       exact Nat.pow_le_pow_right (by decide) (by omega)
 
-theorem observed {d t r j : ℕ} (b : r < rounds d t) (c : j < d-t) :
+theorem observed {d t r j : ℕ} (b : r < rounds d t) (c : j < live d t) :
     let N := sample d t r j
     query N = bit (evaluate d N (value d)) (beginAt d t+r+Factored.shift N (col d t)) := by
+  have := live_le d t
   obtain ⟨l,u⟩ := limits b c
   let N := sample d t r j
   have v : 2*d < N := by unfold N; nlinarith
@@ -74,10 +76,11 @@ def probe (d t r : ℕ) (x o : ℕ → ℕ) (j : ℕ) :=
   let N := sample d t r j
   Factored.correct (o N) (bit (evaluate d N x) (beginAt d t+r+Factored.shift N (col d t)))
 
-theorem probe_ok {d t r j : ℕ} {o x : ℕ → ℕ} (b : r < rounds d t) (c : j < d-t)
+theorem probe_ok {d t r j : ℕ} {o x : ℕ → ℕ} (b : r < rounds d t) (c : j < live d t)
     (ok : o (sample d t r j) = query (sample d t r j))
     (w : ∀ i < d, x i = cell d t (beginAt d t+r) i) :
-    probe d t r x o j ≡ binEval (delta d t (beginAt d t+r)) (d-t-1) (offset d t r+j) [MOD 2] := by
+    probe d t r x o j ≡ binEval (delta d t (beginAt d t+r)) (live d t-1) (offset d t r+j) [MOD 2] := by
+  have a : t < d := by have := live_le d t; omega
   have l := (limits b c).1
   have g : 2*d ≤ block d t := by
     have z : 64*(d+1)^2 ≤ block d t :=
@@ -87,6 +90,8 @@ theorem probe_ok {d t r j : ℕ} {o x : ℕ → ℕ} (b : r < rounds d t) (c : j
   have f : evaluate d (sample d t r j) x = evaluate d (sample d t r j) (cell d t (beginAt d t+r)) :=
     sum_congr rfl (fun i hi => by rw [w i (mem_range.mp hi)])
   simp only [probe,ok,observed b c,f,e]
-  exact corrected_bit (forecast (by omega) (by nlinarith) _)
+  have u : beginAt d t+r < finish d t := by have := (duration d t).2; omega
+  rw [← shorter_eval a u]
+  exact corrected_bit (forecast a (by nlinarith) _)
 
 end GraphCounts.BitLayer.Taper

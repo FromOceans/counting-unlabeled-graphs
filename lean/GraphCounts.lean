@@ -474,3 +474,7 @@ import GraphCounts.TaperPass
 import GraphCounts.TaperLoops
 import GraphCounts.TaperMachine
 import GraphCounts.TaperCompleteness
+import GraphCounts.SwapFloor
+import GraphCounts.SwapWindow
+import GraphCounts.SwapSavings
+import GraphCounts.SwapBudget
