@@ -35,10 +35,7 @@ theorem total_ge (d : ℕ) : d ≤ total d+1 := by
     by_cases u : d = 0
     · omega
     have a : 0 < d := by omega
-    have e : zeros d 0 < top d 0 := by
-      have := Taper.zeros_le a
-      simp only [top,Taper.beginAt,if_neg (Nat.succ_ne_zero _),Taper.extra]
-      omega
+    have e : zeros d 0 < top d 0 := zeros_lt a
     have w : 0 < bits d := (Nat.sub_pos_of_lt e).trans_le (single_le_sum
       (f := width d) (fun _ _ => Nat.zero_le _) (mem_range.mpr a))
     rw [show total (d+1) = total d+bits d from sum_range_succ _ _]

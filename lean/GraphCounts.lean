@@ -492,3 +492,5 @@ import GraphCounts.TriangleState
 import GraphCounts.TriangleLoops
 import GraphCounts.TriangleMachine
 import GraphCounts.TriangleCompleteness
+import GraphCounts.RemainderLoss
+import GraphCounts.FirstBand

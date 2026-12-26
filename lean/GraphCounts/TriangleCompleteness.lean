@@ -16,14 +16,14 @@ theorem reply_budget (n : ℕ) :
     24*(replies (bound n)).length ≤ (n+1)^4 +
       40*((2*(n+1)).size+1)*(n+1)^3 := by
   rw [reply_length]
-  exact (budget (n+1)).2
+  exact budget (n+1)
 
 theorem enough {n k N : ℕ} (h : n ≤ k) (u : N < total (n+1)) :
     restrictTo answer (bound k) N = answer N :=
   if_pos (u.trans_le (total_mono (Nat.succ_le_succ h)))
 
 theorem bound_le (n : ℕ) : bound n ≤ limit n :=
-  ((comparison _).1.trans (Nat.le_add_left _ _)).trans (Taper.first_hi _)
+  (((comparison _).1.trans (comparison _).2).trans (Nat.le_add_left _ _)).trans (Taper.first_hi _)
 
 variable {q : ℕ → ℕ}
 

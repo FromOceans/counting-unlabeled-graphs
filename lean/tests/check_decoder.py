@@ -124,7 +124,8 @@ def triangle_samples(n, packed):
         first = (base(d)//step + 1)*step
         for k in range(1, d+1):
             low = k + comb(max(2*k-d, 0), 2)
-            high = d+1 + d.bit_length()*(d+k) + ((d+4)//2)*k
+            r = d % k
+            high = 1 + d.bit_length()*(d+k) + (k*(d+1)-r*(k-r))//2
             for h in range(low, high):
                 order = first + h*step + d+k
                 if order in seen or not base(d) <= order < base(d+1):

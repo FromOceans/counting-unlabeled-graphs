@@ -77,9 +77,7 @@ def row (d : ℕ) (o : ℕ → ℕ) := recoverRows d o (top d (d-1))
 
 theorem row_ok {d i : ℕ} {o v : ℕ → ℕ} (f : Fits d v) (g : Agrees d v o) (b : i < d) :
     atIdx (row d o) i = v i := by
-  have u : top d i ≤ top d (d-1) := by
-    simp only [top,Taper.beginAt,Nat.succ_ne_zero,if_false]
-    exact Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega)) _
+  have u : top d i ≤ top d (d-1) := sharp_last b
   rw [row,rows_ok f g _ _ b,Nat.mod_eq_of_lt ((f i b).2.trans_le (Nat.pow_le_pow_right (by decide) u))]
 
 end GraphCounts.BitLayer.Triangle

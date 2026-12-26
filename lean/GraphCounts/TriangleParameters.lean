@@ -13,7 +13,9 @@ variable {X : Type} {C : Params X} {d n i h : X → ℕ}
 
 theorem top_small (a : C.Small d) (b : C.Small i) :
     C.Small (fun z => top (d z) (i z)) :=
-  Taper.begin_small a b.succ
+  ((Small.const C 1).add ((Short.size_small a).mul (Taper.col_small a b))).add
+    (((b.succ.mul a.succ).sub ((a.mod b.succ).mul (b.succ.sub (a.mod b.succ)))).div
+      (Small.const C 2))
 
 theorem stride_small (a : C.Small d) : C.Small (fun z => stride (d z)) := by
   apply (Large.shift (Short.size_small ((Small.const C 2).mul a))).small

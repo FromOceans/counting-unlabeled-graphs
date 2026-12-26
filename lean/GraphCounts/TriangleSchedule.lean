@@ -31,7 +31,12 @@ theorem step_le {d : ℕ} (b : 1 ≤ d) : stride d ≤ 4*d := by
 theorem top_bound {d i : ℕ} (b : i < d) : top d i ≤ 3*d^2+3*d+1 := by
   have e : d.size ≤ d := Nat.size_le.mpr Nat.lt_two_pow_self
   have u : Taper.slope d ≤ 2*d+2 := by unfold Taper.slope; omega
-  rw [top,Taper.beginAt,if_neg (Nat.succ_ne_zero _),Taper.extra]
+  have s : top d i ≤ Taper.beginAt d (i+1) := by
+    have := sharp_saving d i
+    unfold top
+    omega
+  apply s.trans
+  rw [Taper.beginAt,if_neg (Nat.succ_ne_zero _),Taper.extra]
   nlinarith only [Nat.mul_le_mul_right d e,Nat.mul_le_mul u b]
 
 theorem interval {d i h : ℕ} (b : i < d) (u : h < top d i) :

@@ -1,4 +1,4 @@
-import GraphCounts.PascalParity
+import GraphCounts.RemainderLoss
 
 /-! The independent-column model retains two constraints per column,
 a magnitude bound and a known zero suffix. It does not require the
@@ -6,7 +6,7 @@ columns to arise from any permutation action. -/
 namespace GraphCounts.BitLayer.Triangle
 open Finset Taper
 
-def top (d i : ℕ) := beginAt d (i+1)
+def top (d i : ℕ) := sharpTop d i
 def width (d i : ℕ) := top d i - zeros d i
 def bits (d : ℕ) := ∑ i ∈ range d, width d i
 def total (m : ℕ) := ∑ d ∈ range m, bits d
@@ -18,13 +18,10 @@ theorem fits_graph (d : ℕ) : Fits d (fun i => Short.reduced d (col d i)) := by
   intro i hi
   have e := value_dvd d i
   rw [Taper.value,pow_add] at e
-  have v := Taper.value_bound hi
-  rw [Taper.value,finish,add_comm _ (pad d),pow_add] at v
-  exact ⟨Nat.dvd_of_mul_dvd_mul_left (Nat.two_pow_pos _) e,Nat.lt_of_mul_lt_mul_left v⟩
+  exact ⟨Nat.dvd_of_mul_dvd_mul_left (Nat.two_pow_pos _) e,sharp_bound hi⟩
 
-theorem zeros_top {d i : ℕ} (a : i < d) : zeros d i ≤ top d i := by
-  rw [top,beginAt,if_neg (Nat.succ_ne_zero _)]
-  exact (zeros_le a).trans (Nat.le_add_left _ _)
+theorem zeros_top {d i : ℕ} (a : i < d) : zeros d i ≤ top d i :=
+  (zeros_lt a).le
 
 abbrev Row (d : ℕ) := (i : Fin d) → Fin (2^width d i.val)
 abbrev Family (m : ℕ) := (d : Fin m) → Row d.val
@@ -67,16 +64,27 @@ theorem lower {m q : ℕ} (answers : Family m → Fin q → Bool)
   rw [family_card,Fintype.card_fun,Fintype.card_bool,Fintype.card_fin] at v
   exact (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp v
 
+def wideWidth (d i : ℕ) := beginAt d (i+1) - zeros d i
+def wideBits (d : ℕ) := ∑ i ∈ range d, wideWidth d i
+def wideTotal (m : ℕ) := ∑ d ∈ range m, wideBits d
+
+theorem savings {d i : ℕ} (a : i < d) :
+    2*width d i + penalty d (i+1) ≤ 2*wideWidth d i := by
+  have u := sharp_saving d i
+  have v := zeros_lt a
+  unfold width top wideWidth
+  omega
+
 theorem overhead (d : ℕ) :
-    bits d ≤ cost d ∧ cost d ≤ bits d + d*(d*pad d + slack d) := by
+    wideBits d ≤ cost d ∧ cost d ≤ wideBits d + d*(d*pad d + slack d) := by
   have h (i : ℕ) (a : i < d) :
-      width d i ≤ spent d i (i+1) ∧
-      spent d i (i+1) ≤ width d i + (d*pad d + slack d) := by
+      wideWidth d i ≤ spent d i (i+1) ∧
+      spent d i (i+1) ≤ wideWidth d i + (d*pad d + slack d) := by
     obtain ⟨u,v⟩ := spending d i (i+1) le_rfl
     have := Nat.mul_le_mul_right (pad d) (show i+1 ≤ d from a)
-    unfold width top
+    unfold wideWidth
     omega
-  rw [by_column,bits]
+  rw [by_column,wideBits]
   refine ⟨sum_le_sum (fun i hi => (h i (mem_range.mp hi)).1),?_⟩
   have g := sum_le_sum (s := range d) (fun i hi => (h i (mem_range.mp hi)).2)
   rw [sum_add_distrib,sum_const,card_range,smul_eq_mul] at g
