@@ -43,25 +43,38 @@ def coefficients(d):
     return row
 
 
-def base(d):
-    return 64 * (d + 1)**2 + 2 * d**4
+def schedule(n, short):
+    used = 0
+    blocks = []
+    for d in range(n + 2):
+        top = 4 * d * d + 1
+        skip = 0
+        if short:
+            top = min(top, d*d + 2*d + 2*d*(2*d).bit_length() + 1)
+            skip = comb(d + 1, 2)
+        start = 64*(d + 1)**2 + (used if short else 2*d**4)
+        length = (top - skip)*(2*d + 1)
+        blocks.append((start, length, skip))
+        used += length
+    return blocks
 
 
-def samples(n):
+def samples(n, short):
     # Deliberately fill unused positions with ones. For the sampled
     # orders, evaluate the isolated layer without constructing N! a(N).
-    data = bytearray(b"1") * base(n + 1)
+    blocks = schedule(n, short)
+    data = bytearray(b"1") * blocks[-1][0]
     used = 0
     for d in range(1, n + 1):
         row = coefficients(d)
         width = len(row)
-        length = width * (4 * d * d + 1)
-        if base(d) + length > base(d + 1):
+        start, length, skip = blocks[d]
+        if start + length > blocks[d + 1][0]:
             raise ArithmeticError("Overlapping sample blocks")
         for offset in range(length):
-            order = base(d) + offset
+            order = start + offset
             value = sum(c * comb(order, i) for i, c in enumerate(row) if c)
-            data[order] = 48 + ((value >> (offset // width)) & 1)
+            data[order] = 48 + ((value >> (skip + offset // width)) & 1)
         used += length
     return data.decode("ascii"), used
 
@@ -69,16 +82,18 @@ def samples(n):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("n", type=int, nargs="?", default=6, help="largest order to check")
+    parser.add_argument("--short", action="store_true", help="use the shorter significant-bit schedule")
     args = parser.parse_args()
     if args.n < 0:
         parser.error("The order must be nonnegative")
-    bits, used = samples(args.n)
+    bits, used = samples(args.n, args.short)
+    module = "ShortDecode" if args.short else "QuarticDecode"
+    namespace = "GraphCounts.BitLayer.Short" if args.short else "GraphCounts.BitLayer"
     expected = [count(i) for i in range(args.n + 1)]
-    source = f"""import GraphCounts.QuarticDecode
-open GraphCounts.BitLayer
+    source = f"""import GraphCounts.{module}
 
 def sampleBits := ("{bits}".toList.map (fun c => c == '1')).toArray
-def trial (n : Nat) := fromPrefix n (fun i => sampleBits[i.val]?.getD false)
+def trial (n : Nat) := {namespace}.fromPrefix n (fun i => sampleBits[i.val]?.getD false)
 def main : IO Unit := do
   let actual := (List.range {args.n + 1}).map trial
   let expected : List Nat := {expected}

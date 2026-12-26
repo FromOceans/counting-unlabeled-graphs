@@ -112,6 +112,18 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## A shorter schedule for the scaled counts
+
+[ShortDecode](GraphCounts/ShortDecode.lean) proves `BitLayer.Short.short_recovery` for a second executable decoder. It reads one prescribed bit of $N!a(N)$ per sampled order. For $m=n+1$ its Boolean input has length at most
+
+$$
+64(m+1)^2 + \frac{m^4+(4+6\,\mathrm{size}(2m))m^3}{4},
+$$
+
+where size is binary length. [ShortBudget](GraphCounts/ShortBudget.lean) proves the finite bounds. The leading term in the number of samples falls from $2n^4$ to $n^4/4$. For $n=12$ the two schedules use 51,440 and 21,705 positions respectively, excluding gaps. This is a bound on queries. The older single-tape decoder below uses the original schedule.
+
+For deficit $d$, [LayerValuation](GraphCounts/LayerValuation.lean) bounds each normalized orbit exponent between $d(d+1)/2$ and $d^2+2d$. For a group element moving $u$ vertices, first bound its fixed edges between the number of pairs of fixed vertices and that number plus $u$. Average over the cyclic group, using the mean $d$ of $u$, the inequality $(u-d)^2\ge0$ and the support bound $u\le 2d$. Thus every coefficient has a known zero suffix. [ShortLayer](GraphCounts/ShortLayer.lean) divides it out before interpolation and [ShortSchedule](GraphCounts/ShortSchedule.lean) assigns disjoint blocks to the remaining bits.
+
 ## One prescribed bit per scaled order
 
 [QuarticDecode](GraphCounts/QuarticDecode.lean) proves `BitLayer.quartic_recovery`. To recover $a(n)$ it suffices to read one prescribed bit of $N!a(N)$ at each required order $N<64(n+2)^2+2(n+1)^4$. [OrderBit](GraphCounts/OrderBit.lean) computes the position from $N$ alone. All unused bits in the Boolean input vector are arbitrary.
@@ -245,7 +257,7 @@ sh check.sh
 
 The project pins Lean and Mathlib to v4.24.0. The first command retrieves Mathlib's compiled dependencies. The script builds the library and reports the axioms of selected theorems using [Audit.lean](Audit.lean). Only the standard Lean axioms of propositional extensionality, classical choice and quotient soundness occur in the audit. Hypotheses of theorems are visible in their types and will not be listed as axioms.
 
-An optional executable test uses Python 3.9 or later and its standard library. After building, run `python3 tests/check_decoder.py` for orders zero through six or `python3 tests/check_decoder.py 12` for a longer run. [The test](tests/check_decoder.py) generates the sampled bits by cycle-type expansions and compares the Lean decoder with a direct Burnside average at each target order. It fills unused positions with ones. The equivalence to actual bits of the large scaled counts is proved in Lean. The test does not enumerate graphs at those large orders.
+An optional executable test uses Python 3.9 or later and its standard library. After building, run `python3 tests/check_decoder.py` for orders zero through six or `python3 tests/check_decoder.py 12` for a longer run. Add `--short` to test the reduced schedule. [The test](tests/check_decoder.py) generates the sampled bits by cycle-type expansions and compares the Lean decoder with a direct Burnside average at each target order. It fills unused positions with ones. The equivalence to actual bits of the large scaled counts is proved in Lean. The test does not enumerate graphs at those large orders.
 
 ## What has been checked
 
@@ -689,6 +701,11 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [VerifierRun](GraphCounts/VerifierRun.lean) | Simulate arbitrary unary verifiers and read their final control state. |
 | [UnaryReindex](GraphCounts/UnaryReindex.lean) | Prove closure under unary changes of index and pointwise binary transfer. |
 | [EncodingTransfer](GraphCounts/EncodingTransfer.lean) | Transfer functions, languages and class equalities between unary and binary encodings. |
+| [LayerValuation](GraphCounts/LayerValuation.lean) | Average fixed-edge estimates to bound the normalized exponent and prove coefficient divisibility. |
+| [ShortLayer](GraphCounts/ShortLayer.lean) | Skip the common power of two and bound the quotient coefficients. |
+| [ShortSchedule](GraphCounts/ShortSchedule.lean) | Place the shorter blocks at distinct, uniformly specified orders. |
+| [ShortDecode](GraphCounts/ShortDecode.lean) | Recover all graph counts from the significant-bit schedule. |
+| [ShortBudget](GraphCounts/ShortBudget.lean) | Compare the two sample counts by explicit polynomial and logarithmic bounds. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
