@@ -114,6 +114,13 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 ## Sparse binomial sampling
 
+[SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
+$$
+ A(n)=\sum_{d=1}^n\sum_{k=1}^d
+ \max\{0,\mathrm{heightAt}(d,k)-\mathrm{startAt}(d,k)\}.
+$$
+Correct replies at just those orders suffice to recover $a(n)$. Each order is below $64(n+1)^4$. [SparseEndpoints](GraphCounts/SparseEndpoints.lean) generates the offsets, residues and bounds internally. [SparseLayer](GraphCounts/SparseLayer.lean) builds constant-support rectangles, [SparseOrders](GraphCounts/SparseOrders.lean) reserves only the actual positions up to the last read, and [SparsePrefix](GraphCounts/SparsePrefix.lean) proves agreement for all targets sharing an order.
+
 [SparseRecover](GraphCounts/SparseRecover.lean) proves `Sparse.graph_strip`. Suppose that the coefficients of the reduced polynomial of degree $D=2d$ are known modulo $2^{u+z_i}$, where $0\le z_i\le t$. The decoder obtains every coefficient modulo $2^{u+t}$ from a predetermined subset of at most $t(D+1)$ consecutive orders satisfying the isolation bounds. At a selected order $N$ the reply is bit $\binom{N}{2}-Nd+\binom{d+1}{2}+u+j$ of $N!a(N)$. The choice of $j$ depends only on the schedule. Any column can be fixed by setting $z_i=t$.
 
 [SparseCount](GraphCounts/SparseCount.lean) proves that the number of reads is exactly $\sum_i(t-z_i)$. The proof tracks an additive subgroup of differences, halves it on each successful read and uses consecutive Pascal inversion to force termination. [SparseScan](GraphCounts/SparseScan.lean) proves that changing any unrequested replies leaves the output unchanged. These proofs concern a single strip. The multi-strip packing estimates and running time of the sparse algorithm are separate from the single-tape results.
@@ -1068,6 +1075,16 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [SparseCutoff](GraphCounts/SparseCutoff.lean) | Select the exponential weight and eliminate it from the stopping criterion. |
 | [SparseBound](GraphCounts/SparseBound.lean) | Prove the explicit square-root bound for the final position and decode all coefficients. |
 | [SparseGraph](GraphCounts/SparseGraph.lean) | Count selected positions, rule out all later reads and recover a rectangle from graph bits. |
+| [SparseFrame](GraphCounts/SparseFrame.lean) | Carry residues across endpoint changes, restoring completed columns with the known offset. |
+| [SparseSlots](GraphCounts/SparseSlots.lean) | Compute the last actual read and bound it by the real-valued estimate. |
+| [SparsePlan](GraphCounts/SparsePlan.lean) | Join disjoint plans and read the specified graph digit on each band. |
+| [SparseBand](GraphCounts/SparseBand.lean) | Update all columns and add exactly the demand of the new rectangle. |
+| [SparseLayout](GraphCounts/SparseLayout.lean) | Build an ordered list of constant-support bands from all endpoints. |
+| [SparseLayer](GraphCounts/SparseLayer.lean) | Prove the exact number of reads and reconstruction for an entire deficit layer. |
+| [SparseEndpoints](GraphCounts/SparseEndpoints.lean) | Generate the windows and their offsets from the cycle data and bound the height. |
+| [SparseOrders](GraphCounts/SparseOrders.lean) | Chain layers at the next safe order and prove the isolation inequalities. |
+| [SparsePrefix](GraphCounts/SparsePrefix.lean) | Prove that the selected digit of each order is independent of the target. |
+| [SparseTotal](GraphCounts/SparseTotal.lean) | Prove exact graph count recovery from exactly the free middle bits. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

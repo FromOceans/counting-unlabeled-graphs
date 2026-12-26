@@ -586,3 +586,13 @@ import GraphCounts.SparseLog
 import GraphCounts.SparseCutoff
 import GraphCounts.SparseBound
 import GraphCounts.SparseGraph
+import GraphCounts.SparseFrame
+import GraphCounts.SparseSlots
+import GraphCounts.SparsePlan
+import GraphCounts.SparseBand
+import GraphCounts.SparseLayout
+import GraphCounts.SparseLayer
+import GraphCounts.SparseEndpoints
+import GraphCounts.SparseOrders
+import GraphCounts.SparsePrefix
+import GraphCounts.SparseTotal
