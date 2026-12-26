@@ -2695,3 +2695,14 @@ import GraphCounts
 #print axioms GraphCounts.BitLayer.Excess.offset_ok
 #print axioms GraphCounts.BitLayer.Excess.recovery
 #print axioms GraphCounts.BitLayer.Excess.fewer
+#print axioms GraphCounts.BitLayer.Excess.list_sum_ok
+#print axioms GraphCounts.BitLayer.Excess.freq_ge
+#print axioms GraphCounts.BitLayer.Excess.two_squares
+#print axioms GraphCounts.BitLayer.Excess.low_stability
+#print axioms GraphCounts.BitLayer.Excess.low_support
+#print axioms GraphCounts.BitLayer.Excess.low_residue
+#print axioms GraphCounts.BitLayer.Excess.low_digit
+#print axioms GraphCounts.BitLayer.Excess.first_bits
+#print axioms GraphCounts.BitLayer.Excess.both_ok
+#print axioms GraphCounts.BitLayer.Excess.middle_subset
+#print axioms GraphCounts.BitLayer.Excess.from_prefix

@@ -112,6 +112,26 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Computing both ends before querying
+
+[TwoSided](GraphCounts/TwoSided.lean) proves `Excess.both_ok`. It generates the restricted cycle lists, sums the terms at both ends and uses ordinary triangular samples only for the middle interval. [ExcessFloor](GraphCounts/ExcessFloor.lean) supplies the lower estimate. With $r=d-k$, $5r\le k$, and $W$ as below,
+
+$$
+ e\ge \binom{k-r+1}{2}+r^2+(k-3r)W.
+$$
+
+Consequently the same lists giving the high contribution also determine many low bits by summation modulo a power of two. If the two predicted ranges overlap, no bit is queried in that column. All bounds, multiplicities and corrections for carries are computed inside the Lean decoder. Only the prescribed graph bits are assumed correct.
+
+| Target order | Original triangular | Extremal windows | High terms known | Both ends known |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 4,648 | 2,510 | 1,813 | 1,335 |
+| 20 | 25,953 | 14,986 | 10,283 | 7,805 |
+| 24 | 47,754 | 28,376 | 19,166 | 14,727 |
+| 100 | 7,018,849 | 4,586,763 | 3,497,847 | 2,925,549 |
+| 200 | 88,387,135 | 59,109,702 | 51,220,397 | 44,325,121 |
+
+Run `python3 tests/check_extremal.py --both --decode 24 --verify 44` after building. The program checks all 300 endpoint and offset tuples, including four columns with a carry at the upper cutoff, and compares the decoded counts with independent Burnside averages. At orders 100 and 200 only the schedule lengths are computed. The predictions save $\frac7{144}n^3(\log_2 n)^2+O(n^3\log n)$ observations relative to the extremal windows with the stated budget. The asymptotic estimate and time bound are outside Lean. The additional computation increases preprocessing costs.
+
 ## Removing known high terms
 
 [OffsetAlgorithm](GraphCounts/OffsetAlgorithm.lean) improves the number of observations by computing selected contributions before decoding. For a list of $k$ nontrivial cycle lengths $l_i$ with $d=\sum(l_i-1)$ put $r=d-k$, $W=\sum_i\max(0,l_i-4)$ and $P=\max(r,6r-4k-2)$. [ExcessLoss](GraphCounts/ExcessLoss.lean) proves the stability bound
@@ -143,15 +163,7 @@ $$
 
 Run `python3 tests/check_extremal.py --verify 44 --decode 24` after building. The script checks all 451,500 nonempty integer partitions through deficit 44, compares the Lean endpoints against rational calculations for all 300 columns, supplies isolated polynomial samples to the Lean decoder, and compares every result through order 24 with direct Burnside enumeration. Unused sample positions are set to one. The interval calculation for the leading constant uses rational arithmetic.
 
-| Target order | Original triangular queries | With the two extrema and family count |
-| ---: | ---: | ---: |
-| 12 | 4,648 | 2,510 |
-| 20 | 25,953 | 14,986 |
-| 24 | 47,754 | 28,376 |
-| 100 | 7,018,849 | 4,586,763 |
-| 200 | 88,387,135 | 59,109,702 |
-
-The last two rows count positions only. The smaller schedule uses the original separated triangular orders. The consecutive layout below was proved for the original windows.
+The smaller schedule uses the original separated triangular orders. The consecutive layout below was proved for the original windows.
 
 ## Packing the remaining gaps
 
@@ -1006,6 +1018,9 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [OffsetDecode](GraphCounts/OffsetDecode.lean) | Infer high digits with their carries from a known offset and a low residue. |
 | [HighTerms](GraphCounts/HighTerms.lean) | Sum the short descriptions with the correct permutation multiplicities. |
 | [OffsetAlgorithm](GraphCounts/OffsetAlgorithm.lean) | Precompute the offsets and decode from the smaller prescribed set of graph observations. |
+| [ExcessFloor](GraphCounts/ExcessFloor.lean) | Bound the minimum exponent away from the two and three cycle lengths. |
+| [LowTerms](GraphCounts/LowTerms.lean) | Determine the low residue from the same restricted family of cycle lists. |
+| [TwoSided](GraphCounts/TwoSided.lean) | Precompute both ends and recover the graph count from just the middle interval. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

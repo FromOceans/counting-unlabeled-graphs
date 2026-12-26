@@ -28,14 +28,14 @@ theorem sorted_eq {s : ℕ} {p : PermN s} {L : List ℕ} (a : L.Pairwise (· ≤
   exact List.Perm.eq_of_sorted (fun _ _ _ _ i j => le_antisymm i j)
     (Multiset.sort_sorted _ _) a (Multiset.coe_eq_coe.mp h)
 
-theorem fiber_size {d k t : ℕ} {L : List ℕ} (l : L.length = k)
+theorem fiber_size {d k : ℕ} (keep : ℕ → Prop) [DecidablePred keep] {L : List ℕ} (l : L.length = k)
     (s : L.sum = d+k) (u : ∀ x ∈ L, 2 ≤ x) (a : L.Pairwise (· ≤ ·))
-    (b : t < energy L - k.choose 2) :
-    (((family d k).filter (fun p => t < exponent (d := d) (k := k) p)).filter
+    (b : keep (energy L - k.choose 2)) :
+    (((family d k).filter (fun p => keep (exponent (d := d) (k := k) p))).filter
       (fun p => sorted p = L)).card = (d+k).factorial / z L := by
   let P : Nat.Partition (d+k) := ⟨(L : Multiset ℕ),fun {i} h =>
     lt_of_lt_of_le (by decide : 0 < 2) (u i (Multiset.mem_coe.mp h)),by simpa using s⟩
-  have e : (((family d k).filter (fun p => t < exponent (d := d) (k := k) p)).filter
+  have e : (((family d k).filter (fun p => keep (exponent (d := d) (k := k) p))).filter
       (fun p => sorted p = L)) = classOf P := by
     ext p
     simp only [classOf,mem_filter,mem_univ,true_and]
@@ -55,11 +55,15 @@ theorem fiber_size {d k t : ℕ} {L : List ℕ} (l : L.length = k)
     exact (Nat.factorial_pos _).ne f
   rw [e,Nat.div_eq_of_eq_mul_left i f.symm]
 
-theorem short_sum_ok {d k B : ℕ} (a : k ≤ d) :
-    shortSum d k (threshold k (d-k) B) B = high d k (threshold k (d-k) B) := by
-  let t := threshold k (d-k) B
-  let S := (family d k).filter (fun p => t < exponent (d := d) (k := k) p)
-  let T := (lists k (d+k) 2 B).filter (fun L => t < energy L - k.choose 2)
+theorem list_sum_ok {d k B : ℕ} (keep : ℕ → Prop) [DecidablePred keep]
+    (small : ∀ L : List ℕ, (∀ x ∈ L, 2 ≤ x) → L.length = k →
+      L.sum = d+k → keep (energy L-k.choose 2) → waste L ≤ B) :
+    (∑ L ∈ (lists k (d+k) 2 B).filter (fun L => keep (energy L-k.choose 2)),
+      (d+k).factorial / z L * 2^(energy L-k.choose 2)) =
+    ∑ p ∈ (family d k).filter (fun p => keep (exponent (d := d) (k := k) p)),
+      2^(exponent (d := d) (k := k) p) := by
+  let S := (family d k).filter (fun p => keep (exponent (d := d) (k := k) p))
+  let T := (lists k (d+k) 2 B).filter (fun L => keep (energy L - k.choose 2))
   have g (p) (hp : p ∈ S) : sorted p ∈ T := by
     obtain ⟨m,w⟩ := mem_filter.mp hp
     have c := (mem_filter.mp ((Extremal.member_iff p).mp m)).2
@@ -68,19 +72,22 @@ theorem short_sum_ok {d k B : ℕ} (a : k ≤ d) :
     have u : ∀ x ∈ sorted p, 2 ≤ x := fun x hx => c.2 x ((Multiset.mem_sort (· ≤ ·)).mp hx)
     rw [exponent,sorted_orbits] at w
     exact mem_filter.mpr ⟨(mem_lists _ _ _ _ _).mpr
-      ⟨l,s,u,Multiset.sort_sorted _ _,small_waste u l (by omega) w⟩,w⟩
-  have j : high d k t = ∑ p ∈ S, 2^(exponent (d := d) (k := k) p) := by
-    unfold S
-    rw [high,sum_filter]
-  change (∑ L ∈ T, (d+k).factorial / z L * 2^(energy L-k.choose 2)) = high d k t
-  rw [j,← sum_fiberwise_of_maps_to (g := sorted) g]
+      ⟨l,s,u,Multiset.sort_sorted _ _,small _ u l s w⟩,w⟩
+  rw [← sum_fiberwise_of_maps_to (g := sorted) g]
   apply sum_congr rfl
   intro L h
   obtain ⟨m,w⟩ := mem_filter.mp h
   obtain ⟨l,s,u,v,_⟩ := (mem_lists _ _ _ _ _).mp m
-  rw [← fiber_size l s u v w,← smul_eq_mul,← sum_const]
+  rw [← fiber_size keep l s u v w,← smul_eq_mul,← sum_const]
   apply sum_congr rfl
   intro p hp
   rw [exponent,sorted_orbits,(mem_filter.mp hp).2]
+
+theorem short_sum_ok {d k B : ℕ} (a : k ≤ d) :
+    shortSum d k (threshold k (d-k) B) B = high d k (threshold k (d-k) B) := by
+  unfold shortSum high
+  rw [← sum_filter]
+  exact list_sum_ok (fun e => threshold k (d-k) B < e)
+    (fun _ u l s w => small_waste u l (by omega) w)
 
 end GraphCounts.BitLayer.Excess

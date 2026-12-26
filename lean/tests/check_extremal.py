@@ -182,6 +182,8 @@ def verify(n):
             P = max(r,6*r-4*k-2)
             W = sum(max(a-3,0) for a in parts)
             assert 4*e + P*W <= 2*k*(k+1) + P*r
+            if 5*r <= k:
+                assert e >= comb(k-r+1,2)+r*r+(k-3*r)*W
             assert z <= e < h, (d,k,parts,e,z,h)
             mins[k] = min(mins.get(k,e), e)
             maxs[k] = max(maxs.get(k,e), e)
@@ -258,43 +260,56 @@ def cutoff(d,k,b):
     return min(top,max(0,2*k*(k+1)+P*(r-b-1))//4)
 
 
+def low_cut(d,k,b):
+    r = d-k
+    if 5*r > k:
+        return 0
+    return comb(k-r+1,2)+r*r+(k-3*r)*(b+1)
+
+
 def offset_data(d,b):
     # Full unrestricted enumeration, independent of the pruned Lean search.
-    offsets = Counter()
+    offsets, lows = Counter(), Counter()
     cuts = {k:cutoff(d,k,b) for k in range(1,d+1)}
     for parts in partitions(d):
         k = len(parts)
         e = exponent(parts)
-        if e > cuts[k]:
+        if e > cuts[k] or e < low_cut(d,k,b):
             waste = sum(max(a-3,0) for a in parts)
             assert waste <= b
             centralizer = prod((a+1)**m*factorial(m) for a,m in Counter(parts).items())
-            offsets[k] += (factorial(d+k)//centralizer) << e
-    return cuts, offsets
+            term = (factorial(d+k)//centralizer) << e
+            if e > cuts[k]:
+                offsets[k] += term
+            if e < low_cut(d,k,b):
+                lows[k] += term
+    return cuts, offsets, lows
 
 
-def offset_savings(n):
+def offset_savings(n,both=False):
     result = 0
     for d in range(1,n+1):
         for r in range(d):
             k = d-r
             lo, hi = tight(d,k)
             new = family(d+k,k).bit_length()+cutoff(d,k,d.bit_length()**2)
-            result += hi-max(lo,new)
+            first = max(lo,low_cut(d,k,d.bit_length()**2)) if both else lo
+            result += (hi-lo)-max(0,new-first)
     return result
 
 
-def decode_trial(n, use_offsets=False):
+def decode_trial(n, use_offsets=False, both=False):
     from check_decoder import ROOT, coefficients, count, Path, TemporaryDirectory, run
+    use_offsets = use_offsets or both
     data = bytearray(b"1")*(64*(n+2)**2+3*(n+1)**4)
     used = 0
     carries = 0
     rows = [[]]
     for d in range(1,n+1):
         full = coefficients(d)
-        row = [(0,0,0)]
+        row = [(0,0,0,0)]
         if use_offsets:
-            cuts, offsets = offset_data(d,d.bit_length()**2)
+            cuts, offsets, lows = offset_data(d,d.bit_length()**2)
         step = 1 << (2*d).bit_length()
         page = (64*(d+1)**2+3*d**4)//step+1
         for k in range(1,d+1):
@@ -306,7 +321,16 @@ def decode_trial(n, use_offsets=False):
                 true = full[d+k] >> comb(d+1,2)
                 assert 0 <= true-base < 1 << hi
                 carries += int((true >> hi) > (base >> hi))
-            row.append((check_dual(d,k),hi,base))
+            cut = check_dual(d,k)
+            low = 0
+            if both:
+                bottom = low_cut(d,k,d.bit_length()**2)
+                if cut < bottom:
+                    low = lows[k]
+                    cut = bottom
+                assert (true-low) % (1 << cut) == 0
+                lo = max(lo,cut)
+            row.append((cut,hi,base,low))
             for h in range(lo,hi):
                 N = d+k+(page+h)*step
                 assert 64*(d+1)**2+3*d**4 <= N < 64*(d+2)**2+3*(d+1)**4
@@ -316,18 +340,21 @@ def decode_trial(n, use_offsets=False):
         rows.append(row)
     print(f"Generated {used} samples through {n}, {carries} carries at the cutoff.",flush=True)
     expected = [count(i) for i in range(n+1)]
-    limits = "#["+",\n".join("#["+",".join(f"({z},{h},{c})" for z,h,c in row)+"]" for row in rows)+"]"
-    if use_offsets:
-        values = "(minExponent d k, heightAt budget d k, offset budget d k)"
+    limits = "#["+",\n".join("#["+",".join(f"({z},{h},{c},{v})" for z,h,c,v in row)+"]" for row in rows)+"]"
+    if both:
+        values = "(startAt budget d k, heightAt budget d k, offset budget d k, lowValue budget d k)"
+        call = "GraphCounts.BitLayer.Excess.both budget"
+    elif use_offsets:
+        values = "(minExponent d k, heightAt budget d k, offset budget d k, 0)"
         call = "GraphCounts.BitLayer.Excess.run budget"
     else:
-        values = "(minExponent d k, cap d k, 0)"
+        values = "(minExponent d k, cap d k, 0, 0)"
         call = "GraphCounts.BitLayer.Extremal.run"
-    source = f"""import GraphCounts.OffsetAlgorithm
+    source = f"""import GraphCounts.TwoSided
 open GraphCounts.BitLayer.Excess
 open GraphCounts.BitLayer.Extremal
 
-def bounds : Array (Array (Nat × Nat × Nat)) := {limits}
+def bounds : Array (Array (Nat × Nat × Nat × Nat)) := {limits}
 
 def main (args : List String) : IO Unit := do
   let samples ← IO.FS.readBinFile args.head!
@@ -365,13 +392,14 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=10000)
     parser.add_argument("--decode", type=int, help="also exercise the Lean decoder through this order")
     parser.add_argument("--offset", action="store_true", help="check pruned high terms and their carries")
+    parser.add_argument("--both", action="store_true", help="also compute the low residues")
     args = parser.parse_args()
     if not __debug__ or args.bands < 1 or args.limit < 2:
         parser.error("Enable assertions, use at least one band and prime limit >= 2")
     if args.decode is not None:
-        decode_trial(args.decode, args.offset)
+        decode_trial(args.decode, args.offset, args.both)
     verify(args.verify)
     certificate(args.bands,args.limit)
     for n in (12, 20, 50, 100, 200):
         cost = sum(tight(d,k)[1]-tight(d,k)[0] for d in range(1,n+1) for k in range(1,d+1))
-        print(n, count_bits(n), cost, cost-offset_savings(n))
+        print(n, count_bits(n), cost, cost-offset_savings(n), cost-offset_savings(n,True))
