@@ -226,6 +226,25 @@ $$
 $$
 The unmarked logarithms are natural. These are bounds on recursive calls. Polynomial overhead per call using an ordered dictionary is a separate algorithmic argument. The [GraphCounting project by danil179](https://github.com/danil179/GraphCounting) uses a different grouping by rough parts and gives a formal logarithmic-cost bound.
 
+### Matching the leading correction from below
+
+[PrimeLowerPlan](GraphCounts/PrimeLowerPlan.lean) supplies a finite lower certificate, paired with the upper bound in `two_sided`. Whenever `planLower D = some a` and $2^D\le n$, both counts are at least $2^{2^a}$. The routine may return `none` at small sizes, where the earlier cube bound remains available. To inspect a certificate without enumerating any graphs, run Lean on
+
+```lean
+import GraphCounts.PrimeLowerPlan
+open GraphCounts.BitLayer.OnePass.Cut
+#eval planLower 256   -- some 66
+#eval planLower 1024  -- some 338
+```
+
+[PrimeBand](GraphCounts/PrimeBand.lean) obtains enough primes in separated intervals from the central binomial coefficient. [PrimeBalance](GraphCounts/PrimeBalance.lean) pairs two label vectors with equal sums and reflects the labels of the second vector. All products have the same bit budget. [PrimeProducts](GraphCounts/PrimeProducts.lean) bounds multiplicities by $(2k)^{2k}$ for $2k$ factors. [PrimePacking](GraphCounts/PrimePacking.lean) checks that all subsets of the chosen products fit in the available weight.
+
+For the asymptotic interpretation on paper, write $D=\lfloor\log_2 n\rfloor$, $d=\lfloor D/2\rfloor$, $s=\lambda(d)$ and $b_*=\sqrt{ds/2}$. The automatic choice has $k\sim\sqrt{d/(2s)}$, $m\sim\sqrt d/s^2$, and $L=s/2+O(\log s)$. The band endpoints have bit length at most $(1+o(1))b_*$. The product ceiling is $d-O(k)$ bits, and the floor is smaller by $2kL\sim b_*$. The loss from multiplicities after the gain from label choices is $O(k\log s+s)=o(b_*)$. Thus both the supply and weight tests allow $a=d-b_*+o(b_*)$ for large $D$. Together with the upper bound this gives
+$$
+\log\log M,\ \log\log C=\tfrac12\log n-(\tfrac12+o(1))\sqrt{\log n\log\log n}.
+$$
+The finite implications and the parameter functions are formalized. This last limiting calculation is analytic.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -1291,6 +1310,12 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeCertificate](GraphCounts/PrimeCertificate.lean) | An explicit certificate checks all bit lengths by factorial inequalities. |
 | [PrimeUniform](GraphCounts/PrimeUniform.lean) | One uniform parameter supplies the whole certificate. |
 | [PrimeTuned](GraphCounts/PrimeTuned.lean) | An automatic finite bound for the executable cache and calls, including small inputs. |
+| [PrimeBand](GraphCounts/PrimeBand.lean) | A lower bound on the number of primes in dyadic bands. |
+| [PrimeBalance](GraphCounts/PrimeBalance.lean) | Reflect pairs of equally weighted label vectors to fix the total bit budget. |
+| [PrimeProducts](GraphCounts/PrimeProducts.lean) | Count collisions of ordered products, allowing repeated primes. |
+| [PrimeFamily](GraphCounts/PrimeFamily.lean) | Construct a large set of smooth products in a fixed interval of bit lengths. |
+| [PrimePacking](GraphCounts/PrimePacking.lean) | Check abundance and total weight to obtain a doubly exponential lower certificate. |
+| [PrimeLowerPlan](GraphCounts/PrimeLowerPlan.lean) | Generate and check a lower certificate from the input bit length, paired with the upper estimate. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

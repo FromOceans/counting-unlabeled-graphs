@@ -667,3 +667,9 @@ import GraphCounts.PrimeStrata
 import GraphCounts.PrimeCertificate
 import GraphCounts.PrimeUniform
 import GraphCounts.PrimeTuned
+import GraphCounts.PrimeBand
+import GraphCounts.PrimeBalance
+import GraphCounts.PrimeProducts
+import GraphCounts.PrimeFamily
+import GraphCounts.PrimePacking
+import GraphCounts.PrimeLowerPlan
