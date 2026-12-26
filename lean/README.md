@@ -1047,6 +1047,16 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [SparseCount](GraphCounts/SparseCount.lean) | Prove the exact number of requested bits for arbitrary starting precisions. |
 | [SparseCarry](GraphCounts/SparseCarry.lean) | Transport natural number samples to the strip, including the carry from all lower digits. |
 | [SparseRecover](GraphCounts/SparseRecover.lean) | Read one prescribed bit of the scaled graph count per selected order to recover a sparse strip. |
+| [SparseImage](GraphCounts/SparseImage.lean) | Count a subgroup using its image and kernel, then bound the index by doubling the image. |
+| [SparseRank](GraphCounts/SparseRank.lean) | Show that k cyclic outputs can reveal at most k independent parity constraints. |
+| [SparseDepth](GraphCounts/SparseDepth.lean) | Filter difference vectors by the divisibility of all coordinates. |
+| [SparseBlockRank](GraphCounts/SparseBlockRank.lean) | Count the slow directions detectable by the rows of a consecutive block. |
+| [SparseDrop](GraphCounts/SparseDrop.lean) | Prove that one successful read decreases exactly one rank in the filtration. |
+| [SparsePotential](GraphCounts/SparsePotential.lean) | Sum the cumulative rank inequalities with geometric weights. |
+| [SparseRecurrence](GraphCounts/SparseRecurrence.lean) | Prove the potential recurrence for the actual schedule given a precision bound on the inverse. |
+| [SparseSlow](GraphCounts/SparseSlow.lean) | Bound the potential below using any direction still missing a specified precision. |
+| [SparseDecay](GraphCounts/SparseDecay.lean) | Iterate the contraction and turn it into a finite stopping criterion. |
+| [SparseRectangle](GraphCounts/SparseRectangle.lean) | Apply the criterion to a rectangle and prove its exact number of observations. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

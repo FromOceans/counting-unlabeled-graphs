@@ -565,3 +565,13 @@ import GraphCounts.SparseDiagonal
 import GraphCounts.SparseCount
 import GraphCounts.SparseCarry
 import GraphCounts.SparseRecover
+import GraphCounts.SparseImage
+import GraphCounts.SparseRank
+import GraphCounts.SparseDepth
+import GraphCounts.SparseBlockRank
+import GraphCounts.SparseDrop
+import GraphCounts.SparsePotential
+import GraphCounts.SparseRecurrence
+import GraphCounts.SparseSlow
+import GraphCounts.SparseDecay
+import GraphCounts.SparseRectangle
