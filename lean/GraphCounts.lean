@@ -632,3 +632,7 @@ import GraphCounts.PrimeWidth
 import GraphCounts.PrimeOrder
 import GraphCounts.PrimeSchedule
 import GraphCounts.PrimeStates
+import GraphCounts.OrderReach
+import GraphCounts.OrderMemory
+import GraphCounts.OrderCharge
+import GraphCounts.OrderWork

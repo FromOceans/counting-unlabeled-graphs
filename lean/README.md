@@ -143,7 +143,13 @@ Record each length above $X$ separately. For the others, at each depth store two
 $$
 (n+2)^{\lfloor n/(X+1)\rfloor}(n+1)^{2D(X)\,\mathrm{bitlength}(B+4)+5}
 $$
-distinct pairs of remaining size and clipped vector. The extra five coordinates cover lengths one through four and the remaining size. After the menu only length one remains, giving at most $(n+1)^2$ states directly. The full count uses $B=n$. This theorem bounds the image of the mathematical state map. It does not measure the cost of the hash table or prove a machine time bound.
+distinct pairs of remaining size and clipped vector. The extra five coordinates cover lengths one through four and the remaining size. After the menu only length one remains, giving at most $(n+1)^2$ states directly. The full count uses $B=n$. Write $W$ for this bound with $B=n$.
+
+[OrderReach](GraphCounts/OrderReach.lean) recovers a prefix history for every key inserted by the executable traversal. [OrderMemory](GraphCounts/OrderMemory.lean) proves that its final hash map has size $M\le(n+3)W+(n+1)^2$. [OrderCharge](GraphCounts/OrderCharge.lean) proves an identity for arbitrary costs assigned to cache misses. A pending key cannot be inserted by its descendants, whose suffixes are strictly shorter. Each miss contributes exactly one new key. [OrderWork](GraphCounts/OrderWork.lean) therefore gives the exact number of calls, including hits and terminal calls,
+$$
+1+\sum_{(i::I,s,G)\text{ in cache}} (1+\lfloor s/i\rfloor)\le 1+(n+1)M.
+$$
+The Python test independently counts keys and calls by breadth-first enumeration. For example, order 30 makes 6,946 calls. These are counts of recursive operations. The cost of arithmetic, list operations and hash table access remains separate.
 
 ## Sparse binomial sampling
 
@@ -1175,6 +1181,10 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeOrder](GraphCounts/PrimeOrder.lean) | Relate every cut of the implemented sort to its prime-word boundary. |
 | [PrimeSchedule](GraphCounts/PrimeSchedule.lean) | Bound the distinct suffix vectors including the four small lengths. |
 | [PrimeStates](GraphCounts/PrimeStates.lean) | Bound the number of states with remaining size and clipped gcd sums. |
+| [OrderReach](GraphCounts/OrderReach.lean) | Every stored key has a history supported on the processed prefix. |
+| [OrderMemory](GraphCounts/OrderMemory.lean) | A uniform bound on the actual hash map size, including the final stage. |
+| [OrderCharge](GraphCounts/OrderCharge.lean) | An exact weighted count of expansions through all sibling calls. |
+| [OrderWork](GraphCounts/OrderWork.lean) | The exact expansion count and a finite bound on recursive calls. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
