@@ -552,3 +552,16 @@ import GraphCounts.OffsetAlgorithm
 import GraphCounts.ExcessFloor
 import GraphCounts.LowTerms
 import GraphCounts.TwoSided
+import GraphCounts.SparseKernel
+import GraphCounts.SparseHalving
+import GraphCounts.SparseDigit
+import GraphCounts.SparseSearch
+import GraphCounts.SparsePivot
+import GraphCounts.SparseRow
+import GraphCounts.SparseScan
+import GraphCounts.SparsePascal
+import GraphCounts.SparseStrip
+import GraphCounts.SparseDiagonal
+import GraphCounts.SparseCount
+import GraphCounts.SparseCarry
+import GraphCounts.SparseRecover

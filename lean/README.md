@@ -112,6 +112,14 @@ Thus $\mathrm{E}\ne\mathrm{NE}$ implies $\mathrm{E}\ne\mathrm{MajorityE}$, which
 
 [ScaledComplete](GraphCounts/ScaledComplete.lean) proves `pairs_complete`. The sequence $b(n)=n!a(n)$ belongs to the unary counting class and is complete for it under polynomial-time truth-table reductions. The queries form a prefix. Its packed answers for orders below $k$ occupy at most $k(4k^2+3)$ bits. Each lookup divides by the corresponding factorial in the postprocessor. No closure of the counting class under exact division is used.
 
+## Sparse binomial sampling
+
+[SparseRecover](GraphCounts/SparseRecover.lean) proves `Sparse.graph_strip`. Suppose that the coefficients of the reduced polynomial of degree $D=2d$ are known modulo $2^{u+z_i}$, where $0\le z_i\le t$. The decoder obtains every coefficient modulo $2^{u+t}$ from a predetermined subset of at most $t(D+1)$ consecutive orders satisfying the isolation bounds. At a selected order $N$ the reply is bit $\binom{N}{2}-Nd+\binom{d+1}{2}+u+j$ of $N!a(N)$. The choice of $j$ depends only on the schedule. Any column can be fixed by setting $z_i=t$.
+
+[SparseCount](GraphCounts/SparseCount.lean) proves that the number of reads is exactly $\sum_i(t-z_i)$. The proof tracks an additive subgroup of differences, halves it on each successful read and uses consecutive Pascal inversion to force termination. [SparseScan](GraphCounts/SparseScan.lean) proves that changing any unrequested replies leaves the output unchanged. These proofs concern a single strip. The multi-strip packing estimates and running time of the sparse algorithm are separate from the single-tape results.
+
+Run `python3 -B tests/check_sparse.py 30 --random 4 --exhaustive` from this directory. This implementation stops each strip at the last useful row. It checks offset and residue handling, exhausts small transcripts and compares decoded counts with independent Burnside sums. Its oracle evaluates isolated polynomials at the prescribed orders.
+
 ## Computing both ends before querying
 
 [TwoSided](GraphCounts/TwoSided.lean) proves `Excess.both_ok`. It generates the restricted cycle lists, sums the terms at both ends and uses ordinary triangular samples only for the middle interval. [ExcessFloor](GraphCounts/ExcessFloor.lean) supplies the lower estimate. With $r=d-k$, $5r\le k$, and $W$ as below,
@@ -1021,6 +1029,19 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [ExcessFloor](GraphCounts/ExcessFloor.lean) | Bound the minimum exponent away from the two and three cycle lengths. |
 | [LowTerms](GraphCounts/LowTerms.lean) | Determine the low residue from the same restricted family of cycle lists. |
 | [TwoSided](GraphCounts/TwoSided.lean) | Precompute both ends and recover the graph count from just the middle interval. |
+| [SparseKernel](GraphCounts/SparseKernel.lean) | Prove that the updated generators span exactly the kernel of the selected row. |
+| [SparseHalving](GraphCounts/SparseHalving.lean) | Split the old group into two equal cosets and maintain its representative. |
+| [SparseDigit](GraphCounts/SparseDigit.lean) | Decide the coset from one observed bit even with a known additive offset. |
+| [SparseSearch](GraphCounts/SparseSearch.lean) | Search for the first informative digit and generator. |
+| [SparsePivot](GraphCounts/SparsePivot.lean) | Certify the pivot and justify skipping a row when the search fails. |
+| [SparseRow](GraphCounts/SparseRow.lean) | Account for one observation and prove that the next subgroup gains precision on the row. |
+| [SparseScan](GraphCounts/SparseScan.lean) | Separate the request schedule from the answers and propagate the invariant across a block. |
+| [SparsePascal](GraphCounts/SparsePascal.lean) | Use modular Newton inversion to detect every coefficient at consecutive arguments. |
+| [SparseStrip](GraphCounts/SparseStrip.lean) | Recover a strip in at most t(D+1) positions with at most one request per position. |
+| [SparseDiagonal](GraphCounts/SparseDiagonal.lean) | Identify the initial group from the known low residues of each coefficient. |
+| [SparseCount](GraphCounts/SparseCount.lean) | Prove the exact number of requested bits for arbitrary starting precisions. |
+| [SparseCarry](GraphCounts/SparseCarry.lean) | Transport natural number samples to the strip, including the carry from all lower digits. |
+| [SparseRecover](GraphCounts/SparseRecover.lean) | Read one prescribed bit of the scaled graph count per selected order to recover a sparse strip. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |
