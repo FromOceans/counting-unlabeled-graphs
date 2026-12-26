@@ -189,6 +189,22 @@ W''=A^+(n) (n+2)^{\lfloor n/(X+1)\rfloor}
 $$
 [PrimeProject](GraphCounts/PrimeProject.lean) replaces the first histogram by a partition. At a cut starting with prime $p$, delete the first factor of each short processed length and then every factor above $p$. The deletions after the first do not change gcds with future lengths above four. Each remaining product $t$ has consumed at least $pt$ points. The smaller tables still handle ties. This bound leaves $X$ free and uses it only in the error factor.
 
+### The same main term on both sides
+
+Let $A(n)$ maximize the number of multisets of total sum at most $n/p$ with prime factors **strictly** below $p$, over primes $5\le p\le n+5$. Primes above $n$ contribute just the empty multiset. Put
+$$
+C(n,X)=(n+2)^{\lfloor n/(X+1)\rfloor}(n+1)^{D_2(X)},\qquad
+H(n,X)=C(4n,X)(n+2)^{\lfloor n/(X+1)\rfloor}
+(n+1)^{(1+2\,\mathrm{bitlength}(n+4))D_2(X)+5}.
+$$
+[PrimeSandwich](GraphCounts/PrimeSandwich.lean) proves
+$$
+A(n)\le(n+1)M,\qquad M\le(n+3)A(n)H(n,X)+(n+1)^2
+$$
+for every $X$, along with the corresponding bounds for calls. For the lower bound, [PrimeMaximum](GraphCounts/PrimeMaximum.lean) sets aside the largest part. The released weight covers the largest remaining test length. For the upper bound, remove a factor $p$ from every part divisible by the boundary prime $p$. Each residual now costs at least $p^2$ times its value. [PrimeSquare](GraphCounts/PrimeSquare.lean) encodes this exceptional multiset separately.
+
+[PrimeCube](GraphCounts/PrimeCube.lean) proves $M\ge 2^k$ whenever $k\ge4$ and $n\ge(k+1)^3$. A prime between $k$ and $2k$ allows every subset of the first $k$ positive integers as a witness. [PrimeGrowth](GraphCounts/PrimeGrowth.lean) therefore rules out a polynomial call bound for this particular traversal even when the modulus depends on $n$. General algorithms are outside this lower bound.
+
 ## Sparse binomial sampling
 
 [SparseTotal](GraphCounts/SparseTotal.lean) proves `sparse_reduction` for the full sequence. The selector is `Sparse.select Excess.budget N`. Its position depends on the order alone. The exact number of distinct orders through layer $n$ is
@@ -1237,6 +1253,12 @@ An optional executable test uses Python 3.9 or later and its standard library. A
 | [PrimeProject](GraphCounts/PrimeProject.lean) | Discarding primes above the cut preserves the interaction and respects the weight budget. |
 | [PrimeProfile](GraphCounts/PrimeProfile.lean) | A single smooth partition and the smaller tables determine the suffix answers. |
 | [PrimeUpper](GraphCounts/PrimeUpper.lean) | Finite upper bounds for the executable cache and calls in terms of smooth partitions. |
+| [PrimeMaximum](GraphCounts/PrimeMaximum.lean) | Removing the largest part leaves a visible partition, at a cost of at most n+1. |
+| [PrimeSquare](GraphCounts/PrimeSquare.lean) | Encode square-weighted exceptional parts using the deep histogram. |
+| [PrimeException](GraphCounts/PrimeException.lean) | Split a smooth partition into its strict and repeated-prime parts. |
+| [PrimeSandwich](GraphCounts/PrimeSandwich.lean) | A common partition count controls both sides of the cache and call estimates. |
+| [PrimeCube](GraphCounts/PrimeCube.lean) | Every subset of the first k positive integers gives a key once n is at least the cube of k+1. |
+| [PrimeGrowth](GraphCounts/PrimeGrowth.lean) | The traversal exceeds every polynomial call bound, for any choice of modulus. |
 | [GridLayout](GraphCounts/GridLayout.lean) | Instantiates a six-coordinate numbered layout for the grid and all copy checks. One graph-query menu counts its labelings, with a polynomial query bound for fixed alphabets and rule. Source and link tables are still free in this count. |
 | [GridCopies](GraphCounts/GridCopies.lean) | All grid atom occurrences, including input, movement and endpoint tests, use disjoint storage and read coordinates within six positions. For fixed source relations and coherent permutations, the occurrence tables and grid truth labels have a unique joint extension exactly for legal grids. |
 | [GridStorage](GraphCounts/GridStorage.lean) | Coordinates 4 and 5 store a cell predicate. On the six-coordinate domain, conflict scores force all three grid reads on (0,2), (0,3) and (1,2) to match that predicate under the given role permutations. |

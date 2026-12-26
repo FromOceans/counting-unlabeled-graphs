@@ -650,3 +650,9 @@ import GraphCounts.PrimeLower
 import GraphCounts.PrimeProject
 import GraphCounts.PrimeProfile
 import GraphCounts.PrimeUpper
+import GraphCounts.PrimeMaximum
+import GraphCounts.PrimeSquare
+import GraphCounts.PrimeException
+import GraphCounts.PrimeSandwich
+import GraphCounts.PrimeCube
+import GraphCounts.PrimeGrowth

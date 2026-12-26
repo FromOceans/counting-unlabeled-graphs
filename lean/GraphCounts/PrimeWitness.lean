@@ -49,17 +49,25 @@ theorem clip_agree {L K : List ℕ} (e : state n J L = state n J K)
   have f := List.map_inj_left.mp t x a
   simpa [clip,s,s.trans_eq d] using f
 
-theorem witness_inj (g : Nat.Prime p)
+def Visible (n p : ℕ) (U : Histogram) :=
+  ∀ i ∈ U, 0 < i ∧ (word i).headD 0 < p ∧ p*U.sum + i ≤ n
+
+theorem visible_of_budget (u : R ∈ smoothBags n p (p+1)) : Visible n p R := by
+  intro i hi
+  obtain ⟨b,a⟩ := (smooth_mem (Nat.succ_pos _)).mp u
+  rw [Nat.succ_mul] at b
+  exact ⟨(a _ hi).1,(a _ hi).2,(Nat.add_le_add_left (Multiset.le_sum_of_mem hi) _).trans b⟩
+
+theorem visible_inj (g : Nat.Prime p)
     (a : ∀ x, 0 < x → x ≤ n → (word x).headD 0 < p → x ∈ J)
-    (h : R ∈ smoothBags n p (p+1)) (k : T ∈ smoothBags n p (p+1))
+    (h : Visible n p R) (k : Visible n p T)
     (e : state n J (witness p R) = state n J (witness p T)) : R = T := by
-  have d {U : Histogram} (u : U ∈ smoothBags n p (p+1)) (i : ℕ) (hi : i ∈ U.toList) :
+  have d {U : Histogram} (u : Visible n p U) (i : ℕ) (hi : i ∈ U.toList) :
       (0 < i ∧ i ≤ n) ∧ (word i).headD 0 < p ∧ i ≤ n-(witness p U).sum := by
     have z := Multiset.mem_toList.mp hi
-    have w := ((smooth_mem (Nat.succ_pos _)).mp u).2 i z
-    have b := witness_budget u
-    have f := Multiset.le_sum_of_mem z
-    exact ⟨⟨w.1,by omega⟩,w.2,by omega⟩
+    obtain ⟨l,t,b⟩ := u i z
+    rw [witness_sum]
+    exact ⟨⟨l,by omega⟩,t,by omega⟩
   have y : n-(witness p R).sum = n-(witness p T).sum := congrArg Prod.fst e
   rw [← Multiset.coe_toList R,← Multiset.coe_toList T,Multiset.coe_eq_coe]
   apply gcd_separates (fun i hi => (d h i hi).1) (fun i hi => (d k i hi).1)
@@ -70,5 +78,11 @@ theorem witness_inj (g : Nat.Prime p)
     · rw [y]; exact d k i l
   rw [← witness_read g z.1.1 z.2.1,← witness_read g z.1.1 z.2.1]
   exact clip_agree e (a _ z.1.1 z.1.2 z.2.1) z.2.2
+
+theorem witness_inj (g : Nat.Prime p)
+    (a : ∀ x, 0 < x → x ≤ n → (word x).headD 0 < p → x ∈ J)
+    (h : R ∈ smoothBags n p (p+1)) (k : T ∈ smoothBags n p (p+1))
+    (e : state n J (witness p R) = state n J (witness p T)) : R = T := by
+  exact visible_inj g a (visible_of_budget h) (visible_of_budget k) e
 
 end GraphCounts.BitLayer.OnePass.Cut
